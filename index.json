@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "official",
-  "version": "official-2026.11.25",
-  "updated": "2026-11-25",
+  "version": "official-2026.12.01",
+  "updated": "2026-12-01",
   "sources": [
     {
       "name": "official-github-raw",
@@ -10748,6 +10748,111 @@
           "layout": "flat"
         }
       }
+    },
+    {
+      "name": "vim",
+      "version": "9.2.1434",
+      "description": "Vim 9.2 (Vi IMproved) console build from the official vim-win32-installer portable zip. Layout shim: the whole vim92 tree lands under opt/vim - vim.exe with vim64.dll, libiconv-2.dll, libintl-8.dll and libsodium.dll beside it, plus the full runtime (syntax, ftplugin, indent, doc, spell, tutor) - so $VIMRUNTIME resolves to the executable directory with no VIM/VIMRUNTIME environment variable (measured: :echo $VIMRUNTIME, syntax on, filetype detection all work from opt/vim). Exposes vim, vi (a second copy of vim.exe, so `vi` runs full Vim in nocompatible mode - not classic vi) and xxd. gvim.exe, install.exe and uninstall.exe ship inside the payload but are not linked into PATH; vimdiff is `vim -d`.",
+      "kind": "external",
+      "category": "editor",
+      "license": "Vim",
+      "homepage": "https://www.vim.org/",
+      "commands": [
+        "vim",
+        "vi",
+        "xxd"
+      ],
+      "artifacts": {
+        "windows-x64": {
+          "type": "zip",
+          "sha256": "12dfc71dae76ca0830d24b30cf36d894018569cb1b1b891ae5c1777578614002",
+          "urls": [
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1434/gvim_9.2.1434_x64.zip"
+          ],
+          "files": [
+            {
+              "from": "vim/vim92/",
+              "to": "./"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vi.exe"
+            }
+          ],
+          "size": 21587968,
+          "layout": "shim"
+        },
+        "windows-arm64": {
+          "type": "zip",
+          "sha256": "32e0cd8323be927b24db025efb2385e22201f8c60a7f3ccc1b81f7bc125b890b",
+          "urls": [
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1434/gvim_9.2.1434_arm64.zip"
+          ],
+          "files": [
+            {
+              "from": "vim/vim92/",
+              "to": "./"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vi.exe"
+            }
+          ],
+          "size": 19192550,
+          "layout": "shim"
+        }
+      }
+    },
+    {
+      "name": "emacs",
+      "version": "31.1",
+      "description": "GNU Emacs 31.1 for Windows - the emacs-31.1_1 official zip (the no-native-comp, -O2 build; 88 MB download, ~280 MB installed). Layout shim: bin/ (emacs.exe + its DLLs), libexec/ (pdmp dump, cmdproxy, hexl) and share/ (lisp, etc, info) land under opt/emacs, so data-directory and exec-directory resolve relative to the executable (measured with --batch: (require (quote org)) loads) - relocatable, no registry setup (addpm.exe ships but is not linked). Exposes emacs, emacsclient and etags. Run `emacs -nw` for the terminal UI; plain `emacs` opens a GUI frame. runemacs.exe and emacsclientw.exe are not linked. No windows-arm64 build is published upstream.",
+      "kind": "external",
+      "category": "editor",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://www.gnu.org/software/emacs/",
+      "commands": [
+        "emacs",
+        "emacsclient",
+        "etags"
+      ],
+      "artifacts": {
+        "windows-x64": {
+          "type": "zip",
+          "sha256": "02856997d64c42e1e267b12b03ed67ff19a0599983e2f5871637077f7d12a92e",
+          "urls": [
+            "https://ftp.gnu.org/gnu/emacs/windows/emacs-31/emacs-31.1_1.zip"
+          ],
+          "files": [
+            {
+              "from": "bin/",
+              "to": "bin/"
+            },
+            {
+              "from": "libexec/",
+              "to": "libexec/"
+            },
+            {
+              "from": "share/",
+              "to": "share/"
+            }
+          ],
+          "size": 92352392,
+          "layout": "shim"
+        }
+      }
+    },
+    {
+      "name": "nano",
+      "version": "7.2-22.1",
+      "description": "GNU nano 7.2 for Windows (okibcn/nano-for-windows v7.2-22.1, x64 + ARM64). Index-only placeholder: both upstream zips are compressed with ZIP method 9 (deflate64), which Windows tar.exe / libarchive - the extractor wpm shells out to - refuses (\"Unsupported ZIP compression method (9: deflation-64-bit)\", measured with bsdtar 3.8.9), so the install would fail at extraction. nano-editor.org publishes no Windows binaries and lhmouse/nano-win has no releases. Installable once unixwin/wpm-artifacts mirrors a re-zipped (deflate) copy pinned to the upstream digests.",
+      "kind": "external",
+      "category": "editor",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/okibcn/nano-for-windows",
+      "commands": [
+        "nano"
+      ]
     }
   ]
 }
