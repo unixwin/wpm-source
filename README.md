@@ -147,7 +147,9 @@ Every installable artifact should include:
 
 - `type`: `exe`, `zip`, `tar.gz`, `tgz`, or `tar.xz`
 - `sha256`: required for remote downloads
-- `urls`: one or more HTTPS download URLs
+- `size`: the artifact's byte count, measured from the published asset
+- `urls`: one or more HTTPS download URLs, pinned to a release (never
+  `releases/latest/download/`, which moves under the sha256 pin)
 - `files`: explicit `from` to `to` mappings
 
 Example:
@@ -165,6 +167,7 @@ Example:
     "windows-x64": {
       "type": "zip",
       "sha256": "<64 lowercase hex chars>",
+      "size": 1234567,
       "urls": ["https://example.invalid/tool-1.2.3-windows-x64.zip"],
       "files": [
         { "from": "tool.exe", "to": "tool.exe" }

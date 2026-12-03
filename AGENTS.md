@@ -32,6 +32,26 @@ no undo other than a follow-up PR.
 - Prefer `layout: shim` for anything with private DLLs or several commands: it
   keeps the payload (and its DLLs) out of `<root>/usr/bin`, which is a PATH
   neighbour. Reserve `flat` for the binary that must be the PATH entry itself.
+- A shim command runs its payload where `files` puts it, and the payload finds
+  its DLLs and RUNTIME_PREFIX-style paths (git's exec-path, rustc's sysroot,
+  cmake's `share/`) relative to that spot. wpm forwards `<cmd>` to
+  `opt/<pkg>/<cmd>.exe` first, then to a file mapping whose `to` is
+  `<cmd>.exe`, and only then searches the directory-mapped trees - so never
+  copy an exe out of a directory-mapped tree (`bin/x.exe` -> `x.exe` beside
+  `bin/` -> `bin/`, wpm-source#72): the shim runs that detached copy, which
+  dies `0xC0000135` or loses its prefix. Map the tree and let wpm find the exe
+  in it, keep an enumerated exe and its DLLs in one directory, never rename a
+  DLL. Client caveat (WinuxCmd <= 1.2.4): the `<root>/bin/<cmd>.exe` PATH entry
+  is the forwarder only when the payload has DLLs beside it; otherwise it is a
+  hardlink of the payload and runs outside its tree just the same (`go` loses
+  GOROOT, a shim cmake loses CMAKE_ROOT) - the index cannot fix that.
+- Directory mappings install in array order and fail when their destination
+  already exists: put a tree before any file mapped into it, and never aim a
+  flat directory mapping at the root or a directory every root has (`./`,
+  `bin/`, `usr/bin/`, ...) - a whole tree takes `layout: shim`.
+- Run `pwsh scripts/validate-index.ps1` on every index PR: no entry the PR adds
+  or changes may appear in its ERROR lines. It checks the rules above that the
+  index alone can show (`docs/index-schema.md` "files 映射规则").
 
 ## Flow
 
