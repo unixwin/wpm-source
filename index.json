@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "official",
-  "version": "official-2026.12.01",
-  "updated": "2026-12-01",
+  "version": "official-2026.12.03",
+  "updated": "2026-12-03",
   "sources": [
     {
       "name": "official-github-raw",
@@ -149,8 +149,8 @@
     },
     {
       "name": "rust",
-      "version": "1.98.1",
-      "description": "Relocatable Rust MSVC toolchain with cargo, rustfmt, and clippy.",
+      "version": "1.98.1-unixwin1",
+      "description": "Relocatable Rust MSVC toolchain: rustc, cargo, rustfmt, clippy and rustdoc, without rustup. Layout shim: bin/, lib/ and etc/ land in opt/rust/ as one tree (~590 MB, the toolchain's *.pdb debug symbols included), so every command runs from opt/rust/bin beside rustc_driver-*.dll and std-*.dll with ../lib as its sysroot; cargo-fmt and cargo-clippy are entries too, so `cargo fmt` and `cargo clippy` find them. Revision unixwin1 drops the package-root copies of rustc/cargo/rustfmt/clippy-driver that the shims ran detached from those DLLs (rustc, rustfmt and clippy-driver exited 0xC0000135, wpm-source#72); `wpm install rust --force` moves an existing install over.",
       "kind": "external",
       "category": "toolchain",
       "license": "MIT OR Apache-2.0",
@@ -159,7 +159,10 @@
         "rustc",
         "cargo",
         "rustfmt",
-        "clippy-driver"
+        "clippy-driver",
+        "cargo-fmt",
+        "cargo-clippy",
+        "rustdoc"
       ],
       "artifacts": {
         "windows-x64": {
@@ -180,22 +183,6 @@
             {
               "from": "etc/",
               "to": "etc/"
-            },
-            {
-              "from": "bin/rustc.exe",
-              "to": "rustc.exe"
-            },
-            {
-              "from": "bin/cargo.exe",
-              "to": "cargo.exe"
-            },
-            {
-              "from": "bin/rustfmt.exe",
-              "to": "rustfmt.exe"
-            },
-            {
-              "from": "bin/clippy-driver.exe",
-              "to": "clippy-driver.exe"
             }
           ],
           "layout": "shim",
