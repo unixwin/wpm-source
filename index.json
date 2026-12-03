@@ -572,7 +572,7 @@
           ],
           "files": [
             {
-              "from": "yq_windows_amd64.exe",
+              "from": "yq_windows_arm64.exe",
               "to": "yq.exe"
             }
           ],
@@ -859,15 +859,15 @@
           "size": 8375423,
           "files": [
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl.exe",
+              "from": "curl-8.21.0_7-win64a-mingw/bin/curl.exe",
               "to": "curl.exe"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/libcurl-arm64.dll",
-              "to": "libcurl-x64.dll"
+              "from": "curl-8.21.0_7-win64a-mingw/bin/libcurl-arm64.dll",
+              "to": "libcurl-arm64.dll"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl-ca-bundle.crt",
+              "from": "curl-8.21.0_7-win64a-mingw/bin/curl-ca-bundle.crt",
               "to": "curl-ca-bundle.crt"
             }
           ],
@@ -1454,7 +1454,7 @@
           ],
           "files": [
             {
-              "from": "gdu.exe",
+              "from": "gdu_windows_amd64.exe",
               "to": "gdu.exe"
             }
           ]
@@ -8677,7 +8677,7 @@
           "size": 36809093,
           "files": [
             {
-              "from": "node-v26.7.0-win-x64/",
+              "from": "node-v26.7.0-win-arm64/",
               "to": "./"
             }
           ],
@@ -9865,7 +9865,7 @@
           ],
           "files": [
             {
-              "from": "nvim-win64/",
+              "from": "nvim-win-arm64/",
               "to": "./"
             }
           ],
@@ -10327,7 +10327,7 @@
     {
       "name": "devproxy",
       "version": "3.3.0",
-      "description": "Simulate API failures and behaviors; Microsoft's API dev proxy.",
+      "description": "Simulate API failures and behaviors; Microsoft's API dev proxy. Layout shim: the release zip - devproxy.exe with its native e_sqlite3/aspnetcorev2_inprocess DLLs, config/, plugins/ and prompts/ - lands as one tree in opt/devproxy/, so plugins and config resolve beside the exe and no DLL reaches a PATH directory. The earlier flat mapping named a devproxy-win-x64-v3.3.0/ folder the zip does not contain and targeted the installation root, so it never installed.",
       "kind": "external",
       "category": "developer",
       "license": "MIT",
@@ -10344,10 +10344,11 @@
           "size": 56178913,
           "files": [
             {
-              "from": "devproxy-win-x64-v3.3.0/",
+              "from": "./",
               "to": "./"
             }
-          ]
+          ],
+          "layout": "shim"
         }
       }
     },
