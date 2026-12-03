@@ -9918,8 +9918,8 @@
     },
     {
       "name": "openssh",
-      "version": "9.5.0.0p1-unixwin1",
-      "description": "OpenSSH for Windows (Win32-OpenSSH 9.5.0.0p1). Repackaged revision unixwin1: layout shim, so the payload (ssh/scp/sftp/ssh-* and their libcrypto.dll) lands under opt/openssh and every command is a winuxcmd shim in usr/bin - no private DLL in a PATH directory.",
+      "version": "9.5.0.0p1-unixwin2",
+      "description": "OpenSSH for Windows (Win32-OpenSSH 9.5.0.0p1). Layout shim on both architectures: the payload (ssh/scp/sftp/ssh-* and their libcrypto.dll) lands under opt/openssh and every command is a winuxcmd shim in usr/bin - no private DLL in a PATH directory. Revision unixwin2 extends that to windows-arm64, whose unixwin1 entry still installed flat (ssh.exe and libcrypto.dll in usr/bin); `wpm install openssh --force` moves an existing install over.",
       "kind": "external",
       "license": "BSD-3-Clause",
       "commands": [
@@ -9978,35 +9978,36 @@
           ],
           "files": [
             {
-              "from": "OpenSSH-Win64/ssh.exe",
+              "from": "OpenSSH-ARM64/ssh.exe",
               "to": "ssh.exe"
             },
             {
-              "from": "OpenSSH-Win64/scp.exe",
+              "from": "OpenSSH-ARM64/scp.exe",
               "to": "scp.exe"
             },
             {
-              "from": "OpenSSH-Win64/sftp.exe",
+              "from": "OpenSSH-ARM64/sftp.exe",
               "to": "sftp.exe"
             },
             {
-              "from": "OpenSSH-Win64/ssh-add.exe",
+              "from": "OpenSSH-ARM64/ssh-add.exe",
               "to": "ssh-add.exe"
             },
             {
-              "from": "OpenSSH-Win64/ssh-keygen.exe",
+              "from": "OpenSSH-ARM64/ssh-keygen.exe",
               "to": "ssh-keygen.exe"
             },
             {
-              "from": "OpenSSH-Win64/ssh-keyscan.exe",
+              "from": "OpenSSH-ARM64/ssh-keyscan.exe",
               "to": "ssh-keyscan.exe"
             },
             {
-              "from": "OpenSSH-Win64/libcrypto.dll",
+              "from": "OpenSSH-ARM64/libcrypto.dll",
               "to": "libcrypto.dll"
             }
           ],
-          "size": 4090699
+          "size": 4090699,
+          "layout": "shim"
         }
       },
       "category": "network"
