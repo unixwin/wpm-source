@@ -6205,7 +6205,13 @@
       "license": "0BSD",
       "commands": [
         "xz",
-        "xzdec"
+        "xzdec",
+        "unxz",
+        "xzcat",
+        "lzma",
+        "unlzma",
+        "lzmadec",
+        "lzmainfo"
       ],
       "artifacts": {
         "windows-x64": {
@@ -6234,6 +6240,22 @@
             {
               "from": "bin_x86-64/liblzma.dll",
               "to": "liblzma.dll"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "unxz.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "xzcat.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "lzma.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "unlzma.exe"
             }
           ],
           "size": 1090907,
