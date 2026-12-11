@@ -10510,7 +10510,7 @@
     },
     {
       "name": "codex",
-      "version": "0.1.1",
+      "version": "0.175.0",
       "kind": "external",
       "category": "developer",
       "license": "Apache-2.0",
@@ -10523,15 +10523,23 @@
         "windows-x64": {
           "type": "zip",
           "layout": "shim",
-          "sha256": "87e29adc0b8a425db02b5ce724dcd9b72136e63730a298ac80f7272cc0b0770c",
-          "size": 128097107,
+          "sha256": "06602711b62ae548a9fbb227370f28a68bbcdfb27863565c62858f42a8e35a29",
+          "size": 199719173,
           "urls": [
-            "https://github.com/unixwin/codex/releases/download/codex-v0.1.1/niu-codex-0.1.1-windows-x86_64.zip"
+            "https://github.com/unixwin/codex/releases/download/codex-v0.175.0/niu-codex-0.175.0-windows-x86_64.zip"
           ],
           "files": [
             {
               "from": "bin/codex.exe",
               "to": "bin/codex.exe"
+            },
+            {
+              "from": "bin/codex-code-mode-host.exe",
+              "to": "bin/codex-code-mode-host.exe"
+            },
+            {
+              "from": "bin/codex-exec-server.exe",
+              "to": "bin/codex-exec-server.exe"
             },
             {
               "from": "codex-resources",
