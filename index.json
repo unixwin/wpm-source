@@ -4858,7 +4858,13 @@
       "license": "0BSD",
       "commands": [
         "xz",
-        "xzdec"
+        "xzdec",
+        "unxz",
+        "xzcat",
+        "lzma",
+        "unlzma",
+        "lzmadec",
+        "lzmainfo"
       ],
       "artifacts": {
         "windows-x64": {
@@ -4887,6 +4893,22 @@
             {
               "from": "bin_x86-64/liblzma.dll",
               "to": "liblzma.dll"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "unxz.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "xzcat.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "lzma.exe"
+            },
+            {
+              "from": "bin_x86-64/xz.exe",
+              "to": "unlzma.exe"
             }
           ],
           "size": 1090907,
@@ -4971,7 +4993,9 @@
       "license": "bzip2-1.0.6",
       "commands": [
         "bzip2",
-        "bzip2recover"
+        "bzip2recover",
+        "bunzip2",
+        "bzcat"
       ],
       "artifacts": {
         "windows-x64": {
@@ -4992,6 +5016,14 @@
             {
               "from": "libbz2.dll",
               "to": "libbz2.dll"
+            },
+            {
+              "from": "bzip2.exe",
+              "to": "bunzip2.exe"
+            },
+            {
+              "from": "bzip2.exe",
+              "to": "bzcat.exe"
             }
           ],
           "size": 57970,
@@ -10058,7 +10090,8 @@
       "kind": "external",
       "license": "BSD-2-Clause",
       "commands": [
-        "bsdtar"
+        "bsdtar",
+        "tar"
       ],
       "artifacts": {
         "windows-x64": {
@@ -10071,6 +10104,10 @@
             {
               "from": "tar_windows_x86_64.exe",
               "to": "bsdtar.exe"
+            },
+            {
+              "from": "tar_windows_x86_64.exe",
+              "to": "tar.exe"
             }
           ],
           "size": 1960448
@@ -10085,6 +10122,10 @@
             {
               "from": "tar_windows_arm64.exe",
               "to": "bsdtar.exe"
+            },
+            {
+              "from": "tar_windows_arm64.exe",
+              "to": "tar.exe"
             }
           ],
           "size": 1685504
@@ -10112,6 +10153,14 @@
             {
               "from": "bin/gzip.exe",
               "to": "gzip.exe"
+            },
+            {
+              "from": "bin/gunzip",
+              "to": "gunzip"
+            },
+            {
+              "from": "bin/zcat",
+              "to": "zcat"
             }
           ],
           "size": 135350
