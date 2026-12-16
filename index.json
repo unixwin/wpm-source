@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "official",
-  "version": "official-2026.12.12",
-  "updated": "2026-12-12",
+  "version": "official-2026.12.16",
+  "updated": "2026-12-16",
   "sources": [
     {
       "name": "official-github-raw",
@@ -10754,6 +10754,551 @@
           ],
           "size": 4644683,
           "layout": "flat"
+        }
+      }
+    },
+    {
+      "name": "vim",
+      "version": "9.2.1523",
+      "description": "Vim 9.2 (Vi IMproved) console editor from the official vim-win32-installer portable zip. Layout shim: every depth-1 entry of the upstream vim92 tree is enumerated (runtime directories as directory mappings, top-level exes/DLLs/runtime files as file mappings), so the payload lands flat in opt\u000bim - vim.exe beside its private DLLs (vim64.dll, libiconv-2.dll, libintl-8.dll, libsodium.dll, winpty64.dll) and the full runtime (autoload/colors/compiler/doc/ftplugin/indent/keymap/lang/macros/pack/plugin/spell/syntax/tools/tutor) - measured with the real wpm client in an isolated root: $VIMRUNTIME resolves to opt\u000bim and rust filetype+syntax detection works from there, no VIM/VIMRUNTIME environment variables. Exposes vim and vi; vi is a second mapping of the same vim.exe because a shim-layout alias cannot answer the name (the forwarder resolves its payload strictly by its own image name in shims.map, so an alias has no payload to run - zstd/unzstd is the same pattern). gvim.exe, xxd.exe, diff.exe, tee.exe and the install/uninstall helpers ship inside the payload but are not command-linked (winuxcmd already provides xxd as a builtin; vimdiff is `vim -d`). Version bumps: re-check the upstream tree's depth-1 entries - a new runtime directory or top-level file without a mapping is silently dropped. The arm64 zip ships the same tree minus GvimExt32 (upstream publishes no 32-bit GvimExt for arm64).",
+      "kind": "external",
+      "category": "editor",
+      "license": "Vim",
+      "homepage": "https://www.vim.org/",
+      "commands": [
+        "vim",
+        "vi"
+      ],
+      "artifacts": {
+        "windows-x64": {
+          "type": "zip",
+          "sha256": "8661a8f84544b98057be8bc599498b9d2f40707e6e36ad49acc2e6f610ffde38",
+          "urls": [
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_x64.zip"
+          ],
+          "files": [
+            {
+              "from": "vim/vim92/GvimExt32/",
+              "to": "GvimExt32/"
+            },
+            {
+              "from": "vim/vim92/GvimExt64/",
+              "to": "GvimExt64/"
+            },
+            {
+              "from": "vim/vim92/autoload/",
+              "to": "autoload/"
+            },
+            {
+              "from": "vim/vim92/bitmaps/",
+              "to": "bitmaps/"
+            },
+            {
+              "from": "vim/vim92/colors/",
+              "to": "colors/"
+            },
+            {
+              "from": "vim/vim92/compiler/",
+              "to": "compiler/"
+            },
+            {
+              "from": "vim/vim92/doc/",
+              "to": "doc/"
+            },
+            {
+              "from": "vim/vim92/ftplugin/",
+              "to": "ftplugin/"
+            },
+            {
+              "from": "vim/vim92/import/",
+              "to": "import/"
+            },
+            {
+              "from": "vim/vim92/indent/",
+              "to": "indent/"
+            },
+            {
+              "from": "vim/vim92/keymap/",
+              "to": "keymap/"
+            },
+            {
+              "from": "vim/vim92/lang/",
+              "to": "lang/"
+            },
+            {
+              "from": "vim/vim92/macros/",
+              "to": "macros/"
+            },
+            {
+              "from": "vim/vim92/pack/",
+              "to": "pack/"
+            },
+            {
+              "from": "vim/vim92/plugin/",
+              "to": "plugin/"
+            },
+            {
+              "from": "vim/vim92/spell/",
+              "to": "spell/"
+            },
+            {
+              "from": "vim/vim92/syntax/",
+              "to": "syntax/"
+            },
+            {
+              "from": "vim/vim92/tools/",
+              "to": "tools/"
+            },
+            {
+              "from": "vim/vim92/tutor/",
+              "to": "tutor/"
+            },
+            {
+              "from": "vim/vim92/vim-launcher/",
+              "to": "vim-launcher/"
+            },
+            {
+              "from": "vim/vim92/LICENSE.txt",
+              "to": "LICENSE.txt"
+            },
+            {
+              "from": "vim/vim92/README.txt",
+              "to": "README.txt"
+            },
+            {
+              "from": "vim/vim92/bugreport.vim",
+              "to": "bugreport.vim"
+            },
+            {
+              "from": "vim/vim92/defaults.vim",
+              "to": "defaults.vim"
+            },
+            {
+              "from": "vim/vim92/delmenu.vim",
+              "to": "delmenu.vim"
+            },
+            {
+              "from": "vim/vim92/diff.exe",
+              "to": "diff.exe"
+            },
+            {
+              "from": "vim/vim92/evim.vim",
+              "to": "evim.vim"
+            },
+            {
+              "from": "vim/vim92/filetype.vim",
+              "to": "filetype.vim"
+            },
+            {
+              "from": "vim/vim92/ftoff.vim",
+              "to": "ftoff.vim"
+            },
+            {
+              "from": "vim/vim92/ftplugin.vim",
+              "to": "ftplugin.vim"
+            },
+            {
+              "from": "vim/vim92/ftplugof.vim",
+              "to": "ftplugof.vim"
+            },
+            {
+              "from": "vim/vim92/gvim.exe",
+              "to": "gvim.exe"
+            },
+            {
+              "from": "vim/vim92/gvimrc_example.vim",
+              "to": "gvimrc_example.vim"
+            },
+            {
+              "from": "vim/vim92/indent.vim",
+              "to": "indent.vim"
+            },
+            {
+              "from": "vim/vim92/indoff.vim",
+              "to": "indoff.vim"
+            },
+            {
+              "from": "vim/vim92/install.exe",
+              "to": "install.exe"
+            },
+            {
+              "from": "vim/vim92/libiconv-2.dll",
+              "to": "libiconv-2.dll"
+            },
+            {
+              "from": "vim/vim92/libintl-8.dll",
+              "to": "libintl-8.dll"
+            },
+            {
+              "from": "vim/vim92/libsodium.dll",
+              "to": "libsodium.dll"
+            },
+            {
+              "from": "vim/vim92/macmap.vim",
+              "to": "macmap.vim"
+            },
+            {
+              "from": "vim/vim92/makemenu.vim",
+              "to": "makemenu.vim"
+            },
+            {
+              "from": "vim/vim92/menu.vim",
+              "to": "menu.vim"
+            },
+            {
+              "from": "vim/vim92/mswin.vim",
+              "to": "mswin.vim"
+            },
+            {
+              "from": "vim/vim92/optwin.vim",
+              "to": "optwin.vim"
+            },
+            {
+              "from": "vim/vim92/scripts.vim",
+              "to": "scripts.vim"
+            },
+            {
+              "from": "vim/vim92/synmenu.vim",
+              "to": "synmenu.vim"
+            },
+            {
+              "from": "vim/vim92/tee.exe",
+              "to": "tee.exe"
+            },
+            {
+              "from": "vim/vim92/termcap",
+              "to": "termcap"
+            },
+            {
+              "from": "vim/vim92/uninstall.exe",
+              "to": "uninstall.exe"
+            },
+            {
+              "from": "vim/vim92/uninstall.txt",
+              "to": "uninstall.txt"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vim.exe"
+            },
+            {
+              "from": "vim/vim92/vim.ico",
+              "to": "vim.ico"
+            },
+            {
+              "from": "vim/vim92/vim16x16_png.h",
+              "to": "vim16x16_png.h"
+            },
+            {
+              "from": "vim/vim92/vim32x32_png.h",
+              "to": "vim32x32_png.h"
+            },
+            {
+              "from": "vim/vim92/vim48x48_png.h",
+              "to": "vim48x48_png.h"
+            },
+            {
+              "from": "vim/vim92/vim64.dll",
+              "to": "vim64.dll"
+            },
+            {
+              "from": "vim/vim92/vimrc_example.vim",
+              "to": "vimrc_example.vim"
+            },
+            {
+              "from": "vim/vim92/vimrun.exe",
+              "to": "vimrun.exe"
+            },
+            {
+              "from": "vim/vim92/vimtutor.bat",
+              "to": "vimtutor.bat"
+            },
+            {
+              "from": "vim/vim92/winpty-agent.exe",
+              "to": "winpty-agent.exe"
+            },
+            {
+              "from": "vim/vim92/winpty64.dll",
+              "to": "winpty64.dll"
+            },
+            {
+              "from": "vim/vim92/xdg.vim",
+              "to": "xdg.vim"
+            },
+            {
+              "from": "vim/vim92/xxd.exe",
+              "to": "xxd.exe"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vi.exe"
+            }
+          ],
+          "size": 21590906,
+          "layout": "shim"
+        },
+        "windows-arm64": {
+          "type": "zip",
+          "sha256": "5cfcd3f884ea7320e974be704a11d6b63c7136767e12d768402263da914d2333",
+          "urls": [
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_arm64.zip"
+          ],
+          "files": [
+            {
+              "from": "vim/vim92/GvimExt64/",
+              "to": "GvimExt64/"
+            },
+            {
+              "from": "vim/vim92/autoload/",
+              "to": "autoload/"
+            },
+            {
+              "from": "vim/vim92/bitmaps/",
+              "to": "bitmaps/"
+            },
+            {
+              "from": "vim/vim92/colors/",
+              "to": "colors/"
+            },
+            {
+              "from": "vim/vim92/compiler/",
+              "to": "compiler/"
+            },
+            {
+              "from": "vim/vim92/doc/",
+              "to": "doc/"
+            },
+            {
+              "from": "vim/vim92/ftplugin/",
+              "to": "ftplugin/"
+            },
+            {
+              "from": "vim/vim92/import/",
+              "to": "import/"
+            },
+            {
+              "from": "vim/vim92/indent/",
+              "to": "indent/"
+            },
+            {
+              "from": "vim/vim92/keymap/",
+              "to": "keymap/"
+            },
+            {
+              "from": "vim/vim92/lang/",
+              "to": "lang/"
+            },
+            {
+              "from": "vim/vim92/macros/",
+              "to": "macros/"
+            },
+            {
+              "from": "vim/vim92/pack/",
+              "to": "pack/"
+            },
+            {
+              "from": "vim/vim92/plugin/",
+              "to": "plugin/"
+            },
+            {
+              "from": "vim/vim92/spell/",
+              "to": "spell/"
+            },
+            {
+              "from": "vim/vim92/syntax/",
+              "to": "syntax/"
+            },
+            {
+              "from": "vim/vim92/tools/",
+              "to": "tools/"
+            },
+            {
+              "from": "vim/vim92/tutor/",
+              "to": "tutor/"
+            },
+            {
+              "from": "vim/vim92/vim-launcher/",
+              "to": "vim-launcher/"
+            },
+            {
+              "from": "vim/vim92/LICENSE.txt",
+              "to": "LICENSE.txt"
+            },
+            {
+              "from": "vim/vim92/README.txt",
+              "to": "README.txt"
+            },
+            {
+              "from": "vim/vim92/bugreport.vim",
+              "to": "bugreport.vim"
+            },
+            {
+              "from": "vim/vim92/defaults.vim",
+              "to": "defaults.vim"
+            },
+            {
+              "from": "vim/vim92/delmenu.vim",
+              "to": "delmenu.vim"
+            },
+            {
+              "from": "vim/vim92/diff.exe",
+              "to": "diff.exe"
+            },
+            {
+              "from": "vim/vim92/evim.vim",
+              "to": "evim.vim"
+            },
+            {
+              "from": "vim/vim92/filetype.vim",
+              "to": "filetype.vim"
+            },
+            {
+              "from": "vim/vim92/ftoff.vim",
+              "to": "ftoff.vim"
+            },
+            {
+              "from": "vim/vim92/ftplugin.vim",
+              "to": "ftplugin.vim"
+            },
+            {
+              "from": "vim/vim92/ftplugof.vim",
+              "to": "ftplugof.vim"
+            },
+            {
+              "from": "vim/vim92/gvim.exe",
+              "to": "gvim.exe"
+            },
+            {
+              "from": "vim/vim92/gvimrc_example.vim",
+              "to": "gvimrc_example.vim"
+            },
+            {
+              "from": "vim/vim92/indent.vim",
+              "to": "indent.vim"
+            },
+            {
+              "from": "vim/vim92/indoff.vim",
+              "to": "indoff.vim"
+            },
+            {
+              "from": "vim/vim92/install.exe",
+              "to": "install.exe"
+            },
+            {
+              "from": "vim/vim92/libiconv-2.dll",
+              "to": "libiconv-2.dll"
+            },
+            {
+              "from": "vim/vim92/libintl-8.dll",
+              "to": "libintl-8.dll"
+            },
+            {
+              "from": "vim/vim92/libsodium.dll",
+              "to": "libsodium.dll"
+            },
+            {
+              "from": "vim/vim92/macmap.vim",
+              "to": "macmap.vim"
+            },
+            {
+              "from": "vim/vim92/makemenu.vim",
+              "to": "makemenu.vim"
+            },
+            {
+              "from": "vim/vim92/menu.vim",
+              "to": "menu.vim"
+            },
+            {
+              "from": "vim/vim92/mswin.vim",
+              "to": "mswin.vim"
+            },
+            {
+              "from": "vim/vim92/optwin.vim",
+              "to": "optwin.vim"
+            },
+            {
+              "from": "vim/vim92/scripts.vim",
+              "to": "scripts.vim"
+            },
+            {
+              "from": "vim/vim92/synmenu.vim",
+              "to": "synmenu.vim"
+            },
+            {
+              "from": "vim/vim92/tee.exe",
+              "to": "tee.exe"
+            },
+            {
+              "from": "vim/vim92/termcap",
+              "to": "termcap"
+            },
+            {
+              "from": "vim/vim92/uninstall.exe",
+              "to": "uninstall.exe"
+            },
+            {
+              "from": "vim/vim92/uninstall.txt",
+              "to": "uninstall.txt"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vim.exe"
+            },
+            {
+              "from": "vim/vim92/vim.ico",
+              "to": "vim.ico"
+            },
+            {
+              "from": "vim/vim92/vim16x16_png.h",
+              "to": "vim16x16_png.h"
+            },
+            {
+              "from": "vim/vim92/vim32x32_png.h",
+              "to": "vim32x32_png.h"
+            },
+            {
+              "from": "vim/vim92/vim48x48_png.h",
+              "to": "vim48x48_png.h"
+            },
+            {
+              "from": "vim/vim92/vim64.dll",
+              "to": "vim64.dll"
+            },
+            {
+              "from": "vim/vim92/vimrc_example.vim",
+              "to": "vimrc_example.vim"
+            },
+            {
+              "from": "vim/vim92/vimrun.exe",
+              "to": "vimrun.exe"
+            },
+            {
+              "from": "vim/vim92/vimtutor.bat",
+              "to": "vimtutor.bat"
+            },
+            {
+              "from": "vim/vim92/winpty-agent.exe",
+              "to": "winpty-agent.exe"
+            },
+            {
+              "from": "vim/vim92/winpty64.dll",
+              "to": "winpty64.dll"
+            },
+            {
+              "from": "vim/vim92/xdg.vim",
+              "to": "xdg.vim"
+            },
+            {
+              "from": "vim/vim92/xxd.exe",
+              "to": "xxd.exe"
+            },
+            {
+              "from": "vim/vim92/vim.exe",
+              "to": "vi.exe"
+            }
+          ],
+          "size": 19203814,
+          "layout": "shim"
         }
       }
     }
