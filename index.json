@@ -3908,7 +3908,7 @@
     },
     {
       "name": "sysinternals-suite",
-      "version": "2026.08.19",
+      "version": "2026.12.15",
       "description": "Complete set of Sysinternals utilities for system management, diagnostics and troubleshooting.",
       "kind": "external",
       "category": "system",
@@ -3955,6 +3955,7 @@
         "procdump",
         "procexp",
         "procmon",
+        "procmonc",
         "psexec",
         "psfile",
         "psgetsid",
@@ -3993,7 +3994,7 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "ec1c22581518e5a8661ec26886bc2eaefe9e59cf2ad7fba41926c19d356de169",
+          "sha256": "a5efcaa6bed325554d53d859ffa07acf1a8a151adb19f32f8cb1920a1472a6b0",
           "urls": [
             "https://download.sysinternals.com/files/SysinternalsSuite.zip"
           ],
@@ -4339,6 +4340,14 @@
               "to": "Procmon64.exe"
             },
             {
+              "from": "procmonc.exe",
+              "to": "procmonc.exe"
+            },
+            {
+              "from": "procmonc64.exe",
+              "to": "procmonc64.exe"
+            },
+            {
               "from": "PsExec.exe",
               "to": "PsExec.exe"
             },
@@ -4531,11 +4540,11 @@
               "to": "sync64.exe"
             },
             {
-              "from": "Sysmon.exe",
+              "from": "sysmon.exe",
               "to": "Sysmon.exe"
             },
             {
-              "from": "Sysmon64.exe",
+              "from": "sysmon64.exe",
               "to": "Sysmon64.exe"
             },
             {
@@ -4603,7 +4612,7 @@
               "to": "ZoomIt64.exe"
             }
           ],
-          "size": 201674596,
+          "size": 377893883,
           "layout": "shim"
         }
       }
@@ -5605,7 +5614,7 @@
           "type": "exe",
           "sha256": "c8db13ebeda31497f354c0e950809db0ae9b2a2a69b8afee68c128c37300c157",
           "urls": [
-            "https://dl.min.io/client/mc/release/windows-amd64/mc.exe"
+            "https://github.com/minio/mc/releases/download/RELEASE.2025-08-13T08-35-41Z/mc.windows-amd64.RELEASE.2025-08-13T08-35-41Z.exe"
           ],
           "files": [
             {
@@ -7870,7 +7879,7 @@
     },
     {
       "name": "xan",
-      "version": "0.4.0",
+      "version": "0.60.0",
       "description": "CSV processing tool powered by Polars — SIMD-accelerated, parallel queries.",
       "kind": "external",
       "category": "data",
@@ -7883,7 +7892,7 @@
           "type": "zip",
           "sha256": "e7ad980fb033381f0ae8445330328e086f92443828f89b3e5a6777409b2ec3bd",
           "urls": [
-            "https://github.com/medialab/xan/releases/latest/download/xan-x86_64-pc-windows-msvc.zip"
+            "https://github.com/medialab/xan/releases/download/0.60.0/xan-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -8861,9 +8870,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "34cea9009a8099acdaf85147b971d95f65efabfa63fb3aea7d3e2b73e6f517c3",
+          "sha256": "b89854b7435b4c3e3aea948b36e75395427fa631e03167de522bf7a0cfd3c5c7",
           "urls": [
-            "https://github.com/rtk-ai/rtk/releases/latest/download/rtk-x86_64-pc-windows-msvc.zip"
+            "https://github.com/rtk-ai/rtk/releases/download/v0.37.2/rtk-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -8871,7 +8880,7 @@
               "to": "rtk.exe"
             }
           ],
-          "size": 4041041
+          "size": 3810112
         }
       }
     },
@@ -9527,7 +9536,7 @@
           "type": "zip",
           "sha256": "6255fc1998220833d22b221e5c740895ada2a5fbaf31587e799276c59da7dab2",
           "urls": [
-            "https://github.com/epi052/feroxbuster/releases/latest/download/x86_64-windows-feroxbuster.exe.zip"
+            "https://github.com/epi052/feroxbuster/releases/download/v2.13.1/x86_64-windows-feroxbuster.exe.zip"
           ],
           "files": [
             {
