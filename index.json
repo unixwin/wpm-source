@@ -10058,7 +10058,8 @@
       "kind": "external",
       "license": "BSD-2-Clause",
       "commands": [
-        "bsdtar"
+        "bsdtar",
+        "tar"
       ],
       "artifacts": {
         "windows-x64": {
@@ -10071,6 +10072,10 @@
             {
               "from": "tar_windows_x86_64.exe",
               "to": "bsdtar.exe"
+            },
+            {
+              "from": "tar_windows_x86_64.exe",
+              "to": "tar.exe"
             }
           ],
           "size": 1960448
@@ -10085,6 +10090,10 @@
             {
               "from": "tar_windows_arm64.exe",
               "to": "bsdtar.exe"
+            },
+            {
+              "from": "tar_windows_arm64.exe",
+              "to": "tar.exe"
             }
           ],
           "size": 1685504
