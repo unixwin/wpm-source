@@ -10569,6 +10569,7 @@
       "commands": [
         "gcc",
         "g++",
+        "gfortran",
         "ar",
         "as",
         "ld",
@@ -10586,7 +10587,7 @@
         "mingw32-make",
         "gdb"
       ],
-      "description": "WinLibs MinGW-w64 standalone build: GCC 16.2.0 + binutils + GNU make (mingw32-make) + GDB on the UCRT runtime, relocatable without MSYS; no POSIX shell ships - pair with niubash/rubash for configure scripts.",
+      "description": "WinLibs MinGW-w64 standalone build: GCC 16.2.0 (gcc/g++/gfortran) + binutils + GNU make (mingw32-make) + GDB on the UCRT runtime, relocatable without MSYS; no POSIX shell ships - pair with niubash/rubash for configure scripts.",
       "artifacts": {
         "windows-x64": {
           "type": "zip",
