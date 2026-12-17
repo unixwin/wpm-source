@@ -1,0 +1,82 @@
+name: index-health
+
+# Weekly sweep of every artifact URL in index.json: stream-download,
+# verify sha256 + size against the pin, and keep ONE tracking issue
+# (label: index-health) in step with what is drifting. Born from
+# niubash #1313, where a restructured upstream site broke
+# `wpm install wget` and a user found it before we did.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shard ${{ matrix.shard }}
+        run: |
+          python3 scripts/check_index_health.py \
+            --shard "${{ matrix.shard }}" \
+            --out "health-${{ strategy.job-index }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: health-${{ strategy.job-index }}
+          path: health-${{ strategy.job-index }}.json
+
+  report:
+    needs: sweep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Merge reports and sync the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYEOF'
+          import glob, json
+          checked, bad = 0, []
+          for f in glob.glob("health-*.json"):
+              d = json.load(open(f))
+              checked += d["checked"]; bad += d["unhealthy"]
+          lines = [f"Index health sweep: {checked} artifacts checked, {len(bad)} unhealthy.", ""]
+          for r in bad:
+              lines.append(f"## {r['name']} {r['version']} ({r['arch']}, {r['type']})")
+              lines.append(f"pinned sha256 `{r['sha256']}`, size {r['size']}")
+              for c in r["checks"]:
+                  extra = c.get("actual_sha256", c.get("actual_size", ""))
+                  lines.append(f"- {c['status']} {extra} — {c['url']}")
+              lines.append("")
+          lines.append("Remediation: mirror the artifact into unixwin/wpm-artifacts and repoint the index entry, or update the pin if upstream legitimately re-released.")
+          open("issue-body.md", "w").write("\n".join(lines))
+          print("\n".join(lines[:3]))
+          with open("drift-count.txt", "w") as fh: fh.write(str(len(bad)))
+          PYEOF
+          DRIFT=$(cat drift-count.txt)
+          EXISTING=$(gh issue list --label index-health --state open --json number --jq '.[0].number // empty')
+          if [ "$DRIFT" -gt 0 ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file issue-body.md
+              gh issue comment "$EXISTING" --body "Sweep $(date -u +%F): $DRIFT unhealthy artifact(s), report refreshed in the issue body."
+            else
+              gh issue create --label index-health \
+                --title "index-health: $DRIFT artifact(s) failing hash/size verification" \
+                --body-file issue-body.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "Sweep $(date -u +%F): all artifacts verify against their pins. Closing."
+          fi
