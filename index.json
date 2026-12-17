@@ -1595,10 +1595,10 @@
       ],
       "artifacts": {
         "windows-x64": {
-          "type": "zip",
-          "sha256": "7b0addf04edd370307aa6005f0c08a171a319cccd4403663daca5478860b3056",
+          "type": "exe",
+          "sha256": "6136e66e41acd14c409c2d3eb10d48a32febaba04267303d0460ed3bee746cc5",
           "urls": [
-            "https://eternallybored.org/misc/wget/releases/wget-1.21.4-win64.zip"
+            "https://eternallybored.org/misc/wget/old/1.21.4/64/wget.exe"
           ],
           "files": [
             {
@@ -1606,15 +1606,15 @@
               "to": "wget.exe"
             }
           ],
-          "size": 5328286
+          "size": 7046072
         },
         "windows-arm64": {
-          "type": "zip",
-          "sha256": "351139852fd719ba1d660c67e82442c4344a53ab210a629c6d6b1fba9446b1c5",
+          "type": "exe",
+          "sha256": "356df847b5be2478b74ecbe9ae0b2150ef328b10073f93b0e1719e4c88bada02",
           "urls": [
-            "https://eternallybored.org/misc/wget/releases/wget-1.21.4-winarm64.zip"
+            "https://eternallybored.org/misc/wget/old/1.21.4/a64/wget.exe"
           ],
-          "size": 3980128,
+          "size": 5811088,
           "files": [
             {
               "from": "wget.exe",
