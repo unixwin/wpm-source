@@ -6,7 +6,7 @@ An artifact is healthy if ANY of its URLs verifies (urls are mirrors).
 Exit code is always 0; drift is reported in the JSON (the workflow decides
 what to do with it) so one bad host never fails the whole sweep.
 """
-import argparse, hashlib, json, sys, urllib.request, urllib.error
+import argparse, hashlib, json, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
@@ -19,10 +19,13 @@ def is_third_party(url):
 
 def check_url(url, expected_sha, expected_size):
     h = hashlib.sha256(); n = 0
+    deadline = time.monotonic() + 900  # a trickling host must not hold a shard hostage
     try:
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=60) as r:
             while True:
+                if time.monotonic() > deadline:
+                    return {"url": url, "status": "timeout_900s", "actual_size": n}
                 chunk = r.read(1 << 20)
                 if not chunk: break
                 h.update(chunk); n += len(chunk)
