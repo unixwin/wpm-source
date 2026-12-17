@@ -1585,7 +1585,7 @@
     },
     {
       "name": "wget",
-      "version": "1.21.4",
+      "version": "1.25.0",
       "description": "GNU Wget non-interactive network downloader for Windows.",
       "kind": "external",
       "category": "network",
@@ -1596,9 +1596,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "6136e66e41acd14c409c2d3eb10d48a32febaba04267303d0460ed3bee746cc5",
+          "sha256": "decb45a88735aadfb9532edaef58b73db4449ed0b354dd5a3c2eebd081bccd0e",
           "urls": [
-            "https://eternallybored.org/misc/wget/old/1.21.4/64/wget.exe"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/wget-1.25.0/wget-1.25.0-win-windows-x64.exe"
           ],
           "files": [
             {
@@ -1606,15 +1606,15 @@
               "to": "wget.exe"
             }
           ],
-          "size": 7046072
+          "size": 6004736
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "356df847b5be2478b74ecbe9ae0b2150ef328b10073f93b0e1719e4c88bada02",
+          "sha256": "edf4cc83fd272a6536f57f96cc9d9e86ba0c0f3851e4338a5adaf0714b091fb1",
           "urls": [
-            "https://eternallybored.org/misc/wget/old/1.21.4/a64/wget.exe"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/wget-1.25.0/wget-1.25.0-win-windows-arm64.exe"
           ],
-          "size": 5811088,
+          "size": 5635072,
           "files": [
             {
               "from": "wget.exe",
