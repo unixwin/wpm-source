@@ -2195,7 +2195,7 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 61980672,
+          "size": 61075456,
           "sha256": "ba76657b79d0ebcc3c029c171fc83c96351ba5ce0e71d185f1e5b8b873360a5f",
           "urls": [
             "https://dl.k8s.io/release/v1.36.3/bin/windows/amd64/kubectl.exe"
