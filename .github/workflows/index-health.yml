@@ -67,16 +67,16 @@ jobs:
           with open("drift-count.txt", "w") as fh: fh.write(str(len(bad)))
           PYEOF
           DRIFT=$(cat drift-count.txt)
-          EXISTING=$(gh issue list --label index-health --state open --json number --jq '.[0].number // empty')
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --label index-health --state open --json number --jq '.[0].number // empty')
           if [ "$DRIFT" -gt 0 ]; then
             if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file issue-body.md
-              gh issue comment "$EXISTING" --body "Sweep $(date -u +%F): $DRIFT unhealthy artifact(s), report refreshed in the issue body."
+              gh issue edit "$EXISTING" --repo "${{ github.repository }}" --body-file issue-body.md
+              gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "Sweep $(date -u +%F): $DRIFT unhealthy artifact(s), report refreshed in the issue body."
             else
-              gh issue create --label index-health \
+              gh issue create --repo "${{ github.repository }}" --label index-health \
                 --title "index-health: $DRIFT artifact(s) failing hash/size verification" \
                 --body-file issue-body.md
             fi
           elif [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Sweep $(date -u +%F): all artifacts verify against their pins. Closing."
+            gh issue close "$EXISTING" --repo "${{ github.repository }}" --comment "Sweep $(date -u +%F): all artifacts verify against their pins. Closing."
           fi
