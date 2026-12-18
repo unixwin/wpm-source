@@ -210,8 +210,7 @@
       "kind": "external",
       "license": "MIT",
       "commands": [
-        "winuxcmd",
-        "wpm"
+        "winuxcmd"
       ],
       "artifacts": {
         "windows-x64": {
@@ -224,10 +223,6 @@
             {
               "from": "winuxcmd.exe",
               "to": "winuxcmd.exe"
-            },
-            {
-              "from": "winuxcmd.exe",
-              "to": "wpm.exe"
             },
             {
               "from": "winuxcmd-shim.exe",
@@ -246,10 +241,6 @@
             {
               "from": "winuxcmd.exe",
               "to": "winuxcmd.exe"
-            },
-            {
-              "from": "winuxcmd.exe",
-              "to": "wpm.exe"
             },
             {
               "from": "winuxcmd-shim.exe",
