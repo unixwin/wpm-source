@@ -291,8 +291,8 @@
     },
     {
       "name": "awk",
-      "version": "5.4.1",
-      "description": "GNU Awk 5.4.1 (gawk) installed as a real awk.exe in usr/bin. Supports GNU extensions such as FPAT, IGNORECASE, FIELDWIDTHS and gensub. GoAWK remains available via the 'goawk' package.",
+      "version": "5.4.2",
+      "description": "GNU Awk 5.4.2 (gawk) installed as a real awk.exe in usr/bin. Native x86_64 build (MinGW-w64/UCRT) with an embedded UTF-8 activeCodePage manifest, so non-ASCII program text, ENVIRON and file names arrive intact regardless of the system ANSI code page (niubash#1307). Supports GNU extensions such as FPAT, IGNORECASE, FIELDWIDTHS and gensub. GoAWK remains available via the 'goawk' package.",
       "kind": "external",
       "category": "text",
       "license": "GPL-3.0-or-later",
@@ -302,9 +302,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "25373ae83ec539dbe8b4208e1b4c1afa891f902df1a19138ecda5451ccded4b6",
+          "sha256": "f20d333229da6c37ff8b58c619d59768af62e3eeef894d6e437c1304e89227f9",
           "urls": [
-            "https://github.com/unixwin/wpm-artifacts/releases/download/gawk-5.4.1/gawk-5.4.1-win-x64.zip"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/gawk-5.4.2-unixwin1/gawk-5.4.2-unixwin1-win-x64.zip"
           ],
           "files": [
             {
@@ -320,26 +320,26 @@
               "to": "libmpfr-6.dll"
             },
             {
-              "from": "bin/libncurses6.dll",
-              "to": "libncurses6.dll"
-            },
-            {
-              "from": "bin/libgcc_s_dw2-1.dll",
-              "to": "libgcc_s_dw2-1.dll"
-            },
-            {
               "from": "bin/libreadline8.dll",
               "to": "libreadline8.dll"
+            },
+            {
+              "from": "bin/libncursesw6.dll",
+              "to": "libncursesw6.dll"
+            },
+            {
+              "from": "bin/libwinpthread-1.dll",
+              "to": "libwinpthread-1.dll"
             }
           ],
-          "size": 7781989
+          "size": 3568545
         }
       }
     },
     {
       "name": "gawk",
-      "version": "5.4.1-unixwin2",
-      "description": "GNU Awk with GMP/MPFR bignum support; 32-bit build runs on x64 via WOW64. Mirrored from ezwinports via unixwin/wpm-artifacts. unixwin2 restores libncurses6.dll + libgcc_s_dw2-1.dll — transitively imported (libmpfr-6 -> libgcc_s_dw2-1; libreadline8 -> libncurses6 + libgcc_s_dw2-1); unixwin1 dropped them and gawk died with 0xC0000135 on clean machines (wpm-artifacts#2, niubash release run 39233051251).",
+      "version": "5.4.2-unixwin1",
+      "description": "GNU Awk 5.4.2 with GMP/MPFR bignum support. Native x86_64 build (WinLibs MinGW-w64/UCRT, built by unixwin — see wpm-artifacts build-gawk-ucrt) with an embedded UTF-8 activeCodePage manifest: non-ASCII argv, ENVIRON and file names are delivered as UTF-8 regardless of the system ANSI code page (fixes niubash#1307; the previous ezwinports MSVCRT build corrupted them). On Windows versions before 1903 the manifest entry is ignored and behaviour matches the old build.",
       "kind": "external",
       "category": "text",
       "license": "GPL-3.0-or-later",
@@ -349,9 +349,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "25373ae83ec539dbe8b4208e1b4c1afa891f902df1a19138ecda5451ccded4b6",
+          "sha256": "f20d333229da6c37ff8b58c619d59768af62e3eeef894d6e437c1304e89227f9",
           "urls": [
-            "https://github.com/unixwin/wpm-artifacts/releases/download/gawk-5.4.1-unixwin2/gawk-5.4.1-unixwin2-win-x64.zip"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/gawk-5.4.2-unixwin1/gawk-5.4.2-unixwin1-win-x64.zip"
           ],
           "files": [
             {
@@ -375,15 +375,15 @@
               "to": "libreadline8.dll"
             },
             {
-              "from": "bin/libncurses6.dll",
-              "to": "libncurses6.dll"
+              "from": "bin/libncursesw6.dll",
+              "to": "libncursesw6.dll"
             },
             {
-              "from": "bin/libgcc_s_dw2-1.dll",
-              "to": "libgcc_s_dw2-1.dll"
+              "from": "bin/libwinpthread-1.dll",
+              "to": "libwinpthread-1.dll"
             }
           ],
-          "size": 7781989,
+          "size": 3568545,
           "layout": "shim"
         }
       }
