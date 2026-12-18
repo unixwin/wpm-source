@@ -226,6 +226,10 @@
               "to": "winuxcmd.exe"
             },
             {
+              "from": "winuxcmd.exe",
+              "to": "wpm.exe"
+            },
+            {
               "from": "winuxcmd-shim.exe",
               "to": "winuxcmd-shim.exe"
             }
@@ -242,6 +246,10 @@
             {
               "from": "winuxcmd.exe",
               "to": "winuxcmd.exe"
+            },
+            {
+              "from": "winuxcmd.exe",
+              "to": "wpm.exe"
             },
             {
               "from": "winuxcmd-shim.exe",
