@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "official",
-  "version": "official-2026.12.16",
-  "updated": "2026-12-16",
+  "version": "official-2026.12.18",
+  "updated": "2026-12-18",
   "sources": [
     {
       "name": "official-github-raw",
@@ -205,7 +205,7 @@
     },
     {
       "name": "winuxcmd",
-      "version": "1.2.8",
+      "version": "1.2.9",
       "description": "WinuxCmd core command set",
       "kind": "external",
       "license": "MIT",
@@ -215,9 +215,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "2f68b834305532fff399093fe2ec5ed9c795aab37838816d201ca7e3b6fa707d",
+          "sha256": "adb1d1eda024ef6bc2ff5e580eb8ea560b386de7acd6067862dff358816cf945",
           "urls": [
-            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.8/WinuxCmd-1.2.8-win-x64.zip"
+            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.9/WinuxCmd-1.2.9-win-x64.zip"
           ],
           "files": [
             {
@@ -229,13 +229,13 @@
               "to": "winuxcmd-shim.exe"
             }
           ],
-          "size": 3804735
+          "size": 3844791
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "50de248c8af656f91d2348c4954ca6db0bc6be0731dbc59b71649a99bc10a6f9",
+          "sha256": "4a240d6bf8c6844309ad2593bcc515e7dbdb5f9af0a36647d2c23c17175bfe7f",
           "urls": [
-            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.8/WinuxCmd-1.2.8-win-arm64.zip"
+            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.9/WinuxCmd-1.2.9-win-arm64.zip"
           ],
           "files": [
             {
@@ -247,7 +247,7 @@
               "to": "winuxcmd-shim.exe"
             }
           ],
-          "size": 3504085
+          "size": 3548718
         }
       }
     },
