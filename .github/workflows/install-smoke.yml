@@ -101,8 +101,8 @@ jobs:
           if ($env:PACKAGES_INPUT) {
             $mode = 'list'
           } elseif ('${{ github.event_name }}' -eq 'pull_request') {
-            if ((Test-Path changed.txt) -and
-                (Get-Content changed.txt -Raw).Trim()) {
+            $changed = Get-Content changed.txt -Raw -ErrorAction SilentlyContinue
+            if ($changed -and $changed.Trim()) {
               $mode = 'changed'
             } else {
               $mode = 'core'
