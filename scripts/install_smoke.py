@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """wpm install smoke test: for a scoped set of packages, run a real
-`wpm install` into a throwaway root, verify every declared command link
-lands in <root>/bin, and smoke-run each linked command with --version.
+`wpm install` into a throwaway root (seeded with the winuxcmd core, like
+a real user's root), verify every declared command link lands in
+<root>/bin, and smoke-run each linked command with --version or an
+equivalent form (`version --client`, then `--help`: kubectl-class tools
+have no --version flag).
 
 The weekly index-health sweep proves the artifact bytes still match the
 pin; this proves the packages still INSTALL and START (files mapping,
@@ -90,6 +93,14 @@ def tail(text, lines=6):
     return " | ".join(ls[-lines:])[:600]
 
 
+PROBE_FORMS = (("--version",), ("version", "--client"), ("--help",))
+
+
+def wpm_install(wpm, root, name, size):
+    return run([wpm, "-r", root, "-s", "smoke", "install", name,
+                "-y", "--no-path"], install_timeout(size or 0))
+
+
 def test_package(wpm, source_url, work, name, pkg, keep_roots):
     art = pkg["artifacts"]["windows-x64"]
     commands = pkg.get("commands") or []
@@ -104,10 +115,20 @@ def test_package(wpm, source_url, work, name, pkg, keep_roots):
             res.update(stage="install",
                        detail=f"source add rc={rc}: {tail(out)}")
             return res
+        # A real user's root always carries the winuxcmd core (wpm itself
+        # ships inside it), and shim-layout packages need its dispatcher
+        # in usr/bin: `wpm -r <bare root> install gawk` fails with
+        # "winuxcmd.exe not found; shims were not created". Seed the core
+        # first so the verdict is about the package, not the bare root.
+        if name != "winuxcmd":
+            rc, out = wpm_install(wpm, root, "winuxcmd", 4_000_000)
+            if rc != 0:
+                res.update(stage="install",
+                           detail=f"core seed rc={rc}: {tail(out)}")
+                return res
+            res["seeded_core"] = True
         t0 = time.monotonic()
-        rc, out = run([wpm, "-r", root, "-s", "smoke", "install", name,
-                       "-y", "--no-path"],
-                      install_timeout(art.get("size") or 0))
+        rc, out = wpm_install(wpm, root, name, art.get("size"))
         res["install_seconds"] = round(time.monotonic() - t0, 1)
         if rc != 0:
             res.update(stage="install",
@@ -124,13 +145,22 @@ def test_package(wpm, source_url, work, name, pkg, keep_roots):
             return res
         for cmd in commands:
             link = os.path.join(root, "bin", cmd + ".exe")
-            rc, out = run([link, "--version"], PROBE_TIMEOUT)
-            first = next((ln.strip() for ln in out.splitlines() if ln.strip()),
-                         "")
-            res["probes"][cmd] = {"rc": rc, "first_line": first[:200]}
-            if rc != 0:
+            probe = None
+            for form in PROBE_FORMS:
+                rc, out = run([link, *form], PROBE_TIMEOUT)
+                first = next((ln.strip() for ln in out.splitlines()
+                              if ln.strip()), "")
+                probe = {"form": " ".join(form), "rc": rc,
+                         "first_line": first[:200], "tail": tail(out, 3)}
+                if rc == 0:
+                    break
+            res["probes"][cmd] = {k: probe[k] for k in ("form", "rc",
+                                                        "first_line")}
+            if probe["rc"] != 0:
                 res.update(stage="probe",
-                           detail=f"{cmd} --version rc={rc}: {tail(out, 3)}")
+                           detail=f"{cmd}: no probe form exited 0 "
+                                  f"(last {probe['form']} rc={probe['rc']}): "
+                                  f"{probe['tail']}")
         return res
     finally:
         if not keep_roots:
