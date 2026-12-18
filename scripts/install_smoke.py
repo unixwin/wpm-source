@@ -75,10 +75,10 @@ def select(index, mode, packages_arg, changed_file, week):
     return chosen, missing
 
 
-def run(cmd, timeout):
+def run(cmd, timeout, env=None):
     try:
         r = subprocess.run(cmd, capture_output=True, text=True,
-                           errors="replace", timeout=timeout,
+                           errors="replace", timeout=timeout, env=env,
                            stdin=subprocess.DEVNULL)
         out = (r.stdout or "") + (r.stderr or "")
         return r.returncode, out
@@ -143,11 +143,19 @@ def test_package(wpm, source_url, work, name, pkg, keep_roots):
         if name in SKIP_PROBE:
             res["probes"] = {"_skipped": SKIP_PROBE[name]}
             return res
+        # Probes run in an activated-root environment (the root's bin and
+        # usr/bin on PATH, as winux-activate sets up for real users), so a
+        # command is judged the way a user would launch it.
+        env = dict(os.environ)
+        env["PATH"] = (os.path.join(root, "bin") + os.pathsep
+                       + os.path.join(root, "usr", "bin") + os.pathsep
+                       + env.get("PATH", ""))
+        failed_cmds = []
         for cmd in commands:
             link = os.path.join(root, "bin", cmd + ".exe")
             probe = None
             for form in PROBE_FORMS:
-                rc, out = run([link, *form], PROBE_TIMEOUT)
+                rc, out = run([link, *form], PROBE_TIMEOUT, env=env)
                 first = next((ln.strip() for ln in out.splitlines()
                               if ln.strip()), "")
                 probe = {"form": " ".join(form), "rc": rc,
@@ -157,10 +165,12 @@ def test_package(wpm, source_url, work, name, pkg, keep_roots):
             res["probes"][cmd] = {k: probe[k] for k in ("form", "rc",
                                                         "first_line")}
             if probe["rc"] != 0:
-                res.update(stage="probe",
-                           detail=f"{cmd}: no probe form exited 0 "
-                                  f"(last {probe['form']} rc={probe['rc']}): "
-                                  f"{probe['tail']}")
+                failed_cmds.append(f"{cmd} (last {probe['form']} "
+                                   f"rc={probe['rc']}: {probe['tail']})")
+        if failed_cmds:
+            res.update(stage="probe",
+                       detail="no probe form exited 0: "
+                              + "; ".join(failed_cmds))
         return res
     finally:
         if not keep_roots:
