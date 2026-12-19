@@ -42,7 +42,8 @@
   "artifacts": {                  // 按平台分组的安装包
     "windows-x64": Artifact,
     "windows-arm64": Artifact     // 可选
-  }
+  },
+  "update": { ... }               // 可选:自动更新配置,见「Package.update」节
 }
 ```
 
@@ -69,6 +70,31 @@
 
 - `flat`(默认):所有映射文件直接装入 `usr\bin\`,适用于单 exe 包。
 - `shim`:载荷(exe + 私有 DLL)自包含安装到 `<root>\opt\<pkg>\`;`usr\bin\<cmd>.exe` 是 winuxcmd.exe 自身的硬链接,运行时由分发器转发到 `opt\<pkg>\<cmd>.exe`。DLL 与真 exe 同目录,天然解析、无跨包冲突;卸载即删目录。适用于带 DLL 或多文件的包(ncat/qpdf/gawk/curl/xz/bzip2/sysinternals-suite)。
+
+### Package.update(自动更新配置)
+
+`update` 段供索引自动更新机器人(`scripts/excavate.py`,由 `.github/workflows/excavator.yml` 每 6 小时驱动)消费,wpm 本体忽略该字段。仿 Scoop 的 `checkver` + `autoupdate`:每包预埋「去哪查最新版」与「新版下载地址怎么拼」,机器人轮询发现新版后下载构件、实测 sha256 + size、校验 `files` 映射在新构件里仍存在,然后**逐包开 PR**(不直推 main、不自动合并;PR 由队长复核、install-smoke 把关)。
+
+```jsonc
+"update": {
+  "mode": "auto",                 // auto | manual;配不了自动化的包必须显式写 manual + reason,不许缺省
+  "source": "github",             // auto 时必填:github | url
+  "repo": "BurntSushi/ripgrep",   // source=github:上游仓库
+  "tag_template": "v$version",    // source=github:上游 tag 拼法($version 占位;复合 tag 用 tag_regex + $match<Name>)
+  "url_templates": {              // 每 arch 一条下载地址模板,占位符见下
+    "windows-x64": "https://github.com/.../releases/download/v$version/ripgrep-$version-x86_64-pc-windows-msvc.zip"
+  },
+  "hash": "download",             // download(下载实测)| sums(读上游校验文件,仍下载交叉验证)
+  "mirror": false,                // true:新构件先发布到 unixwin/wpm-artifacts,urls 写 [镜像, 上游]
+  "reason": "..."                 // mode=manual 时必填:为什么不能自动化
+}
+```
+
+- `source: "github"`:取该仓库最新正式 release(跳过 draft / prerelease),用 `tag_template`(或 `tag_regex` + `version_template`)从 tag 还原版本号;`version_from: "asset"` + `asset_regex` 时改从 release 资产文件名提取版本(python-build-standalone 这类日期 tag 仓库)。
+- `source: "url"`:`check_url` 返回最新版(纯文本或 JSON;JSON 用 `jsonpath` 取字段),`version_regex` 抓版本号。适用于 dl.k8s.io、HashiCorp checkpoint、go.dev、nodejs.org 这类有机器可读版本端点的官网直链包。端点返回版本列表时用 `jsonpath_list` + `version_field` 逐项扫描,配 `version_reject`(正则)跳过不要的版本(如 nodejs.org 列表最前的下一大版本 alpha)。
+- 模板占位符:`$version`、`$version_core`(纯数字点分核心)、`$version_nodot` / `$version_us` / `$version_dash`(点换空 / 下划线 / 连字符)、`$version_mm`(前两段)、`$version_major`、`$tag`(上游原始 tag)、`$tagq`(URL 编码后的 tag)、`$match<Name>`(`tag_regex` 命名组)。
+- **自检契约**:任一 auto 配置把当前钉住的版本号喂回模板,必须逐字节还原出当前 `urls[0]`,且当前 tag 必须能解析回当前版本。`python3 scripts/excavate.py --validate` 全量校验;过不了自检的配置不许合入(生成时会降级为 manual 并写明原因,典型如双 arch 钉了不同上游版本)。
+- `mirror: true` 只给非 GitHub 直链包(防腐口径:第三方直链必须镜像);GitHub releases 托管的包直链上游,健康巡检盯梢。
 
 ## 2. wpm --json 输出契约
 
