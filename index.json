@@ -3165,7 +3165,7 @@
     },
     {
       "name": "pandoc",
-      "version": "3.10.1",
+      "version": "3.15",
       "description": "Universal document converter.",
       "kind": "external",
       "category": "document",
@@ -3176,9 +3176,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "4725a1883e2171c2e181e6fd45003acb59ca4e9cbe031fdd3b79ef0d697d36aa",
+          "sha256": "e2a4ef90759932b574f4e4afcf624b7f8b9b14cbba8744e86266a9096d351247",
           "urls": [
-            "https://github.com/jgm/pandoc/releases/download/3.10.1/pandoc-3.10.1-windows-x86_64.zip"
+            "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip"
           ],
           "files": [
             {
@@ -3186,7 +3186,7 @@
               "to": "pandoc.exe"
             }
           ],
-          "size": 41675076
+          "size": 46261717
         }
       },
       "update": {
