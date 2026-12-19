@@ -57,7 +57,11 @@
         "git"
       ],
       "description": "Alias for the `niugit` package: installing `git` installs the native Windows git this project ships (no second, upstream build).",
-      "homepage": "https://github.com/unixwin/niu-git"
+      "homepage": "https://github.com/unixwin/niu-git",
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "niugit",
@@ -117,6 +121,10 @@
           "size": 33911689,
           "layout": "flat"
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "self-hosted unixwin release; the entry is maintained by that project's own release workflow"
       }
     },
     {
@@ -145,6 +153,17 @@
           ],
           "size": 3560877
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "protocolbuffers/protobuf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/protocolbuffers/protobuf/releases/download/v$version/protoc-$version-win64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -201,6 +220,10 @@
           "layout": "shim",
           "size": 199611791
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -249,6 +272,10 @@
           ],
           "size": 3548718
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "self-hosted unixwin release; the entry is maintained by that project's own release workflow"
       }
     },
     {
@@ -287,6 +314,10 @@
           ],
           "size": 83626
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "self-hosted unixwin release; the entry is maintained by that project's own release workflow"
       }
     },
     {
@@ -334,6 +365,10 @@
           ],
           "size": 3568545
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -386,6 +421,10 @@
           "size": 3568545,
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -427,6 +466,18 @@
           ],
           "size": 951785
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "pemistahl/grex",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/pemistahl/grex/releases/download/v$version/grex-v$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/pemistahl/grex/releases/download/v$version/grex-v$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -454,6 +505,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "theryangeary/choose",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/theryangeary/choose/releases/download/v$version/choose-x86_64-pc-windows-gnu.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -481,6 +543,17 @@
           ],
           "size": 3692608
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "shenwei356/rush",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/shenwei356/rush/releases/download/v$version/rush_windows_amd64.exe.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -508,6 +581,17 @@
           ],
           "size": 3692608
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "shenwei356/rush",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/shenwei356/rush/releases/download/v$version/rush_windows_amd64.exe.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -549,6 +633,18 @@
           ],
           "size": 973312
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jqlang/jq",
+        "tag_template": "jq-$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jqlang/jq/releases/download/jq-$version/jq-windows-amd64.exe",
+          "windows-arm64": "https://github.com/jqlang/jq/releases/download/jq-$version/jq-windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -590,6 +686,18 @@
           ],
           "size": 5186900
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mikefarah/yq",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mikefarah/yq/releases/download/v$version/yq_windows_amd64.zip",
+          "windows-arm64": "https://github.com/mikefarah/yq/releases/download/v$version/yq_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -617,6 +725,17 @@
           ],
           "size": 10756608
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "TomWright/dasel",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/TomWright/dasel/releases/download/v$version/dasel_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -667,6 +786,18 @@
           ],
           "size": 49553601
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dathere/qsv",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dathere/qsv/releases/download/$version/qsv-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/dathere/qsv/releases/download/$version/qsv-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -708,6 +839,18 @@
           ],
           "size": 5369064
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "johnkerl/miller",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/johnkerl/miller/releases/download/v$version/miller-$version-windows-amd64.zip",
+          "windows-arm64": "https://github.com/johnkerl/miller/releases/download/v$version/miller-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -749,6 +892,18 @@
           ],
           "size": 2235307
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "YS-L/csvlens",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/YS-L/csvlens/releases/download/v$version/csvlens-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/YS-L/csvlens/releases/download/v$version/csvlens-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -776,6 +931,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "micahkepe/jsongrep",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/micahkepe/jsongrep/releases/download/v$version/jsongrep-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -826,6 +992,10 @@
           "size": 2187227,
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -885,6 +1055,10 @@
           ],
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "curl.se mingw build versioning (e.g. 8.21.0_7) does not map onto curl release tags"
       }
     },
     {
@@ -917,6 +1091,10 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "upstream 7-zip.org layout is hand-maintained and effectively frozen"
       }
     },
     {
@@ -954,6 +1132,17 @@
           ],
           "size": 1747181
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "facebook/zstd",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/facebook/zstd/releases/download/v$version/zstd-v$version-win64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -995,6 +1184,18 @@
           ],
           "size": 1640124
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "BurntSushi/ripgrep",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/BurntSushi/ripgrep/releases/download/$version/ripgrep-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/BurntSushi/ripgrep/releases/download/$version/ripgrep-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1036,6 +1237,18 @@
           ],
           "size": 1443442
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ynqa/sig",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ynqa/sig/releases/download/v$version/sigrs-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/ynqa/sig/releases/download/v$version/sigrs-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1077,6 +1290,18 @@
           ],
           "size": 1370473
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/fd",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/fd/releases/download/v$version/fd-v$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/sharkdp/fd/releases/download/v$version/fd-v$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1118,6 +1343,18 @@
           ],
           "size": 1992662
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "junegunn/fzf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/junegunn/fzf/releases/download/v$version/fzf-$version-windows_amd64.zip",
+          "windows-arm64": "https://github.com/junegunn/fzf/releases/download/v$version/fzf-$version-windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1159,6 +1396,18 @@
           ],
           "size": 3434291
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/bat",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/bat/releases/download/v$version/bat-v$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/sharkdp/bat/releases/download/v$version/bat-v$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1186,6 +1435,17 @@
           ],
           "size": 6787071
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "charmbracelet/glow",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/charmbracelet/glow/releases/download/v$version/glow_$version_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1213,6 +1473,17 @@
           ],
           "size": 430403
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/hexyl",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/hexyl/releases/download/v$version/hexyl-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1240,6 +1511,17 @@
           ],
           "size": 3427675
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dandavison/delta",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dandavison/delta/releases/download/$version/delta-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1281,6 +1563,18 @@
           ],
           "size": 10428355
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Wilfred/difftastic",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Wilfred/difftastic/releases/download/$version/difft-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/Wilfred/difftastic/releases/download/$version/difft-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1308,6 +1602,17 @@
           ],
           "size": 888027
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "chmln/sd",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/chmln/sd/releases/download/v$version/sd-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1335,6 +1640,17 @@
           ],
           "size": 589310
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/hyperfine",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/hyperfine/releases/download/v$version/hyperfine-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1376,6 +1692,18 @@
           ],
           "size": 2053202
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "casey/just",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/casey/just/releases/download/$version/just-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/casey/just/releases/download/$version/just-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1403,6 +1731,17 @@
           ],
           "size": 1118124
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "bootandy/dust",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/bootandy/dust/releases/download/v$version/dust-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1444,6 +1783,18 @@
           ],
           "size": 1647724
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Byron/dua-cli",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Byron/dua-cli/releases/download/v$version/dua-v$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/Byron/dua-cli/releases/download/v$version/dua-v$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1471,6 +1822,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dundee/gdu",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dundee/gdu/releases/download/v$version/gdu_windows_amd64.exe.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1512,6 +1874,18 @@
           ],
           "size": 1245938
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "muesli/duf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/muesli/duf/releases/download/v$version/duf_$version_windows_x86_64.zip",
+          "windows-arm64": "https://github.com/muesli/duf/releases/download/v$version/duf_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1539,6 +1913,17 @@
           ],
           "size": 1571894
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dalance/procs",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dalance/procs/releases/download/v$version/procs-v$version-x86_64-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1580,6 +1965,18 @@
           ],
           "size": 1720657
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ClementTsang/bottom",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ClementTsang/bottom/releases/download/$version/bottom_x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/ClementTsang/bottom/releases/download/$version/bottom_aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1621,6 +2018,10 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -1648,6 +2049,17 @@
           ],
           "size": 2475379
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "aria2/aria2",
+        "tag_template": "release-$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/aria2/aria2/releases/download/release-$version/aria2-$version-win-64bit-build1.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1689,6 +2101,18 @@
           ],
           "size": 26494445
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "rclone/rclone",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/rclone/rclone/releases/download/v$version/rclone-v$version-windows-amd64.zip",
+          "windows-arm64": "https://github.com/rclone/rclone/releases/download/v$version/rclone-v$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1730,6 +2154,18 @@
           ],
           "size": 5749920
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "SpatiumPortae/portal",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/SpatiumPortae/portal/releases/download/v$version/portal_$version_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/SpatiumPortae/portal/releases/download/v$version/portal_$version_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1771,6 +2207,18 @@
           ],
           "size": 11905585
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "veeso/termscp",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/veeso/termscp/releases/download/v$version/termscp-v$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/veeso/termscp/releases/download/v$version/termscp-v$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1798,6 +2246,17 @@
           ],
           "size": 1491797
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "eza-community/eza",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/eza-community/eza/releases/download/v$version/eza.exe_x86_64-pc-windows-gnu.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1825,6 +2284,17 @@
           ],
           "size": 1779179
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "lsd-rs/lsd",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/lsd-rs/lsd/releases/download/v$version/lsd-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1866,6 +2336,18 @@
           ],
           "size": 508951
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ajeetdsouza/zoxide",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ajeetdsouza/zoxide/releases/download/v$version/zoxide-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/ajeetdsouza/zoxide/releases/download/v$version/zoxide-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1907,6 +2389,18 @@
           ],
           "size": 4419491
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "starship/starship",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/starship/starship/releases/download/v$version/starship-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/starship/starship/releases/download/v$version/starship-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1934,6 +2428,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/vivid",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/vivid/releases/download/v$version/vivid-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1961,6 +2466,17 @@
           ],
           "size": 4836357
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "charmbracelet/gum",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/charmbracelet/gum/releases/download/v$version/gum_$version_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -1988,6 +2504,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "zellij-org/zellij",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/zellij-org/zellij/releases/download/v$version/zellij-no-web-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2029,6 +2556,18 @@
           ],
           "size": 14281351
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "twpayne/chezmoi",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/twpayne/chezmoi/releases/download/v$version/chezmoi_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2070,6 +2609,18 @@
           ],
           "size": 6411443
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jesseduffield/lazygit",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jesseduffield/lazygit/releases/download/v$version/lazygit_$version_windows_x86_64.zip",
+          "windows-arm64": "https://github.com/jesseduffield/lazygit/releases/download/v$version/lazygit_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2097,6 +2648,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gitui-org/gitui",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gitui-org/gitui/releases/download/v$version/gitui-win.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2138,6 +2700,18 @@
           ],
           "size": 22841344
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dlvhdr/gh-dash",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dlvhdr/gh-dash/releases/download/v$version/gh-dash_v$version_windows-amd64.exe",
+          "windows-arm64": "https://github.com/dlvhdr/gh-dash/releases/download/v$version/gh-dash_v$version_windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2179,6 +2753,18 @@
           ],
           "size": 13391688
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "cli/cli",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/cli/cli/releases/download/v$version/gh_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/cli/cli/releases/download/v$version/gh_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2220,6 +2806,18 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://dl.k8s.io/release/stable.txt",
+        "version_regex": "^v?(?P<version>[\\d.]+)\\s*$",
+        "url_templates": {
+          "windows-x64": "https://dl.k8s.io/release/v$version/bin/windows/amd64/kubectl.exe",
+          "windows-arm64": "https://dl.k8s.io/release/v$version/bin/windows/arm64/kubectl.exe"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -2261,6 +2859,18 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "helm/helm",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://get.helm.sh/helm-v$version-windows-amd64.zip",
+          "windows-arm64": "https://get.helm.sh/helm-v$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -2302,6 +2912,18 @@
           ],
           "size": 37580994
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "derailed/k9s",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/derailed/k9s/releases/download/v$version/k9s_Windows_amd64.zip",
+          "windows-arm64": "https://github.com/derailed/k9s/releases/download/v$version/k9s_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2343,6 +2965,18 @@
           ],
           "size": 12687604
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "stern/stern",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/stern/stern/releases/download/v$version/stern_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/stern/stern/releases/download/v$version/stern_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2370,6 +3004,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "kubernetes-sigs/kind",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/kubernetes-sigs/kind/releases/download/v$version/kind-windows-amd64"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2397,6 +3042,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "opentofu/opentofu",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/opentofu/opentofu/releases/download/v$version/tofu_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2438,6 +3094,18 @@
           ],
           "size": 4597651
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jesseduffield/lazydocker",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jesseduffield/lazydocker/releases/download/v$version/lazydocker_$version_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/jesseduffield/lazydocker/releases/download/v$version/lazydocker_$version_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2479,6 +3147,18 @@
           ],
           "size": 13858481
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "duckdb/duckdb",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/duckdb/duckdb/releases/download/v$version/duckdb_cli-windows-amd64.zip",
+          "windows-arm64": "https://github.com/duckdb/duckdb/releases/download/v$version/duckdb_cli-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2506,6 +3186,17 @@
           ],
           "size": 41675076
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jgm/pandoc",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jgm/pandoc/releases/download/$version/pandoc-$version-windows-x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2533,6 +3224,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "rust-lang/mdBook",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/rust-lang/mdBook/releases/download/v$version/mdbook-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2560,6 +3262,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "hougesen/mdsf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/hougesen/mdsf/releases/download/v$version/mdsf-x86_64-pc-windows-msvc.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2587,6 +3300,17 @@
           ],
           "size": 3482112
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tealdeer-rs/tealdeer",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tealdeer-rs/tealdeer/releases/download/v$version/tealdeer-windows-x86_64-msvc.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2614,6 +3338,17 @@
           ],
           "size": 8068167
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "koalaman/shellcheck",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/koalaman/shellcheck/releases/download/v$version/shellcheck-v0.11.0.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2641,6 +3376,17 @@
           ],
           "size": 3323904
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mvdan/sh",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mvdan/sh/releases/download/v$version/shfmt_v$version_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2668,6 +3414,17 @@
           ],
           "size": 85316096
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "hadolint/hadolint",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/hadolint/hadolint/releases/download/v$version/hadolint-windows-x86_64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2709,6 +3466,18 @@
           ],
           "size": 2200159
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "rhysd/actionlint",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/rhysd/actionlint/releases/download/v$version/actionlint_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/rhysd/actionlint/releases/download/v$version/actionlint_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2736,6 +3505,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "crate-ci/typos",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/crate-ci/typos/releases/download/v$version/typos-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2763,6 +3543,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "lycheeverse/lychee",
+        "tag_template": "lychee-v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/lycheeverse/lychee/releases/download/lychee-v$version/lychee-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2804,6 +3595,18 @@
           ],
           "size": 14418648
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ast-grep/ast-grep",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ast-grep/ast-grep/releases/download/$version/app-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/ast-grep/ast-grep/releases/download/$version/app-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2845,6 +3648,18 @@
           ],
           "size": 7786640
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dprint/dprint",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dprint/dprint/releases/download/$version/dprint-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/dprint/dprint/releases/download/$version/dprint-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2886,6 +3701,18 @@
           ],
           "size": 10459494
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "astral-sh/ruff",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/astral-sh/ruff/releases/download/$version/ruff-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/astral-sh/ruff/releases/download/$version/ruff-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2929,6 +3756,18 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Kitware/CMake",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-x86_64.zip",
+          "windows-arm64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -2956,6 +3795,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "zizmorcore/zizmor",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/zizmorcore/zizmor/releases/download/v$version/zizmor-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -2983,6 +3833,17 @@
           ],
           "size": 3282944
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "XAMPPRocky/tokei",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/XAMPPRocky/tokei/releases/download/v$version/tokei-x86_64-pc-windows-msvc.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3024,6 +3885,18 @@
           ],
           "size": 1699615
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "boyter/scc",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/boyter/scc/releases/download/v$version/scc_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/boyter/scc/releases/download/v$version/scc_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3051,6 +3924,17 @@
           ],
           "size": 3336586
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "watchexec/watchexec",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/watchexec/watchexec/releases/download/v$version/watchexec-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3078,6 +3962,17 @@
           ],
           "size": 2191360
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "svenstaro/miniserve",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/svenstaro/miniserve/releases/download/v$version/miniserve-$version-x86_64-pc-windows-msvc.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3105,6 +4000,17 @@
           ],
           "size": 4304140
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ducaale/xh",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ducaale/xh/releases/download/v$version/xh-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3137,6 +4043,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Orange-OpenSource/hurl",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Orange-OpenSource/hurl/releases/download/$version/hurl-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3164,6 +4081,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "hatoo/oha",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/hatoo/oha/releases/download/v$version/oha-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3191,6 +4119,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "vi/websocat",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/vi/websocat/releases/download/v$version/websocat.x86_64-pc-windows-gnu.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3218,6 +4157,17 @@
           ],
           "size": 5899574
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mr-karan/doggo",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mr-karan/doggo/releases/download/v$version/doggo-windows-x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3245,6 +4195,17 @@
           ],
           "size": 8147832
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fullstorydev/grpcurl",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fullstorydev/grpcurl/releases/download/v$version/grpcurl_$version_windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3272,6 +4233,17 @@
           ],
           "size": 1021952
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "BLAKE3-team/BLAKE3",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/BLAKE3-team/BLAKE3/releases/download/$version/b3sum_windows_x64_bin.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3313,6 +4285,18 @@
           ],
           "size": 7701820
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gitleaks/gitleaks",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gitleaks/gitleaks/releases/download/v$version/gitleaks_$version_windows_x64.zip",
+          "windows-arm64": "https://github.com/gitleaks/gitleaks/releases/download/v$version/gitleaks_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3350,6 +4334,17 @@
           ],
           "size": 10741348
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "FiloSottile/age",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/FiloSottile/age/releases/download/v$version/age-v$version-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3391,6 +4386,18 @@
           ],
           "size": 48963072
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "getsops/sops",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/getsops/sops/releases/download/v$version/sops-v3.13.3.amd64.exe",
+          "windows-arm64": "https://github.com/getsops/sops/releases/download/v$version/sops-v3.13.3.arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3418,6 +4425,17 @@
           ],
           "size": 198819314
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sigstore/cosign",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sigstore/cosign/releases/download/v$version/cosign-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3445,6 +4463,17 @@
           ],
           "size": 51108725
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "aquasecurity/trivy",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/aquasecurity/trivy/releases/download/v$version/trivy_$version_windows-64bit.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3486,6 +4515,18 @@
           ],
           "size": 26459131
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "anchore/syft",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/anchore/syft/releases/download/v$version/syft_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/anchore/syft/releases/download/v$version/syft_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3513,6 +4554,17 @@
           ],
           "size": 30634272
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "anchore/grype",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/anchore/grype/releases/download/v$version/grype_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3540,6 +4592,17 @@
           ],
           "size": 4817885
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "oras-project/oras",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/oras-project/oras/releases/download/v$version/oras_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3567,6 +4630,17 @@
           ],
           "size": 11237567
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "restic/restic",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/restic/restic/releases/download/v$version/restic_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3617,6 +4691,18 @@
           ],
           "size": 12416494
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sxyazi/yazi",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sxyazi/yazi/releases/download/v$version/yazi-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/sxyazi/yazi/releases/download/v$version/yazi-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3644,6 +4730,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ayoisaiah/f2",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ayoisaiah/f2/releases/download/v$version/f2_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3685,6 +4782,18 @@
           ],
           "size": 2502520
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ouch-org/ouch",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ouch-org/ouch/releases/download/$version/ouch-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/ouch-org/ouch/releases/download/$version/ouch-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3712,6 +4821,17 @@
           ],
           "size": 3181056
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "solidiquis/erdtree",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/solidiquis/erdtree/releases/download/v$version/erd-v$version-x86_64-pc-windows-msvc.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3739,6 +4859,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dduan/tre",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dduan/tre/releases/download/v$version/tre-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3780,6 +4911,18 @@
           ],
           "size": 4676177
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "micro-editor/micro",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/zyedidia/micro/releases/download/v$version/micro-$version-win64.zip",
+          "windows-arm64": "https://github.com/micro-editor/micro/releases/download/v$version/micro-$version-win-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3812,6 +4955,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "helix-editor/helix",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/helix-editor/helix/releases/download/$version/helix-$version-x86_64-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3839,6 +4993,17 @@
           ],
           "size": 519163
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sharkdp/pastel",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sharkdp/pastel/releases/download/v$version/pastel-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -3876,6 +5041,10 @@
           ],
           "size": 109728040
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "gyan.dev upstream is unstable (wpm-source #131); wait for upstream recovery"
       }
     },
     {
@@ -3903,6 +5072,17 @@
           ],
           "size": 5998522
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gerardog/gsudo",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gerardog/gsudo/releases/download/v$version/gsudo.portable.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4614,6 +5794,10 @@
           "size": 377893883,
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "unversioned rolling zip; bytes tracked by the health sweep only"
       }
     },
     {
@@ -4655,6 +5839,18 @@
           ],
           "size": 1123851
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "microsoft/edit",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/microsoft/edit/releases/download/v$version/edit-$version-x86_64-windows.zip",
+          "windows-arm64": "https://github.com/microsoft/edit/releases/download/v$version/edit-$version-aarch64-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4687,6 +5883,17 @@
           ],
           "size": 3962946
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "chrisant996/clink",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/chrisant996/clink/releases/download/v$version/clink.1.9.31.8c8e92.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4747,6 +5954,18 @@
           ],
           "size": 9351086
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "psmux/psmux",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/psmux/psmux/releases/download/v$version/psmux-v$version-windows-x64.zip",
+          "windows-arm64": "https://github.com/psmux/psmux/releases/download/v$version/psmux-v$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4788,6 +6007,18 @@
           ],
           "size": 21159286
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "yt-dlp/yt-dlp",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/yt-dlp/yt-dlp/releases/download/$version/yt-dlp.exe",
+          "windows-arm64": "https://github.com/yt-dlp/yt-dlp/releases/download/$version/yt-dlp_arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4815,6 +6046,10 @@
           ],
           "size": 974003
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "no machine-readable latest-version endpoint at install.speedtest.net"
       }
     },
     {
@@ -4856,6 +6091,18 @@
           ],
           "size": 6922270
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gopasspw/gopass",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gopasspw/gopass/releases/download/v$version/gopass-$version-windows-amd64.zip",
+          "windows-arm64": "https://github.com/gopasspw/gopass/releases/download/v$version/gopass-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -4901,7 +6148,18 @@
           "layout": "shim"
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tukaani-project/xz",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tukaani-project/xz/releases/download/v$version/xz-$version-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "lz4",
@@ -4928,7 +6186,18 @@
           "size": 470693
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "lz4/lz4",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/lz4/lz4/releases/download/v$version/lz4_win64_v1_10_0.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "brotli",
@@ -4969,7 +6238,19 @@
           "size": 372494
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "google/brotli",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/google/brotli/releases/download/v$version/brotli-x64-windows-static.zip",
+          "windows-arm64": "https://github.com/google/brotli/releases/download/v$version/brotli-arm64-windows-static.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "bzip2",
@@ -5006,7 +6287,18 @@
           "layout": "shim"
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "philr/bzip2-windows",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/philr/bzip2-windows/releases/download/v$version/bzip2-$version-win-x64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "zip",
@@ -5047,7 +6339,11 @@
           "size": 199107
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "manual",
+        "reason": "GitHub releases, but no safe template derivable: version 3.0 not present in release tag '2022-10-24-20-01'"
+      }
     },
     {
       "name": "bc",
@@ -5079,7 +6375,18 @@
           "size": 4304763
         }
       },
-      "category": "data"
+      "category": "data",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gavinhoward/bc",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gavinhoward/bc/releases/download/$version/bc-$version-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "qpdf",
@@ -5143,7 +6450,18 @@
           "layout": "shim"
         }
       },
-      "category": "document"
+      "category": "document",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "qpdf/qpdf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/qpdf/qpdf/releases/download/v$version/qpdf-$version-msvc64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "fastfetch",
@@ -5184,7 +6502,19 @@
           "size": 5012403
         }
       },
-      "category": "system"
+      "category": "system",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fastfetch-cli/fastfetch",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fastfetch-cli/fastfetch/releases/download/$version/fastfetch-windows-amd64.zip",
+          "windows-arm64": "https://github.com/fastfetch-cli/fastfetch/releases/download/$version/fastfetch-windows-aarch64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "cpufetch",
@@ -5211,7 +6541,18 @@
           "size": 261095
         }
       },
-      "category": "system"
+      "category": "system",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Dr-Noob/cpufetch",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Dr-Noob/cpufetch/releases/download/v$version/cpufetch_x86-64_windows.exe"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "atuin",
@@ -5238,6 +6579,17 @@
           ],
           "size": 11961967
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "atuinsh/atuin",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/atuinsh/atuin/releases/download/v$version/atuin-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5271,6 +6623,17 @@
           ],
           "size": 1040818
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "aristocratos/btop4win",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/aristocratos/btop4win/releases/download/v$version/btop4win-x64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5298,6 +6661,17 @@
           ],
           "size": 44946790
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "xo/usql",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/xo/usql/releases/download/v$version/usql-$version-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5325,6 +6699,17 @@
           ],
           "size": 34268672
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "amacneil/dbmate",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/amacneil/dbmate/releases/download/v$version/dbmate-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5352,6 +6737,17 @@
           ],
           "size": 180439192
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://checkpoint-api.hashicorp.com/v1/check/vault",
+        "jsonpath": "$.current_version",
+        "url_templates": {
+          "windows-x64": "https://releases.hashicorp.com/vault/$version/vault_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -5393,6 +6789,18 @@
           ],
           "size": 7531033
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "nektos/act",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/nektos/act/releases/download/v$version/act_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/nektos/act/releases/download/v$version/act_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5420,6 +6828,17 @@
           ],
           "size": 16894596
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "kopia/kopia",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/kopia/kopia/releases/download/v$version/kopia-$version-windows-x64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5447,6 +6866,17 @@
           ],
           "size": 1184513
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ar51an/iperf3-win-builds",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ar51an/iperf3-win-builds/releases/download/$version/iperf-$version-win64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5474,6 +6904,10 @@
           ],
           "size": 2300957
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "raw unversioned exe served from a branch, not a release"
       }
     },
     {
@@ -5501,6 +6935,17 @@
           ],
           "size": 2029860
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "denisidoro/navi",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/denisidoro/navi/releases/download/v$version/navi-v$version-x86_64-pc-windows-gnu.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5528,6 +6973,17 @@
           ],
           "size": 2039332
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "cantino/mcfly",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/cantino/mcfly/releases/download/v$version/mcfly-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5569,6 +7025,18 @@
           ],
           "size": 18041856
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "antonmedv/fx",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/antonmedv/fx/releases/download/$version/fx_windows_amd64.exe",
+          "windows-arm64": "https://github.com/antonmedv/fx/releases/download/$version/fx_windows_arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5596,6 +7064,17 @@
           ],
           "size": 10433536
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Shopify/toxiproxy",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Shopify/toxiproxy/releases/download/v$version/toxiproxy-cli-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5623,6 +7102,10 @@
           ],
           "size": 31468032
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "GitHub releases, but no safe template derivable: version 2025.08.13 not present in release tag 'RELEASE.2025-08-13T08-35-41Z'"
       }
     },
     {
@@ -5664,6 +7147,18 @@
           ],
           "size": 3751743
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "wagoodman/dive",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/wagoodman/dive/releases/download/v$version/dive_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/wagoodman/dive/releases/download/v$version/dive_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5691,6 +7186,17 @@
           ],
           "size": 12487168
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "regclient/regclient",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/regclient/regclient/releases/download/v$version/regctl-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5718,6 +7224,17 @@
           ],
           "size": 35192413
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://checkpoint-api.hashicorp.com/v1/check/packer",
+        "jsonpath": "$.current_version",
+        "url_templates": {
+          "windows-x64": "https://releases.hashicorp.com/packer/$version/packer_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -5745,6 +7262,17 @@
           ],
           "size": 69859761
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://checkpoint-api.hashicorp.com/v1/check/consul",
+        "jsonpath": "$.current_version",
+        "url_templates": {
+          "windows-x64": "https://releases.hashicorp.com/consul/$version/consul_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -5772,6 +7300,17 @@
           ],
           "size": 65760773
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://checkpoint-api.hashicorp.com/v1/check/nomad",
+        "jsonpath": "$.current_version",
+        "url_templates": {
+          "windows-x64": "https://releases.hashicorp.com/nomad/$version/nomad_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -5799,6 +7338,17 @@
           ],
           "size": 84429083
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://checkpoint-api.hashicorp.com/v1/check/waypoint",
+        "jsonpath": "$.current_version",
+        "url_templates": {
+          "windows-x64": "https://releases.hashicorp.com/waypoint/$version/waypoint_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -5826,6 +7376,17 @@
           ],
           "size": 46959270
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "grafana/loki",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/grafana/loki/releases/download/v$version/loki-windows-amd64.exe.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5867,6 +7428,18 @@
           ],
           "size": 81411072
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "grafana/mimir",
+        "tag_template": "mimir-$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/grafana/mimir/releases/download/mimir-$version/mimirtool-windows-amd64.exe",
+          "windows-arm64": "https://github.com/grafana/mimir/releases/download/mimir-$version/mimirtool-windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5908,6 +7481,18 @@
           ],
           "size": 36772290
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "prometheus/alertmanager",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/prometheus/alertmanager/releases/download/v$version/alertmanager-0.34.0.windows-amd64.zip",
+          "windows-arm64": "https://github.com/prometheus/alertmanager/releases/download/v$version/alertmanager-0.34.0.windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5935,6 +7520,17 @@
           ],
           "size": 48788162
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "vectordotdev/vector",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/vectordotdev/vector/releases/download/v$version/vector-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -5976,6 +7572,10 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "packages.fluentbit.io layout differs from the GitHub release assets; needs a dedicated mapping first"
       }
     },
     {
@@ -6003,6 +7603,17 @@
           ],
           "size": 54893480
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "cloudflare/cloudflared",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/cloudflare/cloudflared/releases/download/$version/cloudflared-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6044,6 +7655,18 @@
           ],
           "size": 12213292
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fatedier/frp",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fatedier/frp/releases/download/v$version/frp_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/fatedier/frp/releases/download/v$version/frp_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6071,6 +7694,17 @@
           ],
           "size": 12042383
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/naabu",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/naabu/releases/download/v$version/naabu_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6098,6 +7732,17 @@
           ],
           "size": 18558049
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/httpx",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/httpx/releases/download/v$version/httpx_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6139,6 +7784,18 @@
           ],
           "size": 9154993
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/subfinder",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/subfinder/releases/download/v$version/subfinder_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/projectdiscovery/subfinder/releases/download/v$version/subfinder_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6166,6 +7823,17 @@
           ],
           "size": 46067128
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/nuclei",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/nuclei/releases/download/v$version/nuclei_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6207,6 +7875,18 @@
           ],
           "size": 15452173
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/katana",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/katana/releases/download/v$version/katana_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/projectdiscovery/katana/releases/download/v$version/katana_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6234,6 +7914,17 @@
           ],
           "size": 17422251
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "owasp-amass/amass",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/owasp-amass/amass/releases/download/v$version/amass_windows_amd64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6261,6 +7952,17 @@
           ],
           "size": 673531
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ekzhang/bore",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ekzhang/bore/releases/download/v$version/bore-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6302,6 +8004,18 @@
           ],
           "size": 13538050
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "smallstep/cli",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/smallstep/cli/releases/download/v$version/step_windows_$version_amd64.zip",
+          "windows-arm64": "https://github.com/smallstep/cli/releases/download/v$version/step_windows_$version_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6343,6 +8057,18 @@
           ],
           "size": 4642304
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "FiloSottile/mkcert",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/FiloSottile/mkcert/releases/download/v$version/mkcert-v$version-windows-amd64.exe",
+          "windows-arm64": "https://github.com/FiloSottile/mkcert/releases/download/v$version/mkcert-v$version-windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6384,6 +8110,18 @@
           ],
           "size": 13678592
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "evilmartians/lefthook",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/evilmartians/lefthook/releases/download/v$version/lefthook_$version_Windows_x86_64.exe",
+          "windows-arm64": "https://github.com/evilmartians/lefthook/releases/download/v$version/lefthook_$version_Windows_arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6425,6 +8163,18 @@
           ],
           "size": 40359646
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jdx/mise",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jdx/mise/releases/download/v$version/mise-v$version-windows-x64.zip",
+          "windows-arm64": "https://github.com/jdx/mise/releases/download/v$version/mise-v$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6452,6 +8202,17 @@
           ],
           "size": 3420688
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Schniz/fnm",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Schniz/fnm/releases/download/v$version/fnm-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6493,6 +8254,18 @@
           ],
           "size": 6163580
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "volta-cli/volta",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/volta-cli/volta/releases/download/v$version/volta-$version-windows.zip",
+          "windows-arm64": "https://github.com/volta-cli/volta/releases/download/v$version/volta-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6534,6 +8307,18 @@
           ],
           "size": 23950448
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ImageMagick/ImageMagick",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ImageMagick/ImageMagick/releases/download/$version/ImageMagick-$version-portable-Q16-HDRI-x64.7z",
+          "windows-arm64": "https://github.com/ImageMagick/ImageMagick/releases/download/$version/ImageMagick-$version-Q16-HDRI-arm64-dll.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6561,6 +8346,17 @@
           ],
           "size": 49581451
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "plantuml/plantuml",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/plantuml/plantuml/releases/download/v$version/native-plantuml-windows-amd64-1.2026.6.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6588,6 +8384,17 @@
           ],
           "size": 3837169
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "caomengxuan666/AstraDB",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/caomengxuan666/AstraDB/releases/download/v$version/AstraDB-$version-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6615,6 +8422,17 @@
           ],
           "size": 3481600
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "caomengxuan666/resp-cli",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/caomengxuan666/resp-cli/releases/download/v$version/resp-cli-windows.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6656,6 +8474,18 @@
           ],
           "size": 7791104
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "direnv/direnv",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/direnv/direnv/releases/download/v$version/direnv.windows-amd64",
+          "windows-arm64": "https://github.com/direnv/direnv/releases/download/v$version/direnv.windows-arm64"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6683,6 +8513,17 @@
           ],
           "size": 636628
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "orf/gping",
+        "tag_template": "gping-v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/orf/gping/releases/download/gping-v$version/gping-Windows-msvc-x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6710,6 +8551,17 @@
           ],
           "size": 58799509
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Canop/broot",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Canop/broot/releases/download/v$version/broot_1.58.0.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6751,6 +8603,18 @@
           ],
           "size": 54433280
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "google/osv-scanner",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/google/osv-scanner/releases/download/v$version/osv-scanner_windows_amd64.exe",
+          "windows-arm64": "https://github.com/google/osv-scanner/releases/download/v$version/osv-scanner_windows_arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6778,6 +8642,17 @@
           ],
           "size": 114981376
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "surrealdb/surrealdb",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/surrealdb/surrealdb/releases/download/v$version/surreal-v3.2.4.windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6805,6 +8680,17 @@
           ],
           "size": 128611840
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "meilisearch/meilisearch",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/meilisearch/meilisearch/releases/download/v$version/meilisearch-windows-amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6832,6 +8718,17 @@
           ],
           "size": 15284588
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sqlc-dev/sqlc",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://downloads.sqlc.dev/sqlc_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": true
       }
     },
     {
@@ -6859,6 +8756,17 @@
           ],
           "size": 252505
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "jedisct1/minisign",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/jedisct1/minisign/releases/download/$version/minisign-$version-win64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6900,6 +8808,18 @@
           ],
           "size": 65105232
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "trufflesecurity/trufflehog",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/trufflesecurity/trufflehog/releases/download/v$version/trufflehog_$version_windows_amd64.tar.gz",
+          "windows-arm64": "https://github.com/trufflesecurity/trufflehog/releases/download/v$version/trufflehog_$version_windows_arm64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6941,6 +8861,18 @@
           ],
           "size": 3700929
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tomnomnom/gron",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tomnomnom/gron/releases/download/v$version/gron-windows-amd64-0.7.1.zip",
+          "windows-arm64": "https://github.com/tomnomnom/gron/releases/download/v$version/gron-windows-arm64-0.7.1.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -6968,6 +8900,17 @@
           ],
           "size": 2016471
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "peco/peco",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/peco/peco/releases/download/v$version/peco_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7009,6 +8952,18 @@
           ],
           "size": 19759768
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gohugoio/hugo",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gohugoio/hugo/releases/download/v$version/hugo_$version_windows-amd64.zip",
+          "windows-arm64": "https://github.com/gohugoio/hugo/releases/download/v$version/hugo_$version_windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7058,6 +9013,18 @@
           ],
           "size": 30136892
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "EasyTier/EasyTier",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/EasyTier/EasyTier/releases/download/v$version/easytier-windows-x86_64-v2.6.4.zip",
+          "windows-arm64": "https://github.com/EasyTier/EasyTier/releases/download/v$version/easytier-windows-arm64-v2.6.4.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7099,6 +9066,18 @@
           ],
           "size": 46771712
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "docker/compose",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/docker/compose/releases/download/v$version/docker-compose-windows-x86_64.exe",
+          "windows-arm64": "https://github.com/docker/compose/releases/download/v$version/docker-compose-windows-aarch64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7126,6 +9105,17 @@
           ],
           "size": 11024881
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "containerd/nerdctl",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/containerd/nerdctl/releases/download/v$version/nerdctl-$version-windows-amd64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7153,6 +9143,17 @@
           ],
           "size": 4296106
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mithrandie/csvq",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mithrandie/csvq/releases/download/v$version/csvq-v$version-windows-amd64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7194,6 +9195,18 @@
           ],
           "size": 1080115
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "rs/curlie",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/rs/curlie/releases/download/v$version/curlie_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/rs/curlie/releases/download/v$version/curlie_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7221,6 +9234,17 @@
           ],
           "size": 4458426
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "zu1k/nali",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/zu1k/nali/releases/download/v$version/nali-windows-amd64-v0.8.1.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7248,6 +9272,17 @@
           ],
           "size": 10279045
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "shenwei356/csvtk",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/shenwei356/csvtk/releases/download/v$version/csvtk_windows_amd64.exe.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7289,6 +9324,18 @@
           ],
           "size": 1463328
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "xmlstarlet/xmlstarlet",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/xmlstarlet/xmlstarlet/releases/download/$version/xmlstarlet-$version-windows-x86_64.zip",
+          "windows-arm64": "https://github.com/xmlstarlet/xmlstarlet/releases/download/$version/xmlstarlet-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7316,6 +9363,17 @@
           ],
           "size": 1766760
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ericchiang/pup",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ericchiang/pup/releases/download/v$version/pup_v$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7357,6 +9415,18 @@
           ],
           "size": 1380296
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "simeji/jid",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/simeji/jid/releases/download/v$version/jid_windows_amd64.zip",
+          "windows-arm64": "https://github.com/simeji/jid/releases/download/v$version/jid_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7398,6 +9468,18 @@
           ],
           "size": 4043736
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tsenart/vegeta",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tsenart/vegeta/releases/download/v$version/vegeta_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/tsenart/vegeta/releases/download/v$version/vegeta_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7439,6 +9521,18 @@
           ],
           "size": 9804800
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "codesenberg/bombardier",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/codesenberg/bombardier/releases/download/v$version/bombardier-windows-amd64.exe",
+          "windows-arm64": "https://github.com/codesenberg/bombardier/releases/download/v$version/bombardier-windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7480,6 +9574,18 @@
           ],
           "size": 24295745
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "goreleaser/goreleaser",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/goreleaser/goreleaser/releases/download/v$version/goreleaser_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/goreleaser/goreleaser/releases/download/v$version/goreleaser_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7507,6 +9613,17 @@
           ],
           "size": 750092
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mgdm/htmlq",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mgdm/htmlq/releases/download/v$version/htmlq-x86_64-windows.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7534,6 +9651,17 @@
           ],
           "size": 3998932
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "PRQL/prql",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/PRQL/prql/releases/download/$version/prqlc-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7575,6 +9703,18 @@
           ],
           "size": 8848214
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "cue-lang/cue",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/cue-lang/cue/releases/download/v$version/cue_v$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/cue-lang/cue/releases/download/v$version/cue_v$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7616,6 +9756,18 @@
           ],
           "size": 3394759
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "schollz/croc",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/schollz/croc/releases/download/v$version/croc_v$version_Windows-64bit.zip",
+          "windows-arm64": "https://github.com/schollz/croc/releases/download/v$version/croc_v$version_Windows-ARM64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7643,6 +9795,17 @@
           ],
           "size": 97553
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "anordal/shellharden",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/anordal/shellharden/releases/download/v$version/shellharden-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7670,6 +9833,17 @@
           ],
           "size": 792499
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "BurntSushi/xsv",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/BurntSushi/xsv/releases/download/$version/xsv-$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7711,6 +9885,10 @@
           ],
           "size": 65395200
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "GitHub releases, but no safe template derivable: arch windows-arm64 pinned tag '@biomejs/biome@2.5.14' carries version 2.5.14 but the entry declares 2.5.9 (arch skew); re-pin the entry consistently first"
       }
     },
     {
@@ -7752,6 +9930,18 @@
           ],
           "size": 14238126
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "golangci/golangci-lint",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/golangci/golangci-lint/releases/download/v$version/golangci-lint-$version-windows-amd64.zip",
+          "windows-arm64": "https://github.com/golangci/golangci-lint/releases/download/v$version/golangci-lint-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7779,6 +9969,17 @@
           ],
           "size": 2872728
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "zyedidia/eget",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/zyedidia/eget/releases/download/v$version/eget-$version-windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7806,6 +10007,16 @@
           ],
           "size": 3214009
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "abhimanyu003/sttr",
+        "url_templates": {
+          "windows-x64": "https://github.com/abhimanyu003/sttr/releases/latest/download/sttr_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7847,6 +10058,18 @@
           ],
           "size": 21246627
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "typst/typst",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/typst/typst/releases/download/v$version/typst-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/typst/typst/releases/download/v$version/typst-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7874,6 +10097,17 @@
           ],
           "size": 10554880
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "asciimoo/wuzz",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/asciimoo/wuzz/releases/download/v$version/wuzz_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7901,6 +10135,17 @@
           ],
           "size": 6473779
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "medialab/xan",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/medialab/xan/releases/download/$version/xan-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7942,6 +10187,18 @@
           ],
           "size": 6931379
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "yannh/kubeconform",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/yannh/kubeconform/releases/download/v$version/kubeconform-windows-amd64.zip",
+          "windows-arm64": "https://github.com/yannh/kubeconform/releases/download/v$version/kubeconform-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -7983,6 +10240,18 @@
           ],
           "size": 20052482
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "open-policy-agent/conftest",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/open-policy-agent/conftest/releases/download/v$version/conftest_$version_Windows_x86_64.zip",
+          "windows-arm64": "https://github.com/open-policy-agent/conftest/releases/download/v$version/conftest_$version_Windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8010,6 +10279,16 @@
           ],
           "size": 1416546
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "imsnif/bandwhich",
+        "url_templates": {
+          "windows-x64": "https://github.com/imsnif/bandwhich/releases/latest/download/bandwhich-v0.23.1-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8051,6 +10330,18 @@
           ],
           "size": 3775486
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ffuf/ffuf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ffuf/ffuf/releases/download/v$version/ffuf_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/ffuf/ffuf/releases/download/v$version/ffuf_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8078,6 +10369,17 @@
           ],
           "size": 245703
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ogham/dog",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ogham/dog/releases/download/v$version/dog-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8119,6 +10421,18 @@
           ],
           "size": 3008060
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fujiapple852/trippy",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fujiapple852/trippy/releases/download/$version/trippy-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/fujiapple852/trippy/releases/download/$version/trippy-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8169,7 +10483,19 @@
           "size": 19081830
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "astral-sh/uv",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/astral-sh/uv/releases/download/$version/uv-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/astral-sh/uv/releases/download/$version/uv-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "deno",
@@ -8210,7 +10536,19 @@
           "size": 40905829
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "denoland/deno",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/denoland/deno/releases/download/v$version/deno-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/denoland/deno/releases/download/v$version/deno-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "bun",
@@ -8251,7 +10589,19 @@
           "size": 36434879
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "oven-sh/bun",
+        "tag_template": "bun-v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/oven-sh/bun/releases/download/bun-v$version/bun-windows-x64.zip",
+          "windows-arm64": "https://github.com/oven-sh/bun/releases/download/bun-v$version/bun-windows-aarch64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "crane",
@@ -8292,6 +10642,18 @@
           ],
           "size": 15124283
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "google/go-containerregistry",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/google/go-containerregistry/releases/download/v$version/go-containerregistry_Windows_x86_64.tar.gz",
+          "windows-arm64": "https://github.com/google/go-containerregistry/releases/download/v$version/go-containerregistry_Windows_arm64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8319,6 +10681,17 @@
           ],
           "size": 23710954
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "bitnami/sealed-secrets",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/bitnami/sealed-secrets/releases/download/v$version/kubeseal-$version-windows-amd64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8360,6 +10733,18 @@
           ],
           "size": 22396638
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fluxcd/flux2",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fluxcd/flux2/releases/download/v$version/flux_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/fluxcd/flux2/releases/download/v$version/flux_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8387,6 +10772,10 @@
           ],
           "size": 2593850
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "self-hosted unixwin release; the entry is maintained by that project's own release workflow"
       }
     },
     {
@@ -8414,6 +10803,10 @@
           ],
           "size": 11931648
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "static Google Storage URL with no version feed"
       }
     },
     {
@@ -8455,6 +10848,18 @@
           ],
           "size": 51508736
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "bufbuild/buf",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/bufbuild/buf/releases/download/v$version/buf-Windows-x86_64.exe",
+          "windows-arm64": "https://github.com/bufbuild/buf/releases/download/v$version/buf-Windows-arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8482,6 +10887,17 @@
           ],
           "size": 3407360
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mvdan/gofumpt",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mvdan/gofumpt/releases/download/v$version/gofumpt_v$version_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8523,6 +10939,18 @@
           ],
           "size": 19590502
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tstack/lnav",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tstack/lnav/releases/download/v$version/lnav-$version-windows-x86_64.zip",
+          "windows-arm64": "https://github.com/tstack/lnav/releases/download/v$version/lnav-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8550,6 +10978,17 @@
           ],
           "size": 45358592
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "logdyhq/logdy-core",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/logdyhq/logdy-core/releases/download/v$version/logdy_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8591,6 +11030,18 @@
           ],
           "size": 10128604
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "boz/kail",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/boz/kail/releases/download/v$version/kail_v$version_windows_amd64.tar.gz",
+          "windows-arm64": "https://github.com/boz/kail/releases/download/v$version/kail_v$version_windows_arm64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8618,6 +11069,17 @@
           ],
           "size": 38073028
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "grafana/loki",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/grafana/loki/releases/download/v$version/logcli-windows-amd64.exe.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8662,7 +11124,20 @@
           "layout": "shim"
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://go.dev/dl/?mode=json",
+        "jsonpath": "$[0].version",
+        "version_regex": "^go(?P<version>.+)$",
+        "url_templates": {
+          "windows-x64": "https://go.dev/dl/go$version.windows-amd64.zip",
+          "windows-arm64": "https://go.dev/dl/go$version.windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": true
+      }
     },
     {
       "name": "node",
@@ -8705,7 +11180,23 @@
           "layout": "shim"
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "url",
+        "check_url": "https://nodejs.org/dist/index.json",
+        "jsonpath_list": "$",
+        "version_field": "version",
+        "version_regex": "^v(?P<version>.+)$",
+        "version_reject": "-",
+        "url_templates": {
+          "windows-x64": "https://nodejs.org/dist/v$version/node-v$version-win-x64.zip",
+          "windows-arm64": "https://nodejs.org/dist/v$version/node-v$version-win-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": true,
+        "notes": "index.json lists next-major alphas first; the list scan takes the first version without a prerelease suffix (version_reject)."
+      }
     },
     {
       "name": "k6",
@@ -8732,7 +11223,18 @@
           "size": 33432027
         }
       },
-      "category": "developer"
+      "category": "developer",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "grafana/k6",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/grafana/k6/releases/download/v$version/k6-v$version-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "ninja",
@@ -8759,7 +11261,18 @@
           "size": 291570
         }
       },
-      "category": "developer"
+      "category": "developer",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ninja-build/ninja",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ninja-build/ninja/releases/download/v$version/ninja-win.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "jnv",
@@ -8786,6 +11299,17 @@
           ],
           "size": 1652596
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ynqa/jnv",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ynqa/jnv/releases/download/v$version/jnv-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8827,6 +11351,18 @@
           ],
           "size": 4255181
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "wader/fq",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/wader/fq/releases/download/v$version/fq_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/wader/fq/releases/download/v$version/fq_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8854,6 +11390,17 @@
           ],
           "size": 8430616
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "noborus/trdsql",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/noborus/trdsql/releases/download/v$version/trdsql_v$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8881,6 +11428,17 @@
           ],
           "size": 3810112
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "rtk-ai/rtk",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/rtk-ai/rtk/releases/download/v$version/rtk-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8908,6 +11466,17 @@
           ],
           "size": 17551140
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "terraform-linters/tflint",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/terraform-linters/tflint/releases/download/v$version/tflint_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8935,6 +11504,17 @@
           ],
           "size": 58556278
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "velero-io/velero",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/velero-io/velero/releases/download/v$version/velero-v$version-windows-amd64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -8976,6 +11556,18 @@
           ],
           "size": 14723631
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "stackrox/kube-linter",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/stackrox/kube-linter/releases/download/v$version/kube-linter-windows.tar.gz",
+          "windows-arm64": "https://github.com/stackrox/kube-linter/releases/download/v$version/kube-linter-windows_arm64.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9003,6 +11595,17 @@
           ],
           "size": 7524996
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "fortio/fortio",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/fortio/fortio/releases/download/v$version/fortio_win_1.75.2.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9030,6 +11633,17 @@
           ],
           "size": 2080637
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "Genivia/ugrep",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/Genivia/ugrep/releases/download/v$version/ugrep-windows-x64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9071,6 +11685,18 @@
           ],
           "size": 57534976
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "shshemi/tabiew",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/shshemi/tabiew/releases/download/v$version/tw-x86_64-pc-windows-msvc.exe",
+          "windows-arm64": "https://github.com/shshemi/tabiew/releases/download/v$version/tw-aarch64-pc-windows-msvc.exe"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9098,6 +11724,17 @@
           ],
           "size": 1557117
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "benhoyt/goawk",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/benhoyt/goawk/releases/download/v$version/goawk_v$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9125,7 +11762,18 @@
           "size": 91921000
         }
       },
-      "category": "developer"
+      "category": "developer",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gruntwork-io/terragrunt",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gruntwork-io/terragrunt/releases/download/v$version/terragrunt_windows_amd64.exe"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "caddy",
@@ -9166,7 +11814,19 @@
           "size": 15748221
         }
       },
-      "category": "network"
+      "category": "network",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "caddyserver/caddy",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/caddyserver/caddy/releases/download/v$version/caddy_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/caddyserver/caddy/releases/download/v$version/caddy_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "nushell",
@@ -9281,7 +11941,19 @@
           "layout": "shim"
         }
       },
-      "category": "shell"
+      "category": "shell",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "nushell/nushell",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/nushell/nushell/releases/download/$version/nu-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/nushell/nushell/releases/download/$version/nu-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "zola",
@@ -9308,7 +11980,18 @@
           "size": 15314311
         }
       },
-      "category": "developer"
+      "category": "developer",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "getzola/zola",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/getzola/zola/releases/download/v$version/zola-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "etcd",
@@ -9338,7 +12021,18 @@
           "size": 24404364
         }
       },
-      "category": "data"
+      "category": "data",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "etcd-io/etcd",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/etcd-io/etcd/releases/download/v$version/etcd-v$version-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "redis",
@@ -9382,7 +12076,18 @@
           "size": 12617669
         }
       },
-      "category": "data"
+      "category": "data",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tporadowski/redis",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tporadowski/redis/releases/download/v$version/Redis-x64-5.0.14.1.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "lf",
@@ -9409,7 +12114,18 @@
           "size": 2408423
         }
       },
-      "category": "navigation"
+      "category": "navigation",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "gokcehan/lf",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/gokcehan/lf/releases/download/$version/lf-windows-amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "git-cliff",
@@ -9450,6 +12166,18 @@
           ],
           "size": 6136098
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "orhun/git-cliff",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/orhun/git-cliff/releases/download/v$version/git-cliff-$version-x86_64-pc-windows-msvc.zip",
+          "windows-arm64": "https://github.com/orhun/git-cliff/releases/download/v$version/git-cliff-$version-aarch64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9491,6 +12219,18 @@
           ],
           "size": 6379581
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "go-task/task",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/go-task/task/releases/download/v$version/task_windows_amd64.zip",
+          "windows-arm64": "https://github.com/go-task/task/releases/download/v$version/task_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9518,6 +12258,17 @@
           ],
           "size": 3805097
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "skim-rs/skim",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/skim-rs/skim/releases/download/v$version/skim-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9545,6 +12296,17 @@
           ],
           "size": 2715829
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "epi052/feroxbuster",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/epi052/feroxbuster/releases/download/v$version/x86_64-windows-feroxbuster.exe.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9572,6 +12334,17 @@
           ],
           "size": 26063244
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "tenable/terrascan",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/tenable/terrascan/releases/download/v$version/terrascan_$version_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9599,6 +12372,17 @@
           ],
           "size": 10077252
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/dnsx",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/dnsx/releases/download/v$version/dnsx_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9626,6 +12410,17 @@
           ],
           "size": 10510935
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/uncover",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/uncover/releases/download/v$version/uncover_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9653,6 +12448,17 @@
           ],
           "size": 10786868
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/tlsx",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/tlsx/releases/download/v$version/tlsx_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9694,6 +12500,18 @@
           ],
           "size": 5970945
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/notify",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/notify/releases/download/v$version/notify_$version_windows_amd64.zip",
+          "windows-arm64": "https://github.com/projectdiscovery/notify/releases/download/v$version/notify_$version_windows_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9721,6 +12539,17 @@
           ],
           "size": 21564663
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "projectdiscovery/proxify",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/projectdiscovery/proxify/releases/download/v$version/proxify_$version_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -9764,7 +12593,21 @@
           "layout": "shim"
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "astral-sh/python-build-standalone",
+        "version_from": "asset",
+        "asset_regex": "cpython-(?P<version>3\\.14\\.\\d+)\\+",
+        "url_templates": {
+          "windows-x64": "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/cpython-$version%2B$tag-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "windows-arm64": "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/cpython-$version%2B$tag-aarch64-pc-windows-msvc-install_only.tar.gz"
+        },
+        "hash": "download",
+        "mirror": false,
+        "notes": "asset_regex pins the 3.14 line this entry tracks; bump it by hand when the entry moves to a new Python minor."
+      }
     },
     {
       "name": "llvm",
@@ -9809,7 +12652,19 @@
           "layout": "shim"
         }
       },
-      "category": "toolchain"
+      "category": "toolchain",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "llvm/llvm-project",
+        "tag_template": "llvmorg-$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/clang+llvm-$version-x86_64-pc-windows-msvc.tar.xz",
+          "windows-arm64": "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/clang%2Bllvm-$version-aarch64-pc-windows-msvc.tar.xz"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "sqlite3",
@@ -9851,7 +12706,11 @@
           "size": 6557792
         }
       },
-      "category": "data"
+      "category": "data",
+      "update": {
+        "mode": "manual",
+        "reason": "download URL encodes the version numerically (3.53.4 -> 3530400), no dotted form to template"
+      }
     },
     {
       "name": "neovim",
@@ -9894,7 +12753,19 @@
           "layout": "shim"
         }
       },
-      "category": "editor"
+      "category": "editor",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "neovim/neovim",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/neovim/neovim/releases/download/v$version/nvim-win64.zip",
+          "windows-arm64": "https://github.com/neovim/neovim/releases/download/v$version/nvim-win-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "doctl",
@@ -9935,7 +12806,19 @@
           "size": 17034935
         }
       },
-      "category": "cloud"
+      "category": "cloud",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "digitalocean/doctl",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/digitalocean/doctl/releases/download/v$version/doctl-$version-windows-amd64.zip",
+          "windows-arm64": "https://github.com/digitalocean/doctl/releases/download/v$version/doctl-$version-windows-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "openssh",
@@ -10030,7 +12913,11 @@
           "size": 4090699
         }
       },
-      "category": "network"
+      "category": "network",
+      "update": {
+        "mode": "manual",
+        "reason": "repackaged build (-unixwinN revision on an upstream Beta channel); the version mapping is a human call"
+      }
     },
     {
       "name": "make",
@@ -10057,7 +12944,11 @@
           "size": 392579
         }
       },
-      "category": "developer"
+      "category": "developer",
+      "update": {
+        "mode": "manual",
+        "reason": "SourceForge ezwinports static build; no release feed"
+      }
     },
     {
       "name": "bsdtar",
@@ -10107,7 +12998,19 @@
           "size": 1685504
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "hermeticbuild/bsdtar-prebuilt",
+        "tag_template": "v$version-$matchBuild",
+        "url_templates": {
+          "windows-x64": "https://github.com/hermeticbuild/bsdtar-prebuilt/releases/download/v$version-$matchBuild/tar_windows_x86_64.exe",
+          "windows-arm64": "https://github.com/hermeticbuild/bsdtar-prebuilt/releases/download/v$version-$matchBuild/tar_windows_arm64.exe"
+        },
+        "hash": "download",
+        "mirror": false
+      }
     },
     {
       "name": "gzip",
@@ -10134,7 +13037,11 @@
           "size": 135350
         }
       },
-      "category": "archive"
+      "category": "archive",
+      "update": {
+        "mode": "manual",
+        "reason": "SourceForge gnuwin32 static build; no release feed"
+      }
     },
     {
       "name": "openssl",
@@ -10163,6 +13070,10 @@
           "layout": "shim",
           "size": 6895318
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "artifact is built/mirrored by the wpm-artifacts pipeline; version bumps land with that pipeline's PRs"
       }
     },
     {
@@ -10190,6 +13101,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "sigoden/aichat",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/sigoden/aichat/releases/download/v$version/aichat-v$version-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10217,6 +13139,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "charmbracelet/mods",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/charmbracelet/mods/releases/download/v$version/mods_$version_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10244,6 +13177,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "mohsen1/yek",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/mohsen1/yek/releases/download/v$version/yek-x86_64-pc-windows-msvc.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10271,6 +13215,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "vale-cli/vale",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/vale-cli/vale/releases/download/v$version/vale_$version_Windows_64-bit.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10298,6 +13253,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ahmetb/kubectx",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ahmetb/kubectx/releases/download/v$version/kubectx_v$version_windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10325,6 +13291,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "profclems/glab",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/profclems/glab/releases/download/v$version/glab_$version_Windows_x86_64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10352,6 +13329,18 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "kubernetes-sigs/kustomize",
+        "tag_regex": "^kustomize/v(?P<version>[\\d.]+)$",
+        "version_template": "kustomize/v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/kubernetes-sigs/kustomize/releases/download/$tag/kustomize_v$version_core_windows_amd64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10379,6 +13368,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "dotnet/dev-proxy",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/dotnet/dev-proxy/releases/download/v$version/dev-proxy-win-x64-v3.3.0.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10415,6 +13415,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "wezterm/wezterm",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/wezterm/wezterm/releases/download/$version/WezTerm-windows-20240203-110809-5046fc22.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10523,6 +13534,17 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "ggml-org/llama.cpp",
+        "tag_template": "$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/ggml-org/llama.cpp/releases/download/$version/llama-$version-bin-win-cpu-x64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10574,6 +13596,10 @@
             }
           ]
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "self-hosted unixwin release; the entry is maintained by that project's own release workflow"
       }
     },
     {
@@ -10621,6 +13647,18 @@
           ],
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "brechtsanders/winlibs_mingw",
+        "tag_regex": "^(?P<gcc>[\\d.]+)posix-(?P<tools>[\\d.]+)-(?P<w64>[\\d.]+)-ucrt-(?P<rev>r\\d+)$",
+        "version_template": "$matchGcc-$matchRev",
+        "url_templates": {
+          "windows-x64": "https://github.com/brechtsanders/winlibs_mingw/releases/download/$tag/winlibs-x86_64-posix-seh-gcc-$matchGcc-mingw-w64ucrt-$matchW64-$matchRev.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -10638,7 +13676,11 @@
         "ninja",
         "bsdtar"
       ],
-      "artifacts": {}
+      "artifacts": {},
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "pkg-config",
@@ -10677,6 +13719,10 @@
           ],
           "size": 1325773
         }
+      },
+      "update": {
+        "mode": "manual",
+        "reason": "SourceForge ezwinports static build; no release feed"
       }
     },
     {
@@ -10688,7 +13734,11 @@
       "license": "GPL-3.0-or-later",
       "commands": [
         "m4"
-      ]
+      ],
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "autoconf",
@@ -10705,7 +13755,11 @@
         "autoscan",
         "autoupdate",
         "ifnames"
-      ]
+      ],
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "automake",
@@ -10717,7 +13771,11 @@
       "commands": [
         "automake",
         "aclocal"
-      ]
+      ],
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "libtool",
@@ -10729,7 +13787,11 @@
       "commands": [
         "libtool",
         "libtoolize"
-      ]
+      ],
+      "update": {
+        "mode": "manual",
+        "reason": "alias/bundle entry without artifacts; nothing to update"
+      }
     },
     {
       "name": "win-sshpass",
@@ -10773,6 +13835,18 @@
           "size": 4644683,
           "layout": "flat"
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "chuccp/win-sshpass",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/chuccp/win-sshpass/releases/download/v$version/win-sshpass-v$version-amd64.zip",
+          "windows-arm64": "https://github.com/chuccp/win-sshpass/releases/download/v$version/win-sshpass-v$version-arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     },
     {
@@ -11318,6 +14392,18 @@
           "size": 19203814,
           "layout": "shim"
         }
+      },
+      "update": {
+        "mode": "auto",
+        "source": "github",
+        "repo": "vim/vim-win32-installer",
+        "tag_template": "v$version",
+        "url_templates": {
+          "windows-x64": "https://github.com/vim/vim-win32-installer/releases/download/v$version/gvim_$version_x64.zip",
+          "windows-arm64": "https://github.com/vim/vim-win32-installer/releases/download/v$version/gvim_$version_arm64.zip"
+        },
+        "hash": "download",
+        "mirror": false
       }
     }
   ]
