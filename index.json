@@ -2443,7 +2443,7 @@
     },
     {
       "name": "gum",
-      "version": "0.17.0",
+      "version": "2.0.2",
       "description": "Composable shell-script UI components.",
       "kind": "external",
       "category": "shell",
@@ -2454,9 +2454,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b2be80531c6babc8d4e0e6ca95773d58118a2e1582ae006aace08dbc55503072",
+          "sha256": "0397091dec9b4e8f00e02b90fd3eb07bf45acabbdb61d67437950f18e03a8b79",
           "urls": [
-            "https://github.com/charmbracelet/gum/releases/download/v0.17.0/gum_0.17.0_Windows_x86_64.zip"
+            "https://github.com/charmbracelet/gum/releases/download/v2.0.2/gum_2.0.2_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -2464,7 +2464,7 @@
               "to": "gum.exe"
             }
           ],
-          "size": 4836357
+          "size": 5093719
         }
       },
       "update": {
