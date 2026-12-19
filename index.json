@@ -2769,7 +2769,7 @@
     },
     {
       "name": "kubectl",
-      "version": "1.36.3",
+      "version": "1.38.0",
       "description": "Kubernetes command-line control tool.",
       "kind": "external",
       "category": "cloud",
@@ -2780,10 +2780,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 61075456,
-          "sha256": "ba76657b79d0ebcc3c029c171fc83c96351ba5ce0e71d185f1e5b8b873360a5f",
+          "size": 62341120,
+          "sha256": "c3e0e4e867cb37aa0e84cb40d7a371701381d9d456798d5fa723dc3b440fbd63",
           "urls": [
-            "https://dl.k8s.io/release/v1.36.3/bin/windows/amd64/kubectl.exe"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl-1.38.0-win-windows-x64.exe",
+            "https://dl.k8s.io/release/v1.38.0/bin/windows/amd64/kubectl.exe"
           ],
           "files": [
             {
@@ -2794,11 +2795,12 @@
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "883d4b060cff6d95df9c80a5c13e4fc8da473af0d03f3b2fa407ee8d0810a9d6",
+          "sha256": "506ecf235394f623acaa617ca7fdde68c1b51ae6030fcbd61b149ec1ea57524f",
           "urls": [
-            "https://dl.k8s.io/release/v1.36.3/bin/windows/arm64/kubectl.exe"
+            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl-1.38.0-win-windows-arm64.exe",
+            "https://dl.k8s.io/release/v1.38.0/bin/windows/arm64/kubectl.exe"
           ],
-          "size": 56332288,
+          "size": 57180672,
           "files": [
             {
               "from": "kubectl.exe",
