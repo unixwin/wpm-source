@@ -3484,7 +3484,7 @@
     },
     {
       "name": "typos",
-      "version": "1.49.0",
+      "version": "1.53.0",
       "description": "Fast source-code spell checker.",
       "kind": "external",
       "category": "developer",
@@ -3495,10 +3495,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 3217350,
-          "sha256": "06d3a1b71c282e021671070696a72696d5c60ea485b47dc4f8f1fbcf90144d02",
+          "size": 3277960,
+          "sha256": "275d91f4f695cd26a1f296154e4073ff1efbbe7ebbdd6d041ed5cd5dd96ebf1b",
           "urls": [
-            "https://github.com/crate-ci/typos/releases/download/v1.49.0/typos-v1.49.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
