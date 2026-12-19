@@ -91,7 +91,7 @@
 ```
 
 - `source: "github"`:取该仓库最新正式 release(跳过 draft / prerelease),用 `tag_template`(或 `tag_regex` + `version_template`)从 tag 还原版本号;`version_from: "asset"` + `asset_regex` 时改从 release 资产文件名提取版本(python-build-standalone 这类日期 tag 仓库)。
-- `source: "url"`:`check_url` 返回最新版(纯文本或 JSON;JSON 用 `jsonpath` 取字段),`version_regex` 抓版本号。适用于 dl.k8s.io、HashiCorp checkpoint、go.dev、nodejs.org 这类有机器可读版本端点的官网直链包。
+- `source: "url"`:`check_url` 返回最新版(纯文本或 JSON;JSON 用 `jsonpath` 取字段),`version_regex` 抓版本号。适用于 dl.k8s.io、HashiCorp checkpoint、go.dev、nodejs.org 这类有机器可读版本端点的官网直链包。端点返回版本列表时用 `jsonpath_list` + `version_field` 逐项扫描,配 `version_reject`(正则)跳过不要的版本(如 nodejs.org 列表最前的下一大版本 alpha)。
 - 模板占位符:`$version`、`$version_core`(纯数字点分核心)、`$version_nodot` / `$version_us` / `$version_dash`(点换空 / 下划线 / 连字符)、`$version_mm`(前两段)、`$version_major`、`$tag`(上游原始 tag)、`$tagq`(URL 编码后的 tag)、`$match<Name>`(`tag_regex` 命名组)。
 - **自检契约**:任一 auto 配置把当前钉住的版本号喂回模板,必须逐字节还原出当前 `urls[0]`,且当前 tag 必须能解析回当前版本。`python3 scripts/excavate.py --validate` 全量校验;过不了自检的配置不许合入(生成时会降级为 manual 并写明原因,典型如双 arch 钉了不同上游版本)。
 - `mirror: true` 只给非 GitHub 直链包(防腐口径:第三方直链必须镜像);GitHub releases 托管的包直链上游,健康巡检盯梢。

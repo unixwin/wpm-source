@@ -174,9 +174,16 @@ def parse_tag(cfg, tag):
 # ---------------------------------------------------------------- http
 
 def http_get(url, timeout=60, headers=None):
-    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(), r.headers.get_content_type()
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(), r.headers.get_content_type()
+        except Exception as e:  # IncompleteRead, URLError, resets: retry
+            last = e
+            time.sleep(1 + 2 * attempt)
+    raise last
 
 
 def gh_headers():
@@ -214,23 +221,14 @@ def download_measure(url, timeout=1200):
 
 # ---------------------------------------------------------------- checkver
 
-def latest_github_release(repo):
-    """First non-draft, non-prerelease release (API order is newest
-    first); falls back to the /latest endpoint semantics."""
-    rels = gh_json(f"/repos/{repo}/releases?per_page=20")
-    for rel in rels:
-        if not rel.get("draft") and not rel.get("prerelease"):
-            return rel
-    if rels:
-        return rels[0]
-    raise LookupError(f"no releases found for {repo}")
-
-
-def checkver(cfg):
-    """Return {version, tag, match} for the newest upstream release."""
-    source = cfg.get("source")
-    if source == "github":
-        rel = latest_github_release(cfg["repo"])
+def checkver_github(cfg):
+    """Newest release whose tag (or asset names) parses under the
+    entry's pattern. Fast path: /releases/latest. Monorepos publish
+    several components from one repo (kustomize also tags kyaml/*,
+    api/*, ...), so when the latest release belongs to another
+    component, scan the recent-releases list for the first one that
+    parses - foreign tags never parse under our template."""
+    def attempt(rel):
         tag = rel["tag_name"]
         if cfg.get("version_from") == "asset":
             rx = re.compile(cfg["asset_regex"])
@@ -240,18 +238,64 @@ def checkver(cfg):
                     groups = {k: v for k, v in m.groupdict().items() if v}
                     return {"version": groups.pop("version"), "tag": tag,
                             "match": {k.capitalize(): v for k, v in groups.items()}}
-            raise LookupError(f"asset_regex matched no asset of {cfg['repo']} {tag}")
+            return None
         parsed = parse_tag(cfg, tag)
         if parsed is None:
-            raise LookupError(f"tag {tag!r} does not match the configured pattern")
+            return None
         parsed["tag"] = tag
         return parsed
+
+    try:
+        got = attempt(gh_json(f"/repos/{cfg['repo']}/releases/latest"))
+        if got:
+            return got
+    except Exception:
+        pass
+    rels = gh_json(f"/repos/{cfg['repo']}/releases?per_page=30")
+    for rel in rels:
+        if rel.get("draft") or rel.get("prerelease"):
+            continue
+        got = attempt(rel)
+        if got:
+            return got
+    raise LookupError(f"no release of {cfg['repo']} matches the configured pattern")
+
+
+def checkver(cfg):
+    """Return {version, tag, match} for the newest upstream release."""
+    source = cfg.get("source")
+    if source == "github":
+        return checkver_github(cfg)
     if source == "url":
         body, ctype = http_get(cfg["check_url"])
         text = body.decode("utf-8", "replace")
+        rx = cfg.get("version_regex")
+        reject = cfg.get("version_reject")
+
+        def extract(raw):
+            if rx:
+                m = re.search(rx, raw)
+                if not m:
+                    return None
+                gd = {k: v for k, v in m.groupdict().items() if v is not None}
+                return gd.get("version", m.group(1) if m.groups() else m.group(0))
+            return raw.strip()
+
+        if cfg.get("jsonpath_list") is not None:
+            data = json.loads(text)
+            items = data if cfg["jsonpath_list"] == "$" else jsonpath_get(data, cfg["jsonpath_list"])
+            field = cfg.get("version_field", "version")
+            for item in items:
+                raw = str(item.get(field, "")) if isinstance(item, dict) else str(item)
+                version = extract(raw)
+                if version is None:
+                    continue
+                if reject and re.search(reject, version):
+                    continue  # e.g. nodejs.org lists next-major alphas first
+                return {"version": version, "tag": version, "match": {}}
+            raise LookupError(f"no acceptable version in {cfg['check_url']} list")
         if cfg.get("jsonpath"):
             text = str(jsonpath_get(json.loads(text), cfg["jsonpath"]))
-        rx = cfg.get("version_regex")
         if rx:
             m = re.search(rx, text)
             if not m:
@@ -262,7 +306,10 @@ def checkver(cfg):
                 return {"version": version, "tag": version,
                         "match": {k.capitalize(): v for k, v in gd.items()}}
             return {"version": m.group(1), "tag": m.group(1), "match": {}}
-        return {"version": text.strip(), "tag": text.strip(), "match": {}}
+        version = text.strip()
+        if reject and re.search(reject, version):
+            raise LookupError(f"latest version {version!r} rejected by version_reject")
+        return {"version": version, "tag": version, "match": {}}
     raise ValueError(f"unknown update source: {source!r}")
 
 
