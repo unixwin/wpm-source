@@ -834,7 +834,7 @@
     },
     {
       "name": "miller",
-      "version": "6.21.0",
+      "version": "6.24.0",
       "description": "Name-indexed data processing tool for CSV, TSV, JSON and structured records.",
       "kind": "external",
       "category": "data",
@@ -845,9 +845,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e4730fafce659db22c619c0fde51eba050edc584a0804fd2c8b2883c8f8d8250",
+          "sha256": "c3f4bfc178b0263dc4cdb4d7da1cf605a16e0ee29b4b0efbce4f459101e5d189",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-amd64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -855,13 +855,13 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 6109224
+          "size": 6429768
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "2f50142276a2058d00742335842831c987cb1961390a7ce7084eee2da6e7f7d5",
+          "sha256": "73b141883a936a9b8981e6c0fe5c7713c90bea343078968ca8d8af730897bcc2",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-arm64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -869,7 +869,7 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 5369064
+          "size": 5598159
         }
       },
       "update": {
