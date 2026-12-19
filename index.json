@@ -1708,7 +1708,7 @@
     },
     {
       "name": "dust",
-      "version": "1.2.4",
+      "version": "1.2.8",
       "description": "Disk usage analyzer with a terminal tree view.",
       "kind": "external",
       "category": "system",
@@ -1719,9 +1719,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "eb08d642f016787bb9fc918a4dc5f34665463657fddf83a40f2441cbf020fb4c",
+          "sha256": "adfbdab0765c72e5e3a8c43ae9e92f4076cdb30c6364b68817301fb85fe44ecd",
           "urls": [
-            "https://github.com/bootandy/dust/releases/download/v1.2.4/dust-v1.2.4-x86_64-pc-windows-msvc.zip"
+            "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1729,7 +1729,7 @@
               "to": "dust.exe"
             }
           ],
-          "size": 1118124
+          "size": 1098572
         }
       },
       "update": {
