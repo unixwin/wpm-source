@@ -2481,7 +2481,7 @@
     },
     {
       "name": "zellij",
-      "version": "0.44.3",
+      "version": "0.46.1",
       "description": "Terminal workspace and multiplexer.",
       "kind": "external",
       "category": "terminal",
@@ -2492,10 +2492,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 12836227,
-          "sha256": "2a192ead623d326458b058f235a5c9ca6f955cece8b3787ce744c07ba9f11e34",
+          "size": 34440148,
+          "sha256": "80a61e0b1cfbc51751a44d9b23d9c7f0ad917826dfe808a073b85df92b8a4473",
           "urls": [
-            "https://github.com/zellij-org/zellij/releases/download/v0.44.3/zellij-no-web-x86_64-pc-windows-msvc.zip"
+            "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-no-web-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
