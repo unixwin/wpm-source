@@ -10437,7 +10437,7 @@
     },
     {
       "name": "uv",
-      "version": "0.12.5",
+      "version": "0.14.0",
       "description": "Fast Python package and project manager (single static exe; replaces pip/pip-tools/virtualenv workflows).",
       "kind": "external",
       "license": "MIT OR Apache-2.0",
@@ -10448,9 +10448,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "4c4d49d8738847d9b71ba319e49a5688c93eac0fe6204b1df24e98528dddf39a",
+          "sha256": "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f",
           "urls": [
-            "https://github.com/astral-sh/uv/releases/download/0.12.5/uv-x86_64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10462,13 +10462,13 @@
               "to": "uvx.exe"
             }
           ],
-          "size": 20329591
+          "size": 15809813
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "724279317fee6e5fa8ad1908e4eba2bbe764ef1ece5b3f4597927b62b1fe562a",
+          "sha256": "8499027486706f43a068b484e8ff22cc2eafe84d9207da46de848832544ff404",
           "urls": [
-            "https://github.com/astral-sh/uv/releases/download/0.12.5/uv-aarch64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10480,7 +10480,7 @@
               "to": "uvx.exe"
             }
           ],
-          "size": 19081830
+          "size": 16033577
         }
       },
       "category": "toolchain",
