@@ -3355,7 +3355,7 @@
     },
     {
       "name": "shfmt",
-      "version": "3.13.1",
+      "version": "3.15.0",
       "description": "Shell parser and formatter.",
       "kind": "external",
       "category": "developer",
@@ -3366,9 +3366,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "60cd368533d0ad73fa86d93d5bbf95ef40587245ce684ed138c1b31557b5fe97",
+          "sha256": "78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5",
           "urls": [
-            "https://github.com/mvdan/sh/releases/download/v3.13.1/shfmt_v3.13.1_windows_amd64.exe"
+            "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
           ],
           "files": [
             {
@@ -3376,7 +3376,7 @@
               "to": "shfmt.exe"
             }
           ],
-          "size": 3323904
+          "size": 3917824
         }
       },
       "update": {
