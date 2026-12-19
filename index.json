@@ -2170,7 +2170,7 @@
     },
     {
       "name": "termscp",
-      "version": "1.1.1",
+      "version": "1.2.3",
       "description": "Terminal file transfer and explorer for SCP, SFTP, FTP, S3, SMB and WebDAV.",
       "kind": "external",
       "category": "network",
@@ -2181,10 +2181,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 12432939,
-          "sha256": "15fafc77e5cecb3a8b3217832272de663368e3a4b315b0a34ffa6e3e702a2ccf",
+          "size": 20098939,
+          "sha256": "1e9b22ab4f64c7c7e8871a8b0843020ef25c3f7f564f7afd50c1d352000cf763",
           "urls": [
-            "https://github.com/veeso/termscp/releases/download/v1.1.1/termscp-v1.1.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/veeso/termscp/releases/download/v1.2.3/termscp-v1.2.3-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2195,9 +2195,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "8d25752e3322cb692ba9004abb14c29677ab32c2453c36c8a90764f7d83fca64",
+          "sha256": "8f74a77862b5bd4aa95b986ba0056be42c3b9b0e9aed64280920b2bfc1bc990b",
           "urls": [
-            "https://github.com/veeso/termscp/releases/download/v1.1.1/termscp-v1.1.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/veeso/termscp/releases/download/v1.2.3/termscp-v1.2.3-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2205,7 +2205,7 @@
               "to": "termscp.exe"
             }
           ],
-          "size": 11905585
+          "size": 18907534
         }
       },
       "update": {
