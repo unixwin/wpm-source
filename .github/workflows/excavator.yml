@@ -9,6 +9,9 @@ name: excavator
 # mirrored into unixwin/wpm-artifacts, and opens ONE pull request
 # per package. Nothing is pushed to main, nothing auto-merges: the
 # captain reviews and merges (install-smoke runs on every PR).
+# Per-run throttle: at most 20 NEW PRs per run, and a package whose
+# excavator PR is already open is skipped entirely (no re-push, no
+# smoke re-dispatch, no repeat comment) until that PR is resolved.
 #
 # Token strategy - the GITHUB_TOKEN trap: pull requests created
 # with the workflow's own GITHUB_TOKEN do NOT trigger other
@@ -106,8 +109,18 @@ jobs:
         run: |
           set -u
           if [ "$MODE" = "fallback" ]; then export WPM_EXCAVATOR_NO_MIRROR=1; fi
+          OPENED=0
+          MAX_PER_RUN=20
           while IFS= read -r pkg; do
             [ -n "$pkg" ] || continue
+            if [ "$OPENED" -ge "$MAX_PER_RUN" ]; then
+              echo "per-run cap $MAX_PER_RUN reached; remaining outdated packages wait for the next run"
+              break
+            fi
+            if [ "$(gh pr view "excavator/$pkg" --repo "${{ github.repository }}" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+              echo "open PR already exists for $pkg; skipping (no re-push, no smoke re-dispatch)"
+              continue
+            fi
             git checkout -B "excavator/$pkg" origin/main
             if ! python3 scripts/excavate.py --apply --only "$pkg" --out "apply-$pkg.json"; then
               echo "::warning::excavator failed for $pkg; skipping"
@@ -148,9 +161,11 @@ jobs:
             git -c user.name="wpm-excavator" -c user.email="wpm-excavator@unixwin.dev" \
               commit -m "$pkg: update to $NEW (excavator)"
             git push --force-with-lease origin "excavator/$pkg"
-            if ! gh pr create --repo "${{ github.repository }}" --base main \
+            if gh pr create --repo "${{ github.repository }}" --base main \
                  --head "excavator/$pkg" --title "$pkg: update to $NEW" \
                  --body-file "pr-body-$pkg.md"; then
+              OPENED=$((OPENED + 1))
+            else
               echo "::warning::gh pr create failed for $pkg (an open PR may already exist)"
             fi
             if [ "$MODE" = "fallback" ]; then
