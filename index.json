@@ -1412,7 +1412,7 @@
     },
     {
       "name": "glow",
-      "version": "2.1.2",
+      "version": "3.1.0",
       "description": "Terminal Markdown renderer.",
       "kind": "external",
       "category": "viewer",
@@ -1423,9 +1423,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9bc12fce6061b0dd45325401b0d11ec2e45981b76eef2b7fa3c0f941ba5c0b39",
+          "sha256": "343b25c1d1942b42713822a5fcfdfe39fba2eb9059e190729c5d45e0307990ff",
           "urls": [
-            "https://github.com/charmbracelet/glow/releases/download/v2.1.2/glow_2.1.2_Windows_x86_64.zip"
+            "https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -1433,7 +1433,7 @@
               "to": "glow.exe"
             }
           ],
-          "size": 6787071
+          "size": 8185670
         }
       },
       "update": {
