@@ -558,7 +558,7 @@
     },
     {
       "name": "rush",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Cross-platform command-line tool for executing jobs in parallel.",
       "kind": "external",
       "category": "shell",
@@ -569,9 +569,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "4ed40a085fa19ccdb02af418d639f9ef3dba11289454695aef7609a6431ef07e",
+          "sha256": "4b81911ebf7f4b7343fbe099c2f07947c7e75047342ad8ff207a952c0bb48656",
           "urls": [
-            "https://github.com/shenwei356/rush/releases/download/v0.9.0/rush_windows_amd64.exe.tar.gz"
+            "https://github.com/shenwei356/rush/releases/download/v0.11.1/rush_windows_amd64.exe.tar.gz"
           ],
           "files": [
             {
@@ -579,7 +579,7 @@
               "to": "rush.exe"
             }
           ],
-          "size": 3692608
+          "size": 4457419
         }
       },
       "update": {
