@@ -1799,7 +1799,7 @@
     },
     {
       "name": "gdu",
-      "version": "5.37.0",
+      "version": "6.0.0",
       "description": "Fast disk usage analyzer with interactive and non-interactive modes.",
       "kind": "external",
       "category": "filesystem",
@@ -1810,10 +1810,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8680872,
-          "sha256": "c8eebbad26799d5d0bd55b740e1acf0353c8889be4dccd98bc3aeac73660eee3",
+          "size": 8135421,
+          "sha256": "832cf6301fd61fdfabdb363c44bc6c4abd18f44d1a333c9e7620bfe459a79eb5",
           "urls": [
-            "https://github.com/dundee/gdu/releases/download/v5.37.0/gdu_windows_amd64.exe.zip"
+            "https://github.com/dundee/gdu/releases/download/v6.0.0/gdu_windows_amd64.exe.zip"
           ],
           "files": [
             {
