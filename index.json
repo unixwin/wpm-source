@@ -702,7 +702,7 @@
     },
     {
       "name": "dasel",
-      "version": "3.11.2",
+      "version": "3.12.1",
       "description": "Selector-driven processor for JSON, YAML, TOML, XML and CSV data.",
       "kind": "external",
       "category": "data",
@@ -713,9 +713,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "7f37a5aba88c702884edca3bcf2ad0a67b3f2533cbfbf1f6bc414e25e2fe1d24",
+          "sha256": "29d73c87bec630fe3188309f043e022d3a1dcb5e282609a1f5727b57f36f2c5a",
           "urls": [
-            "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_windows_amd64.exe"
+            "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_windows_amd64.exe"
           ],
           "files": [
             {
@@ -723,7 +723,7 @@
               "to": "dasel.exe"
             }
           ],
-          "size": 10756608
+          "size": 13168128
         }
       },
       "update": {
