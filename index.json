@@ -1099,7 +1099,7 @@
     },
     {
       "name": "zstd",
-      "version": "1.5.7",
+      "version": "1.6.0",
       "description": "Zstandard compression tools.",
       "kind": "external",
       "category": "archive",
@@ -1112,9 +1112,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9",
+          "sha256": "d1b4337932739f4dca65c9e98517d1dc6724d6f378dfff2ebb0ead81b9e6d4f2",
           "urls": [
-            "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip"
+            "https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-v1.6.0-win64.zip"
           ],
           "files": [
             {
@@ -1130,7 +1130,7 @@
               "to": "zstdcat.exe"
             }
           ],
-          "size": 1747181
+          "size": 1560495
         }
       },
       "update": {
