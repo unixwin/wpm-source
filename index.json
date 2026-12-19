@@ -129,7 +129,7 @@
     },
     {
       "name": "protobuf",
-      "version": "36.1",
+      "version": "37.1",
       "description": "Protocol Buffers compiler for generating source and gRPC bindings from .proto schemas.",
       "kind": "external",
       "category": "developer",
@@ -141,9 +141,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "390e515cb456e6a978553bdb57baf087b054885077fd6da7f7ff0160279c07d6",
+          "sha256": "45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0",
           "urls": [
-            "https://github.com/protocolbuffers/protobuf/releases/download/v36.1/protoc-36.1-win64.zip"
+            "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-win64.zip"
           ],
           "files": [
             {
@@ -151,7 +151,7 @@
               "to": "protoc.exe"
             }
           ],
-          "size": 3560877
+          "size": 3697139
         }
       },
       "update": {
