@@ -2783,7 +2783,7 @@
           "size": 62341120,
           "sha256": "c3e0e4e867cb37aa0e84cb40d7a371701381d9d456798d5fa723dc3b440fbd63",
           "urls": [
-            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl.exe",
+            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl-1.38.0-win-windows-x64.exe",
             "https://dl.k8s.io/release/v1.38.0/bin/windows/amd64/kubectl.exe"
           ],
           "files": [
@@ -2797,7 +2797,7 @@
           "type": "exe",
           "sha256": "506ecf235394f623acaa617ca7fdde68c1b51ae6030fcbd61b149ec1ea57524f",
           "urls": [
-            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl.exe",
+            "https://github.com/unixwin/wpm-artifacts/releases/download/kubectl-1.38.0/kubectl-1.38.0-win-windows-arm64.exe",
             "https://dl.k8s.io/release/v1.38.0/bin/windows/arm64/kubectl.exe"
           ],
           "size": 57180672,
