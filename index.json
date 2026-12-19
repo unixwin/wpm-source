@@ -1617,7 +1617,7 @@
     },
     {
       "name": "hyperfine",
-      "version": "1.20.0",
+      "version": "2.0.0",
       "description": "Command-line benchmarking tool.",
       "kind": "external",
       "category": "developer",
@@ -1628,9 +1628,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "2508c549b049b1d4342d08edc1cb42bfac169082b6e3069431b5bab9822dbb32",
+          "sha256": "3dec51acee1060908e67948838d6bc0a7aacde0774acebfa4afb220dcf0bc078",
           "urls": [
-            "https://github.com/sharkdp/hyperfine/releases/download/v1.20.0/hyperfine-v1.20.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1638,7 +1638,7 @@
               "to": "hyperfine.exe"
             }
           ],
-          "size": 589310
+          "size": 632670
         }
       },
       "update": {
