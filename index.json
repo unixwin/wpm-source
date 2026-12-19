@@ -2543,7 +2543,7 @@
     },
     {
       "name": "chezmoi",
-      "version": "2.72.0",
+      "version": "2.75.0",
       "description": "Dotfile manager.",
       "kind": "external",
       "category": "developer",
@@ -2554,9 +2554,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b01b6d449db1e4ca62694482d53ab8395c891cade237c404defc1701ebd2bf66",
+          "sha256": "ff4a64907b5070cc1015e1cd6f038e2b1241a44de9077ec6bf9524504e310870",
           "urls": [
-            "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_windows_amd64.zip"
+            "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -2564,13 +2564,13 @@
               "to": "chezmoi.exe"
             }
           ],
-          "size": 15958350
+          "size": 17096086
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "b5236c1cf266232bbfbca9d7ebf287a2a82c8c578908978ef274b6ed6aa29309",
+          "sha256": "a1d50490f2ca0106679c4bb2edc38eaec14295f87fd9a8b8c8fe930530f35675",
           "urls": [
-            "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_windows_arm64.zip"
+            "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2578,7 +2578,7 @@
               "to": "chezmoi.exe"
             }
           ],
-          "size": 14281351
+          "size": 15205253
         }
       },
       "update": {
