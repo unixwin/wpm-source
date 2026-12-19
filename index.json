@@ -740,7 +740,7 @@
     },
     {
       "name": "qsv",
-      "version": "22.0.1",
+      "version": "30.0.0",
       "description": "Blazing-fast data-wrangling toolkit for CSV and tabular data.",
       "kind": "external",
       "category": "data",
@@ -752,9 +752,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9d95f7ae939b96124215ba9e34e18f067c5743f5961ce4caad32c164153290d7",
+          "sha256": "874691f0704817ecc9f90ef6966a6a4e700a82ce1087e0bb583edfb9a616e187",
           "urls": [
-            "https://github.com/dathere/qsv/releases/download/22.0.1/qsv-22.0.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -766,13 +766,13 @@
               "to": "qsvlite.exe"
             }
           ],
-          "size": 319028376
+          "size": 428244794
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "8e8588654262e6874e15f0effb10e369396af06d1177a33502df9cd27b7dca0c",
+          "sha256": "2364c60dc469c99c5043961204f4e7a898d4f9c5d102fe444d567fcb270ea314",
           "urls": [
-            "https://github.com/dathere/qsv/releases/download/22.0.1/qsv-22.0.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/dathere/qsv/releases/download/30.0.0/qsv-30.0.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -784,7 +784,7 @@
               "to": "qsvlite.exe"
             }
           ],
-          "size": 49553601
+          "size": 55904466
         }
       },
       "update": {
