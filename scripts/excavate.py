@@ -355,17 +355,47 @@ def files_present(kind, data, files):
 
 # ---------------------------------------------------------------- mirror
 
-def mirror_upload(name, version, filename, data):
-    """Publish `data` as an asset of wpm-artifacts release
-    <name>-<version> (created when absent); return the asset URL."""
+def mirror_asset_name(name, version, arch, upstream_filename):
+    """wpm-artifacts naming convention (see existing releases):
+    <name>-<version>-win-<arch><ext>, e.g.
+    kubectl-1.36.3-win-windows-x64.exe."""
+    suffix = ""
+    for ext in (".tar.gz", ".tar.xz", ".tgz", ".zip", ".exe"):
+        if upstream_filename.endswith(ext):
+            suffix = ext
+            break
+    if not suffix:
+        suffix = os.path.splitext(upstream_filename)[1]
+    return f"{name}-{version}-win-{arch}{suffix}"
+
+
+def mirror_publish(name, version, staged):
+    """Publish all arches of a mirrored package to the wpm-artifacts
+    release <name>-<version> (created when absent), with the
+    sha256.txt / size.txt sidecars the existing releases carry.
+    `staged`: {arch: {filename, data, sha256, size}}.
+    Returns {arch: mirror_url}."""
+    import tempfile
     tag = f"{name}-{version}"
-    tmp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"),
-                       f"wpm-mirror-{name}-{version}-{filename}")
-    with open(tmp, "wb") as fh:
-        fh.write(data)
+    tmpdir = tempfile.mkdtemp(prefix="wpm-mirror-")
+    paths, sha_lines, size_lines, urls = [], [], [], {}
     try:
-        subprocess.run(["gh", "release", "view", tag, "--repo", MIRROR_REPO],
-                       capture_output=True, check=False)
+        for arch in sorted(staged):
+            s = staged[arch]
+            aname = mirror_asset_name(name, version, arch, s["filename"])
+            path = os.path.join(tmpdir, aname)
+            with open(path, "wb") as fh:
+                fh.write(s["data"])
+            paths.append(path)
+            sha_lines.append(f"{s['sha256']}  {aname}")
+            size_lines.append(f"{s['size']} {aname}")
+            urls[arch] = (f"https://github.com/{MIRROR_REPO}/releases/"
+                          f"download/{tag}/{aname}")
+        for fname, lines in (("sha256.txt", sha_lines), ("size.txt", size_lines)):
+            path = os.path.join(tmpdir, fname)
+            with open(path, "w") as fh:
+                fh.write("\n".join(lines) + "\n")
+            paths.append(path)
         r = subprocess.run(["gh", "release", "view", tag, "--repo", MIRROR_REPO,
                             "--json", "tagName"], capture_output=True, text=True)
         if r.returncode != 0:
@@ -373,11 +403,15 @@ def mirror_upload(name, version, filename, data):
                             "--title", f"{name} {version}",
                             "--notes", "Mirrored by wpm-excavator for the wpm index."],
                            capture_output=True, text=True, check=True)
-        subprocess.run(["gh", "release", "upload", tag, tmp, "--repo", MIRROR_REPO,
-                        "--clobber"], capture_output=True, text=True, check=True)
+        subprocess.run(["gh", "release", "upload", tag, *paths,
+                        "--repo", MIRROR_REPO, "--clobber"],
+                       capture_output=True, text=True, check=True)
     finally:
-        os.unlink(tmp)
-    return f"https://github.com/{MIRROR_REPO}/releases/download/{tag}/{filename}"
+        for p in paths:
+            if os.path.exists(p):
+                os.unlink(p)
+        os.rmdir(tmpdir)
+    return urls
 
 
 # ---------------------------------------------------------------- core
@@ -485,6 +519,7 @@ def apply_update(pkg, plan):
               "note": plan["note"], "arches": {}, "files_missing": {},
               "hash_mode": cfg.get("hash", "download"), "mirror": bool(cfg.get("mirror"))}
     new_artifacts = {}
+    staged = {}
     for arch, art in (pkg.get("artifacts") or {}).items():
         url = plan["urls"][arch]
         if detail["hash_mode"] == "sums":
@@ -494,15 +529,17 @@ def apply_update(pkg, plan):
         missing = files_present(art.get("type"), data, art.get("files", []))
         if missing:
             detail["files_missing"][arch] = missing
-        urls = [url]
-        if cfg.get("mirror"):
-            filename = unquote(url.rsplit("/", 1)[-1])
-            murl = mirror_upload(pkg["name"], plan["new"], filename, data)
-            urls = [murl, url]
-        new_art = dict(art)
-        new_art.update({"sha256": sha, "size": size, "urls": urls})
-        new_artifacts[arch] = new_art
+        staged[arch] = {"art": art, "url": url, "sha256": sha, "size": size,
+                        "data": data, "filename": unquote(url.rsplit("/", 1)[-1])}
         detail["arches"][arch] = {"url": url, "sha256": sha, "size": size}
+    mirror_urls = {}
+    if cfg.get("mirror"):
+        mirror_urls = mirror_publish(pkg["name"], plan["new"], staged)
+    for arch, s in staged.items():
+        urls = [mirror_urls[arch], s["url"]] if arch in mirror_urls else [s["url"]]
+        new_art = dict(s["art"])
+        new_art.update({"sha256": s["sha256"], "size": s["size"], "urls": urls})
+        new_artifacts[arch] = new_art
     pkg["version"] = plan["new"]
     pkg["artifacts"] = new_artifacts
     return detail
