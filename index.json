@@ -1488,7 +1488,7 @@
     },
     {
       "name": "delta",
-      "version": "0.19.2",
+      "version": "0.25.0",
       "description": "Syntax-highlighting pager for git, diff and grep output.",
       "kind": "external",
       "category": "viewer",
@@ -1499,9 +1499,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "ac8ebb4a9f1cbee8b9ea897ba119808a244181adae6f3bed1f3b6b923c50b557",
+          "sha256": "5f5a533507d1e201eff1653a08201a7abd2b04d7467cbf28531bca7520457dac",
           "urls": [
-            "https://github.com/dandavison/delta/releases/download/0.19.2/delta-0.19.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1509,7 +1509,7 @@
               "to": "delta.exe"
             }
           ],
-          "size": 3427675
+          "size": 7970214
         }
       },
       "update": {
