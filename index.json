@@ -11185,14 +11185,17 @@
         "mode": "auto",
         "source": "url",
         "check_url": "https://nodejs.org/dist/index.json",
-        "jsonpath": "$[0].version",
+        "jsonpath_list": "$",
+        "version_field": "version",
         "version_regex": "^v(?P<version>.+)$",
+        "version_reject": "-",
         "url_templates": {
           "windows-x64": "https://nodejs.org/dist/v$version/node-v$version-win-x64.zip",
           "windows-arm64": "https://nodejs.org/dist/v$version/node-v$version-win-arm64.zip"
         },
         "hash": "download",
-        "mirror": true
+        "mirror": true,
+        "notes": "index.json lists next-major alphas first; the list scan takes the first version without a prerelease suffix (version_reject)."
       }
     },
     {
