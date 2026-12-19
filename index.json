@@ -1253,7 +1253,7 @@
     },
     {
       "name": "fd",
-      "version": "10.4.2",
+      "version": "10.5.2",
       "description": "Fast user-friendly file finder.",
       "kind": "external",
       "category": "search",
@@ -1264,9 +1264,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b2816e506390a89941c63c9187d58a3cc10e9a55f2ef0685f9ea0eccaf7c98c8",
+          "sha256": "7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1274,13 +1274,13 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1525898
+          "size": 1564536
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "4f9110c2d5b33a7f760bfa5510f4c113d828109f7277d421b1053a9943c0fc92",
+          "sha256": "0ee570ad513e6e1909642dbd79bf7177cf3457652e912c27726582c0f49df86e",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1288,7 +1288,7 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1370473
+          "size": 1388549
         }
       },
       "update": {
