@@ -2376,7 +2376,7 @@
     },
     {
       "name": "starship",
-      "version": "1.26.0",
+      "version": "1.28.1",
       "description": "Cross-shell prompt renderer.",
       "kind": "external",
       "category": "shell",
@@ -2387,9 +2387,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "690021e22f2bf2c57d5867dc0fababe5e55e714c26942bd909ffddb6c5df42f2",
+          "sha256": "902e7e321b0021e88a27d4faabd0d04798346a18721b857f139ef62e2d532601",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-x86_64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2397,13 +2397,13 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4758038
+          "size": 5464282
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "52e60a2182aed66af225401d8906b2eb8cd2a08d206c7304d503c2cf44345f77",
+          "sha256": "8036aa2d863278520252406757e55966e870b3ee5daf5bfd4b521c78b7d280d1",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-aarch64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2411,7 +2411,7 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4419491
+          "size": 5021447
         }
       },
       "update": {
