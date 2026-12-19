@@ -1383,7 +1383,7 @@
     },
     {
       "name": "bat",
-      "version": "0.26.1",
+      "version": "0.27.0",
       "description": "Cat-like file viewer with syntax highlighting.",
       "kind": "external",
       "category": "viewer",
@@ -1394,9 +1394,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f729b4b6f5f28d395c641eacc2e9ff68d0096b85aa0eec344aa62425144b69b",
+          "sha256": "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1404,13 +1404,13 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3613318
+          "size": 4014447
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "af07dd1939e99f7f5892d197fc5653cb8cb6c5999552731135ad156eca7e38a5",
+          "sha256": "6ff99417cb09e0a269eeba854d80972663a9a0aaed29673b47201c142e6774f9",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1418,7 +1418,7 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3434291
+          "size": 3828480
         }
       },
       "update": {
