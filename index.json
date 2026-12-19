@@ -3303,7 +3303,7 @@
     },
     {
       "name": "tealdeer",
-      "version": "1.8.1",
+      "version": "1.9.1",
       "description": "Fast tldr client with offline caching.",
       "kind": "external",
       "category": "document",
@@ -3314,9 +3314,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "0fafa28d6503ec2a96efd71c5f1a57c8c547efd72706fd26fc53015415da7eb9",
+          "sha256": "f75a3e4b43e7b03d30bac88eccf928af90b8993cd354fe207aec1c643910736f",
           "urls": [
-            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-windows-x86_64-msvc.exe"
+            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-windows-x86_64-msvc.exe"
           ],
           "files": [
             {
@@ -3324,7 +3324,7 @@
               "to": "tldr.exe"
             }
           ],
-          "size": 3482112
+          "size": 3695104
         }
       },
       "update": {
