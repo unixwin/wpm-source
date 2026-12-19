@@ -3584,7 +3584,7 @@
     },
     {
       "name": "ast-grep",
-      "version": "0.45.1",
+      "version": "0.51.4",
       "description": "Structural code search and rewrite tool for large codebases.",
       "kind": "external",
       "category": "developer",
@@ -3595,10 +3595,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 15016756,
-          "sha256": "b816b375df6a30f8e5d91d706dccae6127346e68970788cf8c2decee54bcaa31",
+          "size": 16909217,
+          "sha256": "815abb95d923b4468dc5cae419b8e5af337de2622711cff51545539294114295",
           "urls": [
-            "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-x86_64-pc-windows-msvc.zip"
+            "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3609,9 +3609,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "88c27b45a70a279b987bf3949c1d289cbc0484513f87c4bdd07ad313bd1bec91",
+          "sha256": "6b7802e86c7a954222471320ddcceea1937d8f1932667bec2e0a0dbd815d9de5",
           "urls": [
-            "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-aarch64-pc-windows-msvc.zip"
+            "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3619,7 +3619,7 @@
               "to": "sg.exe"
             }
           ],
-          "size": 14418648
+          "size": 16150015
         }
       },
       "update": {
