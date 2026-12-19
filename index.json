@@ -2663,7 +2663,7 @@
     },
     {
       "name": "gh-dash",
-      "version": "4.25.2",
+      "version": "4.28.0",
       "description": "Terminal dashboard for GitHub pull requests and issues.",
       "kind": "external",
       "category": "developer",
@@ -2674,10 +2674,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 24685568,
-          "sha256": "5936981bd98d671a00de9e872c5fc5be126106e5f06b1a962fbd198e7502a8db",
+          "size": 25550336,
+          "sha256": "016ed8e632f177aa6f75463f33a8ea71aaa5a207dc1134d73d202ec7c67215a2",
           "urls": [
-            "https://github.com/dlvhdr/gh-dash/releases/download/v4.25.2/gh-dash_v4.25.2_windows-amd64.exe"
+            "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_windows-amd64.exe"
           ],
           "files": [
             {
@@ -2688,9 +2688,9 @@
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "d0470b59d65a14e7ae071d4a4831f6a4768f2afbd0d28380a54287f93e7501a4",
+          "sha256": "886d66a54eaa9cbe063d3265b5a2c16e62bbe5be43c881baeed0af9d7eb3a8d1",
           "urls": [
-            "https://github.com/dlvhdr/gh-dash/releases/download/v4.25.2/gh-dash_v4.25.2_windows-arm64.exe"
+            "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_windows-arm64.exe"
           ],
           "files": [
             {
@@ -2698,7 +2698,7 @@
               "to": "gh-dash.exe"
             }
           ],
-          "size": 22841344
+          "size": 23637504
         }
       },
       "update": {
