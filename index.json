@@ -6754,7 +6754,7 @@
     },
     {
       "name": "act",
-      "version": "0.2.89",
+      "version": "0.2.99",
       "description": "Run your GitHub Actions locally for fast feedback and debugging.",
       "kind": "external",
       "category": "developer",
@@ -6765,9 +6765,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f8cf866ad7e32421a219fc551a0a0ea5d12ead464de12ebfeafd334a5973b50",
+          "sha256": "f65de87205f8a45bf73d8fc63819cab65f60195f1e815a4c472e944af723d6a6",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_x86_64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -6775,13 +6775,13 @@
               "to": "act.exe"
             }
           ],
-          "size": 8415005
+          "size": 8704367
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "bb8121d304c3a78ba172cc45b789fd2555e7638a15b0da12d7057319159409d7",
+          "sha256": "61da54b51aa3bbb4597665d3b42b814ee3b7dce2b3c5462e261a8f62592d709c",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_arm64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -6789,7 +6789,7 @@
               "to": "act.exe"
             }
           ],
-          "size": 7531033
+          "size": 7738181
         }
       },
       "update": {
