@@ -7355,7 +7355,7 @@
     },
     {
       "name": "loki",
-      "version": "3.7.6",
+      "version": "3.7.11",
       "description": "Log aggregation system designed for efficiently querying log data.",
       "kind": "external",
       "category": "monitoring",
@@ -7366,9 +7366,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "3360aa5b48afe55f4a88734a139934377de05e6c15646e5c5ed32329806e4337",
+          "sha256": "25614f6ac51ffc596a699a77a37ebf6a814587565ea23eb2d4c49e3b7a71efbb",
           "urls": [
-            "https://github.com/grafana/loki/releases/download/v3.7.6/loki-windows-amd64.exe.zip"
+            "https://github.com/grafana/loki/releases/download/v3.7.11/loki-windows-amd64.exe.zip"
           ],
           "files": [
             {
@@ -7376,7 +7376,7 @@
               "to": "loki.exe"
             }
           ],
-          "size": 46959270
+          "size": 49090904
         }
       },
       "update": {
