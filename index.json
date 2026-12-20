@@ -7393,7 +7393,7 @@
     },
     {
       "name": "mimirtool",
-      "version": "3.2.0",
+      "version": "3.2.7",
       "description": "CLI tool for managing Grafana Mimir resources and recording rules.",
       "kind": "external",
       "category": "monitoring",
@@ -7404,9 +7404,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "2dcee6eba0dce17ce97842675af69d40f70de584f5c698ef71390340ad85651b",
+          "sha256": "4674ae620d9222860b9aac5f84176ef22011304960e57977575abbd061038d81",
           "urls": [
-            "https://github.com/grafana/mimir/releases/download/mimir-3.2.0/mimirtool-windows-amd64.exe"
+            "https://github.com/grafana/mimir/releases/download/mimir-3.2.7/mimirtool-windows-amd64.exe"
           ],
           "files": [
             {
@@ -7414,13 +7414,13 @@
               "to": "mimirtool.exe"
             }
           ],
-          "size": 88109568
+          "size": 89530880
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "24fb47b850441c4e554c8b92079bc270eaca2ce570227f37dacf39c7f15658d7",
+          "sha256": "6ce75633d7eb9ffeef5d76751e28785644ce11538ddf4fd7f1ad262e1a8eba52",
           "urls": [
-            "https://github.com/grafana/mimir/releases/download/mimir-3.2.0/mimirtool-windows-arm64.exe"
+            "https://github.com/grafana/mimir/releases/download/mimir-3.2.7/mimirtool-windows-arm64.exe"
           ],
           "files": [
             {
@@ -7428,7 +7428,7 @@
               "to": "mimirtool.exe"
             }
           ],
-          "size": 81411072
+          "size": 82840064
         }
       },
       "update": {
