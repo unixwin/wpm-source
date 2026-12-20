@@ -6678,7 +6678,7 @@
     },
     {
       "name": "dbmate",
-      "version": "2.35.0",
+      "version": "2.39.0",
       "description": "Lightweight, framework-agnostic database migration tool.",
       "kind": "external",
       "category": "data",
@@ -6689,9 +6689,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "51e1387015305614ca5b87ee0dbf30ce6f9b75ac058155cfaebb99a30ecc46b1",
+          "sha256": "749b5263f0abd2c7767413890f58c1712ab450558fd8c09a9f9f4affb958398a",
           "urls": [
-            "https://github.com/amacneil/dbmate/releases/download/v2.35.0/dbmate-windows-amd64.exe"
+            "https://github.com/amacneil/dbmate/releases/download/v2.39.0/dbmate-windows-amd64.exe"
           ],
           "files": [
             {
@@ -6699,7 +6699,7 @@
               "to": "dbmate.exe"
             }
           ],
-          "size": 34268672
+          "size": 34376704
         }
       },
       "update": {
