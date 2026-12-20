@@ -4699,7 +4699,7 @@
     },
     {
       "name": "restic",
-      "version": "0.19.1",
+      "version": "0.20.0",
       "description": "Fast encrypted backup tool.",
       "kind": "external",
       "category": "backup",
@@ -4710,9 +4710,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "da948ad707ed690426473aaba2046cd61f8f90f6f0e7dab6be0d5796531de67d",
+          "sha256": "bba9061c3dce081701ab353ec8cb73a78be73b71a538aad560f2d1067602b7fe",
           "urls": [
-            "https://github.com/restic/restic/releases/download/v0.19.1/restic_0.19.1_windows_amd64.zip"
+            "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4720,7 +4720,7 @@
               "to": "restic.exe"
             }
           ],
-          "size": 11237567
+          "size": 13944434
         }
       },
       "update": {
