@@ -9031,7 +9031,7 @@
     },
     {
       "name": "docker-compose",
-      "version": "5.5.0",
+      "version": "5.8.1",
       "description": "Define and run multi-container Docker applications.",
       "kind": "external",
       "category": "cloud",
@@ -9042,9 +9042,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "51e1e61195f3616896265487ed64551095f3bd27ac7fbd5758d3538c3bfa1b19",
+          "sha256": "7a0e8c884521adfb5dbf7c6250f89172cd7f5cb68ce284c401cc3fe1a116f988",
           "urls": [
-            "https://github.com/docker/compose/releases/download/v5.5.0/docker-compose-windows-x86_64.exe"
+            "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-windows-x86_64.exe"
           ],
           "files": [
             {
@@ -9052,13 +9052,13 @@
               "to": "docker-compose.exe"
             }
           ],
-          "size": 50317312
+          "size": 34348032
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "673b844868a8ebae57b81f3cfeffca8a00ed256e660a357c057191a40ffc83c2",
+          "sha256": "b20430bda14878cee26410c1aadd6e0282a44c26f81bad540d7c8c101b4b9139",
           "urls": [
-            "https://github.com/docker/compose/releases/download/v5.5.0/docker-compose-windows-aarch64.exe"
+            "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-windows-aarch64.exe"
           ],
           "files": [
             {
@@ -9066,7 +9066,7 @@
               "to": "docker-compose.exe"
             }
           ],
-          "size": 46771712
+          "size": 31638528
         }
       },
       "update": {
