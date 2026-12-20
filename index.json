@@ -10295,7 +10295,7 @@
     },
     {
       "name": "ffuf",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Fast web fuzzer for directory and parameter discovery.",
       "kind": "external",
       "category": "security",
@@ -10306,9 +10306,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "717e3d103ee36ce743a18605be66a4424fca27758eebed1e8ebb2eb0a3645589",
+          "sha256": "091c8a22d0c7fbe07d343b3ae2c213dbd37b38a8a2ed40631fcd3128ea1764fb",
           "urls": [
-            "https://github.com/ffuf/ffuf/releases/download/v2.2.1/ffuf_2.2.1_windows_amd64.zip"
+            "https://github.com/ffuf/ffuf/releases/download/v2.3.0/ffuf_2.3.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -10316,13 +10316,13 @@
               "to": "ffuf.exe"
             }
           ],
-          "size": 4205507
+          "size": 4497208
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a1a4e9005143e11c8a79f6ae0d0b24b67e54209b8b4f4736399211ebbc7a0b71",
+          "sha256": "8b119b5ba25c8ac0a8c029fbf62f9e92ed3ec80d4ecb8275703892c8574ce15c",
           "urls": [
-            "https://github.com/ffuf/ffuf/releases/download/v2.2.1/ffuf_2.2.1_windows_arm64.zip"
+            "https://github.com/ffuf/ffuf/releases/download/v2.3.0/ffuf_2.3.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -10330,7 +10330,7 @@
               "to": "ffuf.exe"
             }
           ],
-          "size": 3775486
+          "size": 4027646
         }
       },
       "update": {
