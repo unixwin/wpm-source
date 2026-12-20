@@ -8128,7 +8128,7 @@
     },
     {
       "name": "mise",
-      "version": "2026.8.4",
+      "version": "2026.12.14",
       "description": "Polyglot runtime version manager and task runner for development tools.",
       "kind": "external",
       "category": "developer",
@@ -8139,9 +8139,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9ce8169533c129c05b8d0daf0325eb5d72fcaa1908cd49adff35a82e3f4f69e1",
+          "sha256": "8770a22f4506c69fce25b1e0ca0704129affa40546ac25c371baed54684db286",
           "urls": [
-            "https://github.com/jdx/mise/releases/download/v2026.8.4/mise-v2026.8.4-windows-x64.zip"
+            "https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-x64.zip"
           ],
           "files": [
             {
@@ -8149,13 +8149,13 @@
               "to": "mise.exe"
             }
           ],
-          "size": 43495042
+          "size": 96237536
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "0c1f3f0553459e366b284db2a2bf2f0b2c52c6838dddccee96fb494309c97126",
+          "sha256": "63511e674a5a4db749ba080752fc2e197e34aa501c74aa9f3877763e22232f9e",
           "urls": [
-            "https://github.com/jdx/mise/releases/download/v2026.8.4/mise-v2026.8.4-windows-arm64.zip"
+            "https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-arm64.zip"
           ],
           "files": [
             {
@@ -8163,7 +8163,7 @@
               "to": "mise.exe"
             }
           ],
-          "size": 40359646
+          "size": 87824437
         }
       },
       "update": {
