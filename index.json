@@ -6956,7 +6956,7 @@
     },
     {
       "name": "iperf3",
-      "version": "3.21",
+      "version": "3.22.2",
       "description": "Network bandwidth measurement tool for TCP, UDP and SCTP.",
       "kind": "external",
       "category": "network",
@@ -6967,9 +6967,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9b73b7e0e0326347b5f4ac4f6a1fc34fe60a5966e5fd172c7bfcd0e1cc93e709",
+          "sha256": "9f72d0526ce9c8768a3ec5b3fc2e6ed4ec2a45412c5522a9e267941d429c25af",
           "urls": [
-            "https://github.com/ar51an/iperf3-win-builds/releases/download/3.21/iperf-3.21-win64.zip"
+            "https://github.com/ar51an/iperf3-win-builds/releases/download/3.22.2/iperf-3.22.2-win64.zip"
           ],
           "files": [
             {
@@ -6977,7 +6977,7 @@
               "to": "iperf3.exe"
             }
           ],
-          "size": 1184513
+          "size": 1214289
         }
       },
       "update": {
