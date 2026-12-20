@@ -4571,7 +4571,7 @@
     },
     {
       "name": "oras",
-      "version": "1.3.3",
+      "version": "1.5.0",
       "description": "OCI registry client.",
       "kind": "external",
       "category": "cloud",
@@ -4582,9 +4582,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "30ca213a565a450de33001dae83053db53c221e6674c5233dc3406b686657969",
+          "sha256": "251dd31946534b14b771f965ec96ebe6547e8e07d85a232754ce3ff9e966a643",
           "urls": [
-            "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_windows_amd64.zip"
+            "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4592,7 +4592,7 @@
               "to": "oras.exe"
             }
           ],
-          "size": 4817885
+          "size": 6792393
         }
       },
       "update": {
