@@ -6558,7 +6558,7 @@
     },
     {
       "name": "atuin",
-      "version": "18.19.0",
+      "version": "18.29.0",
       "description": " Magical shell history with sync, search and stats.",
       "kind": "external",
       "category": "shell",
@@ -6569,9 +6569,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "905f4c08d05e018723341dabdcb2fd5bee705bb1e1b76d876a6cedeece9bb307",
+          "sha256": "6a3e95c13e06f3c9e9fbffe5c8c1c505af202943b88dbcc7be4e1d97f661b343",
           "urls": [
-            "https://github.com/atuinsh/atuin/releases/download/v18.19.0/atuin-x86_64-pc-windows-msvc.zip"
+            "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -6579,7 +6579,7 @@
               "to": "atuin.exe"
             }
           ],
-          "size": 11961967
+          "size": 27096627
         }
       },
       "update": {
