@@ -5972,7 +5972,7 @@
     },
     {
       "name": "yt-dlp",
-      "version": "2026.08.19",
+      "version": "2026.12.12",
       "description": "Feature-rich media downloader for YouTube and many other sites.",
       "kind": "external",
       "category": "media",
@@ -5983,9 +5983,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "66674953fe251b89f4d08c5f0e35e0728679bd67ab3d7d05c0562af101dd3e7a",
+          "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6",
           "urls": [
-            "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp.exe"
+            "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe"
           ],
           "files": [
             {
@@ -5993,13 +5993,13 @@
               "to": "yt-dlp.exe"
             }
           ],
-          "size": 17840399
+          "size": 23676803
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "05b438997bafc3affdfda9d041353c9d73e04dc842207254b655b0887c4445b0",
+          "sha256": "3d672ebda85418e572033f6239c9f93f1c93b0db4f85460a84e62333e3e2a229",
           "urls": [
-            "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_arm64.exe"
+            "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_arm64.exe"
           ],
           "files": [
             {
@@ -6007,7 +6007,7 @@
               "to": "yt-dlp.exe"
             }
           ],
-          "size": 21159286
+          "size": 22899179
         }
       },
       "update": {
