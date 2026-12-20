@@ -7014,7 +7014,7 @@
     },
     {
       "name": "fx",
-      "version": "39.2.0",
+      "version": "40.0.2",
       "description": "Terminal JSON viewer with interactive navigation and filtering.",
       "kind": "external",
       "category": "data",
@@ -7025,9 +7025,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "00fbddd7bd67f747a51aecc0a5bafcc695a21dfae7b912684510722c8e2d6d22",
+          "sha256": "9bd2715d51cbbb478720f060a04fc0501ca5a66e24782652ff423aa86735fe06",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_amd64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_amd64.exe"
           ],
           "files": [
             {
@@ -7035,13 +7035,13 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18734592
+          "size": 22725632
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "10d4e3ab80b2d28ee9335979384192fb643bf1e868e3f0c29e59f77dd5ae4766",
+          "sha256": "43f0b5d98fe78843734d483c0f604953a22616e021530540a4ca2925be933c40",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_arm64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_arm64.exe"
           ],
           "files": [
             {
@@ -7049,7 +7049,7 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18041856
+          "size": 21158912
         }
       },
       "update": {
