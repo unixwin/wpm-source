@@ -4533,7 +4533,7 @@
     },
     {
       "name": "grype",
-      "version": "0.116.1",
+      "version": "0.124.0",
       "description": "Vulnerability scanner for container images and filesystems.",
       "kind": "external",
       "category": "security",
@@ -4544,9 +4544,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "a8ad864f2f06c9afcc90d417f46f5587adeaba4e1e46cc4e32a6a076dae2fda7",
+          "sha256": "e9d699622f579ee1b0d59b2bac2a1acdde839a47f7fe38226310c694c278bcbb",
           "urls": [
-            "https://github.com/anchore/grype/releases/download/v0.116.1/grype_0.116.1_windows_amd64.zip"
+            "https://github.com/anchore/grype/releases/download/v0.124.0/grype_0.124.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4554,7 +4554,7 @@
               "to": "grype.exe"
             }
           ],
-          "size": 30634272
+          "size": 32012927
         }
       },
       "update": {
