@@ -9668,7 +9668,7 @@
     },
     {
       "name": "cue",
-      "version": "0.17.0",
+      "version": "0.18.1",
       "description": "Configuration language with validation and unification.",
       "kind": "external",
       "category": "data",
@@ -9679,9 +9679,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "5ee7c2a1ad13b8ed7521b164532e48c8bc1618b500ac3c5808cbbd47d4c9ccb8",
+          "sha256": "90e90e51bdfdaa55922071b0df2ca40b9cef9f8b72d3e803c711b0b1368465e5",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_amd64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -9689,13 +9689,13 @@
               "to": "cue.exe"
             }
           ],
-          "size": 9908216
+          "size": 10610860
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "cefcfc8aad2cd6374512f45975fb8cd0dc69dcb6e3c2ca2022e2e1761f5fb858",
+          "sha256": "72b8c53078c15f8d13c525aee30ba08390f26ff6d94fcb8e96fd7d651c0b9a25",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_arm64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_arm64.zip"
           ],
           "files": [
             {
@@ -9703,7 +9703,7 @@
               "to": "cue.exe"
             }
           ],
-          "size": 8848214
+          "size": 9415177
         }
       },
       "update": {
