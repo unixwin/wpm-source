@@ -8683,7 +8683,7 @@
     },
     {
       "name": "meilisearch",
-      "version": "1.53.1",
+      "version": "1.60.2",
       "description": "Lightning-fast, hyper-relevant search engine for apps and websites.",
       "kind": "external",
       "category": "data",
@@ -8694,9 +8694,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "1c242ec430f222346c26eb0971bea5d70f748d5ed10cd7b1c40fb00df51aca86",
+          "sha256": "30420749cf7b1f571f8225a56288871b8c33e2b7fb7e7f36ef2c138880c7e12f",
           "urls": [
-            "https://github.com/meilisearch/meilisearch/releases/download/v1.53.1/meilisearch-windows-amd64.exe"
+            "https://github.com/meilisearch/meilisearch/releases/download/v1.60.2/meilisearch-windows-amd64.exe"
           ],
           "files": [
             {
@@ -8704,7 +8704,7 @@
               "to": "meilisearch.exe"
             }
           ],
-          "size": 128611840
+          "size": 351625728
         }
       },
       "update": {
