@@ -9774,7 +9774,7 @@
     },
     {
       "name": "shellharden",
-      "version": "4.3.1",
+      "version": "4.3.2",
       "description": "Bash syntax hardener — makes scripts more robust.",
       "kind": "external",
       "category": "shell",
@@ -9785,9 +9785,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "420fba3aac23f1a9626ca8bccbc15ad79ab1a83c06ce10f8e35e506703e949c3",
+          "sha256": "cf08b4d13b1a3b34046d83ea8cf13b4fcf8a99b103a83d74283921c9c45a2e9f",
           "urls": [
-            "https://github.com/anordal/shellharden/releases/download/v4.3.1/shellharden-x86_64-pc-windows-msvc.zip"
+            "https://github.com/anordal/shellharden/releases/download/v4.3.2/shellharden-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -9795,7 +9795,7 @@
               "to": "shellharden.exe"
             }
           ],
-          "size": 97553
+          "size": 92259
         }
       },
       "update": {
