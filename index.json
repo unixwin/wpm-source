@@ -3613,7 +3613,7 @@
     },
     {
       "name": "dprint",
-      "version": "0.55.2",
+      "version": "0.67.1",
       "description": "Pluggable code formatter for TypeScript, JavaScript, JSON, Markdown and more.",
       "kind": "external",
       "category": "developer",
@@ -3624,10 +3624,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8769657,
-          "sha256": "12e8c26abc8c436223e70f5a30a2864001c92fa356a859eb93e06b97ab7dbd12",
+          "size": 11783923,
+          "sha256": "4445c286bcd014c72f2798f0a2390063caa6fbb78f49d7e54fa74b8c6f296073",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3638,9 +3638,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "65846975b2a8f4e36982ddff875147157c2c9b04c6eb17134d6655ed51e3a931",
+          "sha256": "7881ab750c12eb436c255a9df83d42335ea7316ac03d8aa9d73e73ff3355c628",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-aarch64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3648,7 +3648,7 @@
               "to": "dprint.exe"
             }
           ],
-          "size": 7786640
+          "size": 10484439
         }
       },
       "update": {
