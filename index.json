@@ -7499,7 +7499,7 @@
     },
     {
       "name": "vector",
-      "version": "0.57.0",
+      "version": "0.64.0",
       "description": "High-performance observability data pipeline for logs, metrics and traces.",
       "kind": "external",
       "category": "monitoring",
@@ -7510,9 +7510,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9aaf4dbc970a4579ca2868bcc98034b53a53da070c092753bb317b38ada13cf5",
+          "sha256": "2f15d4b588d7e829bcfca3c3a249ad99051dea35e334f7a60e3b11f2c1905639",
           "urls": [
-            "https://github.com/vectordotdev/vector/releases/download/v0.57.0/vector-0.57.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/vectordotdev/vector/releases/download/v0.64.0/vector-0.64.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -7520,7 +7520,7 @@
               "to": "vector.exe"
             }
           ],
-          "size": 48788162
+          "size": 53574073
         }
       },
       "update": {
