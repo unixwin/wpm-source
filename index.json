@@ -10295,7 +10295,7 @@
     },
     {
       "name": "conftest",
-      "version": "0.69.0",
+      "version": "0.71.1",
       "description": "Test structured configuration data against Open Policy Agent policies.",
       "kind": "external",
       "category": "cloud",
@@ -10306,9 +10306,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "be95f90cd22d00e709a7ad37bdac357c103b4f81d92dc51ca75a60e5f3905cf5",
+          "sha256": "34d623334b5e7ed4465bf62a4cb3b092684859cd3d224bbd390925a0852b922a",
           "urls": [
-            "https://github.com/open-policy-agent/conftest/releases/download/v0.69.0/conftest_0.69.0_Windows_x86_64.zip"
+            "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -10316,13 +10316,13 @@
               "to": "conftest.exe"
             }
           ],
-          "size": 22534905
+          "size": 23452528
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a37240aa7a4ec755b7bffd6bb117eab656eefeefd19c47f293636ed364d1dce",
+          "sha256": "a96dd3eea3034b8d6f4fbccd721e5a296dbf5c302af0e32b0bd16ecb2fab69f0",
           "urls": [
-            "https://github.com/open-policy-agent/conftest/releases/download/v0.69.0/conftest_0.69.0_Windows_arm64.zip"
+            "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -10330,7 +10330,7 @@
               "to": "conftest.exe"
             }
           ],
-          "size": 20052482
+          "size": 20762096
         }
       },
       "update": {
