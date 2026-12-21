@@ -13272,7 +13272,7 @@
     },
     {
       "name": "yek",
-      "version": "0.25.5",
+      "version": "0.26.0",
       "description": "Serialize a repository into AI/LLM-friendly text, with token counting.",
       "kind": "external",
       "category": "ai",
@@ -13283,11 +13283,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "4d964df9c202f0f8e547b2d362bfb7d250c37c1936ad2858cc5a364cdd238823",
+          "sha256": "633dd909d772807ec4083854a14afe068ef4b44d4f9e4c781299deaf17c15806",
           "urls": [
-            "https://github.com/mohsen1/yek/releases/download/v0.25.5/yek-x86_64-pc-windows-msvc.zip"
+            "https://github.com/mohsen1/yek/releases/download/v0.26.0/yek-x86_64-pc-windows-msvc.zip"
           ],
-          "size": 5123467,
+          "size": 5143440,
           "files": [
             {
               "from": "yek.exe",
