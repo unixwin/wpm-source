@@ -11072,7 +11072,7 @@
     },
     {
       "name": "logcli",
-      "version": "3.7.6",
+      "version": "3.7.11",
       "description": "Loki log query CLI — query Grafana Loki logs from the command line.",
       "kind": "external",
       "category": "monitoring",
@@ -11083,9 +11083,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "091fe541bf5922de4ff098bd9a1d06c0d185e9fef4c0c0390e5d5f261f29748d",
+          "sha256": "d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b",
           "urls": [
-            "https://github.com/grafana/loki/releases/download/v3.7.6/logcli-windows-amd64.exe.zip"
+            "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip"
           ],
           "files": [
             {
@@ -11093,7 +11093,7 @@
               "to": "logcli.exe"
             }
           ],
-          "size": 38073028
+          "size": 39891712
         }
       },
       "update": {
