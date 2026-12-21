@@ -10788,7 +10788,7 @@
     },
     {
       "name": "flux",
-      "version": "2.9.4",
+      "version": "2.10.2",
       "description": "GitOps toolkit CLI for Kubernetes — FluxCD reconciliation engine.",
       "kind": "external",
       "category": "cloud",
@@ -10799,9 +10799,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "524a148bdc77d6baa05fb22472e2ecf153f51c198ff299475a7245e4016b06c2",
+          "sha256": "8e2fdf1fa83045fc0fda14ea0cbb22f335c56ef42713c147b45ee8e76817775f",
           "urls": [
-            "https://github.com/fluxcd/flux2/releases/download/v2.9.4/flux_2.9.4_windows_amd64.zip"
+            "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_windows_amd64.zip"
           ],
           "files": [
             {
@@ -10809,13 +10809,13 @@
               "to": "flux.exe"
             }
           ],
-          "size": 25414659
+          "size": 26880143
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a1e862dc9117f002aa17ace6cb2de52c93554240ff47444f148d6786c3a2f628",
+          "sha256": "0b4332443a3c8b8d27742b4a89ff07214c0f4566beafd6ffb4f0638ceafb84a3",
           "urls": [
-            "https://github.com/fluxcd/flux2/releases/download/v2.9.4/flux_2.9.4_windows_arm64.zip"
+            "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_windows_arm64.zip"
           ],
           "files": [
             {
@@ -10823,7 +10823,7 @@
               "to": "flux.exe"
             }
           ],
-          "size": 22396638
+          "size": 23560238
         }
       },
       "update": {
