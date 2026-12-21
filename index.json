@@ -11741,7 +11741,7 @@
     },
     {
       "name": "terragrunt",
-      "version": "1.1.3",
+      "version": "1.2.4",
       "description": "Thin wrapper for Terraform/OpenTofu providing extra tools and DRY configurations.",
       "kind": "external",
       "license": "MIT",
@@ -11751,9 +11751,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "754687ad0874e4299e667c10af793208cf0347d64f376d4c21c9b1824cb8b022",
+          "sha256": "abc2fe1a6969ea3649591a303e5296e98bfa5fa8bfd66c5ffe979635b6f4bc11",
           "urls": [
-            "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.3/terragrunt_windows_amd64.exe"
+            "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_windows_amd64.exe"
           ],
           "files": [
             {
@@ -11761,7 +11761,7 @@
               "to": "terragrunt.exe"
             }
           ],
-          "size": 91921000
+          "size": 97367552
         }
       },
       "category": "developer",
