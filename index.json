@@ -11469,7 +11469,7 @@
     },
     {
       "name": "tflint",
-      "version": "0.64.0",
+      "version": "0.66.0",
       "description": "Terraform linter with plugin support for provider-specific rules.",
       "kind": "external",
       "category": "developer",
@@ -11480,9 +11480,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "fb42fb859d844b156a8ea9d3363078c4d8b85ca78782e60876b08c9b8e59f303",
+          "sha256": "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7",
           "urls": [
-            "https://github.com/terraform-linters/tflint/releases/download/v0.64.0/tflint_windows_amd64.zip"
+            "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11490,7 +11490,7 @@
               "to": "tflint.exe"
             }
           ],
-          "size": 17551140
+          "size": 18384871
         }
       },
       "update": {
