@@ -12275,7 +12275,7 @@
     },
     {
       "name": "feroxbuster",
-      "version": "2.13.1",
+      "version": "2.14.0",
       "description": "Fast, simple, recursive content discovery tool written in Rust.",
       "kind": "external",
       "category": "security",
@@ -12286,9 +12286,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "6255fc1998220833d22b221e5c740895ada2a5fbaf31587e799276c59da7dab2",
+          "sha256": "a0619feef7de06e25bde4c67ae85227c16afb4d4df43bb57230205219536120a",
           "urls": [
-            "https://github.com/epi052/feroxbuster/releases/download/v2.13.1/x86_64-windows-feroxbuster.exe.zip"
+            "https://github.com/epi052/feroxbuster/releases/download/v2.14.0/x86_64-windows-feroxbuster.exe.zip"
           ],
           "files": [
             {
@@ -12296,7 +12296,7 @@
               "to": "feroxbuster.exe"
             }
           ],
-          "size": 2715829
+          "size": 4067286
         }
       },
       "update": {
