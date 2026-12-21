@@ -11612,7 +11612,7 @@
     },
     {
       "name": "ugrep",
-      "version": "7.8.4",
+      "version": "7.8.5",
       "description": "Fast grep with Unicode, fuzzy search, and interactive TUI.",
       "kind": "external",
       "category": "text",
@@ -11623,9 +11623,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e1d982675554faf8bc7f17654e79922e454505f078b722d0fd46bbc353aecf4f",
+          "sha256": "4887e305ff06e5510ee4e3c7da8b7928b59042b379717027aea1aec19b28204f",
           "urls": [
-            "https://github.com/Genivia/ugrep/releases/download/v7.8.4/ugrep-windows-x64.zip"
+            "https://github.com/Genivia/ugrep/releases/download/v7.8.5/ugrep-windows-x64.zip"
           ],
           "files": [
             {
@@ -11633,7 +11633,7 @@
               "to": "ugrep.exe"
             }
           ],
-          "size": 2080637
+          "size": 2080630
         }
       },
       "update": {
