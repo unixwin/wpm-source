@@ -12351,7 +12351,7 @@
     },
     {
       "name": "dnsx",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "DNS toolkit — multi-purpose DNS resolver with multiple record types.",
       "kind": "external",
       "category": "network",
@@ -12362,9 +12362,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "57d96a78674e3e33495e019d84a23d15d25475a13e935bd728c017e82a909cee",
+          "sha256": "112c2d62d67d26a1b940ed9d10d500d2aa1ee3e3e18393d181ac4969936b9d96",
           "urls": [
-            "https://github.com/projectdiscovery/dnsx/releases/download/v1.3.0/dnsx_1.3.0_windows_amd64.zip"
+            "https://github.com/projectdiscovery/dnsx/releases/download/v1.3.1/dnsx_1.3.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -12372,7 +12372,7 @@
               "to": "dnsx.exe"
             }
           ],
-          "size": 10077252
+          "size": 10077681
         }
       },
       "update": {
