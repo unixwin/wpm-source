@@ -11727,7 +11727,7 @@
     },
     {
       "name": "goawk",
-      "version": "1.31.0",
+      "version": "1.33.0",
       "description": "Go AWK implementation — cross-platform awk with JSON support.",
       "kind": "external",
       "category": "text",
@@ -11738,9 +11738,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8c59523cf56d47621a9b84124a9fc15f580048103195caacf4f8964dfe632e78",
+          "sha256": "adc27b98131d4778e10f1c3003def802d3f605f324f1c1d7ea82378f2de0e199",
           "urls": [
-            "https://github.com/benhoyt/goawk/releases/download/v1.31.0/goawk_v1.31.0_windows_amd64.zip"
+            "https://github.com/benhoyt/goawk/releases/download/v1.33.0/goawk_v1.33.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11748,7 +11748,7 @@
               "to": "goawk.exe"
             }
           ],
-          "size": 1557117
+          "size": 1687251
         }
       },
       "update": {
