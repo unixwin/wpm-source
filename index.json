@@ -11779,7 +11779,7 @@
     },
     {
       "name": "caddy",
-      "version": "2.11.4",
+      "version": "2.11.9",
       "description": "Powerful, extensible web server with automatic HTTPS.",
       "kind": "external",
       "license": "Apache-2.0",
@@ -11789,9 +11789,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "1708333f79e274c7697285afe6d592ab39314e0b131e9ec6bea08ad27df62ebf",
+          "sha256": "ad93112d335ee687100c4c9f11bced16ca590377976b7fe7883882b9e797e472",
           "urls": [
-            "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_windows_amd64.zip"
+            "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11799,13 +11799,13 @@
               "to": "caddy.exe"
             }
           ],
-          "size": 17559418
+          "size": 18384117
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "c7f16da93728f61455f77c04eac1ff4de06a38da281ed6d3dcbfae795be2a936",
+          "sha256": "bdf5fa34e7f3646ee04f59634d66cbcbfa39516f08108d8661ff3ceb3913a0c7",
           "urls": [
-            "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_windows_arm64.zip"
+            "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_arm64.zip"
           ],
           "files": [
             {
@@ -11813,7 +11813,7 @@
               "to": "caddy.exe"
             }
           ],
-          "size": 15748221
+          "size": 16424551
         }
       },
       "category": "network",
