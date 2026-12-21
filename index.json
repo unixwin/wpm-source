@@ -11674,7 +11674,7 @@
     },
     {
       "name": "tabiew",
-      "version": "0.14.2",
+      "version": "0.16.0",
       "description": "Lightweight TSV/CSV viewer with keyboard navigation.",
       "kind": "external",
       "category": "data",
@@ -11685,9 +11685,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "3780efdb8848de54bc9cb5b2f81865f414d873938d3ebb929602eff8aed28ea9",
+          "sha256": "1b6d6db9f0a6befa3a785fa1d01b44fe00f2c3c15f7eb6c17916ba8721f4f172",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-x86_64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-x86_64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11695,13 +11695,13 @@
               "to": "tw.exe"
             }
           ],
-          "size": 67956736
+          "size": 69689856
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "5ddd34b02af63f0bceee7f353779580d06ca123b4ec23301864a0e3bc302cc31",
+          "sha256": "be88ea10b14826dce409cb32a3c68acf628d5b7d6da055de12cf4c1d04f59f90",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-aarch64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-aarch64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11709,7 +11709,7 @@
               "to": "tw.exe"
             }
           ],
-          "size": 57534976
+          "size": 59223552
         }
       },
       "update": {
