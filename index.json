@@ -12716,7 +12716,7 @@
     },
     {
       "name": "neovim",
-      "version": "0.12.4",
+      "version": "0.13.0",
       "description": "Hyperextensible Vim-fork text editor.",
       "kind": "external",
       "license": "Apache-2.0",
@@ -12726,9 +12726,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9fc3572829ffd13debb6e32555da2c8cc02555568260a9fc4cf1f65bbcca319c",
+          "sha256": "9d740f043722c2c400d36d8ca3fd2e56b8b4438c2dc52e4070111a91194537b8",
           "urls": [
-            "https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-win64.zip"
+            "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-win64.zip"
           ],
           "files": [
             {
@@ -12737,13 +12737,13 @@
             }
           ],
           "layout": "shim",
-          "size": 12617304
+          "size": 13140088
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "49906085a3c473ee87a28319942c62216fb365a1a1a4f83dbc4ac41365f5e609",
+          "sha256": "51a78c5ea1efeeb1b2a4c2251f5816dbe59c69aac2579c383e68fe7cc5c20de8",
           "urls": [
-            "https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-win-arm64.zip"
+            "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-win-arm64.zip"
           ],
           "files": [
             {
@@ -12751,7 +12751,7 @@
               "to": "./"
             }
           ],
-          "size": 13000502,
+          "size": 13702916,
           "layout": "shim"
         }
       },
