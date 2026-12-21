@@ -12556,7 +12556,7 @@
     },
     {
       "name": "python",
-      "version": "3.14.7",
+      "version": "3.14.11",
       "description": "CPython 3.14 interpreter with pip (relocatable python-build-standalone distribution).",
       "kind": "external",
       "license": "PSF-2.0",
@@ -12566,9 +12566,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "870e9199dff4aa993c852c0733f7d36c359d127a67947f08f0755765ecf4232c",
+          "sha256": "39653187e85c3a2adb2367e20129da5f8a643625ff2d4b39296d865d9ce088e9",
           "urls": [
-            "https://github.com/astral-sh/python-build-standalone/releases/download/20260814/cpython-3.14.7%2B20260814-x86_64-pc-windows-msvc-install_only.tar.gz"
+            "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz"
           ],
           "files": [
             {
@@ -12577,13 +12577,13 @@
             }
           ],
           "layout": "shim",
-          "size": 49587410
+          "size": 51811021
         },
         "windows-arm64": {
           "type": "tar.gz",
-          "sha256": "727ed4a64b21921847b913550f2b33e408ba9eb112a6802c6ec3735ee1aaa92c",
+          "sha256": "8f505d6ca82f9bc283618d0fc59978c6f0f3b3f7251f2e5ac30b6bc039c7b65f",
           "urls": [
-            "https://github.com/astral-sh/python-build-standalone/releases/download/20260814/cpython-3.14.7%2B20260814-aarch64-pc-windows-msvc-install_only.tar.gz"
+            "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-pc-windows-msvc-install_only.tar.gz"
           ],
           "files": [
             {
@@ -12591,7 +12591,7 @@
               "to": "./"
             }
           ],
-          "size": 46380638,
+          "size": 48947341,
           "layout": "shim"
         }
       },
