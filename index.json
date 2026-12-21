@@ -12771,7 +12771,7 @@
     },
     {
       "name": "doctl",
-      "version": "1.167.0",
+      "version": "2.20.0",
       "description": "Official DigitalOcean command-line client.",
       "kind": "external",
       "license": "Apache-2.0",
@@ -12781,9 +12781,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b82bc318ce518ab973d900942cc5474faac22e3801c583d52a2eb3d39e77abd4",
+          "sha256": "4922dab3a8ca7b2d30f426f576b077a88df6d7f44e62945a21b2903ddfb3d35f",
           "urls": [
-            "https://github.com/digitalocean/doctl/releases/download/v1.167.0/doctl-1.167.0-windows-amd64.zip"
+            "https://github.com/digitalocean/doctl/releases/download/v2.20.0/doctl-2.20.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -12791,13 +12791,13 @@
               "to": "doctl.exe"
             }
           ],
-          "size": 18757869
+          "size": 25947994
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a1d400f8d7db73d2de2008e60e910d2934d86d1726772ec9a3d3d91dde419c01",
+          "sha256": "8a1fd976729cccc42df804f7f031394dfd4e5ad18dc35f6b03764bae3db3be87",
           "urls": [
-            "https://github.com/digitalocean/doctl/releases/download/v1.167.0/doctl-1.167.0-windows-arm64.zip"
+            "https://github.com/digitalocean/doctl/releases/download/v2.20.0/doctl-2.20.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -12805,7 +12805,7 @@
               "to": "doctl.exe"
             }
           ],
-          "size": 17034935
+          "size": 23623629
         }
       },
       "category": "cloud",
