@@ -10525,7 +10525,7 @@
     },
     {
       "name": "deno",
-      "version": "2.9.5",
+      "version": "2.9.9",
       "description": "Deno JavaScript/TypeScript runtime with built-in toolchain (single static exe).",
       "kind": "external",
       "license": "MIT",
@@ -10535,9 +10535,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "171efab55ac6b9881fd53ee4c20f8bf3bb1340ffc618483746909014db12216a",
+          "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-x86_64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10545,13 +10545,13 @@
               "to": "deno.exe"
             }
           ],
-          "size": 42691248
+          "size": 44360302
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "73f20b3566a0a6e3f6912fd7bf5b3a7ccd04d68414baedea3b397437bdec6472",
+          "sha256": "ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-aarch64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10559,7 +10559,7 @@
               "to": "deno.exe"
             }
           ],
-          "size": 40905829
+          "size": 42111634
         }
       },
       "category": "toolchain",
