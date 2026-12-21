@@ -11497,7 +11497,7 @@
     },
     {
       "name": "rtk",
-      "version": "0.37.2",
+      "version": "1.4.0",
       "description": "CLI proxy reducing LLM token consumption 60-90% — context compression for AI coding.",
       "kind": "external",
       "category": "developer",
@@ -11508,9 +11508,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b89854b7435b4c3e3aea948b36e75395427fa631e03167de522bf7a0cfd3c5c7",
+          "sha256": "cf37502dbbc57591600469164729770d8669ce59beaa15862e6a92f4c3644ee4",
           "urls": [
-            "https://github.com/rtk-ai/rtk/releases/download/v0.37.2/rtk-x86_64-pc-windows-msvc.zip"
+            "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -11518,7 +11518,7 @@
               "to": "rtk.exe"
             }
           ],
-          "size": 3810112
+          "size": 7400178
         }
       },
       "update": {
