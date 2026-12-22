@@ -13853,7 +13853,7 @@
     },
     {
       "name": "vim",
-      "version": "9.2.1523",
+      "version": "9.2.1569",
       "description": "Vim 9.2 (Vi IMproved) console editor from the official vim-win32-installer portable zip. Layout shim: every depth-1 entry of the upstream vim92 tree is enumerated (runtime directories as directory mappings, top-level exes/DLLs/runtime files as file mappings), so the payload lands flat in opt\u000bim - vim.exe beside its private DLLs (vim64.dll, libiconv-2.dll, libintl-8.dll, libsodium.dll, winpty64.dll) and the full runtime (autoload/colors/compiler/doc/ftplugin/indent/keymap/lang/macros/pack/plugin/spell/syntax/tools/tutor) - measured with the real wpm client in an isolated root: $VIMRUNTIME resolves to opt\u000bim and rust filetype+syntax detection works from there, no VIM/VIMRUNTIME environment variables. Exposes vim and vi; vi is a second mapping of the same vim.exe because a shim-layout alias cannot answer the name (the forwarder resolves its payload strictly by its own image name in shims.map, so an alias has no payload to run - zstd/unzstd is the same pattern). gvim.exe, xxd.exe, diff.exe, tee.exe and the install/uninstall helpers ship inside the payload but are not command-linked (winuxcmd already provides xxd as a builtin; vimdiff is `vim -d`). Version bumps: re-check the upstream tree's depth-1 entries - a new runtime directory or top-level file without a mapping is silently dropped. The arm64 zip ships the same tree minus GvimExt32 (upstream publishes no 32-bit GvimExt for arm64).",
       "kind": "external",
       "category": "editor",
@@ -13866,9 +13866,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8661a8f84544b98057be8bc599498b9d2f40707e6e36ad49acc2e6f610ffde38",
+          "sha256": "37b1cefbd357a3b0551bd69eccedb543a9b90d67a4c1463a9cfde3a896fabbca",
           "urls": [
-            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_x64.zip"
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1569/gvim_9.2.1569_x64.zip"
           ],
           "files": [
             {
@@ -14128,14 +14128,14 @@
               "to": "vi.exe"
             }
           ],
-          "size": 21590906,
+          "size": 21807046,
           "layout": "shim"
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "5cfcd3f884ea7320e974be704a11d6b63c7136767e12d768402263da914d2333",
+          "sha256": "ac2f929c8a0982ba5a94a513ce6e79d20caaed0ef15853439033b6dc40d9c696",
           "urls": [
-            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_arm64.zip"
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1569/gvim_9.2.1569_arm64.zip"
           ],
           "files": [
             {
@@ -14391,7 +14391,7 @@
               "to": "vi.exe"
             }
           ],
-          "size": 19203814,
+          "size": 19324147,
           "layout": "shim"
         }
       },
