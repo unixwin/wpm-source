@@ -5804,7 +5804,7 @@
     },
     {
       "name": "edit",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Microsoft official portable command-line text editor.",
       "kind": "external",
       "category": "text",
@@ -5815,9 +5815,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "97b8f2c667faea8f211af5f9c879602949164911d74d16f540bbe31ad46c14cb",
+          "sha256": "2e3b14025766ca920d4cc88525002bcb451b97746a41d652a5fa2868abc35b9a",
           "urls": [
-            "https://github.com/microsoft/edit/releases/download/v2.0.0/edit-2.0.0-x86_64-windows.zip"
+            "https://github.com/microsoft/edit/releases/download/v2.1.0/edit-2.1.0-x86_64-windows.zip"
           ],
           "files": [
             {
@@ -5825,13 +5825,13 @@
               "to": "edit.exe"
             }
           ],
-          "size": 1152332
+          "size": 1245636
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "074012a4fa080391407d4e9963d3463cd24da007729f915490362e48061d2488",
+          "sha256": "0213a8eac7a7b84a77e83a1c1d8adf0b42d0b41edb5a4f2b3040e5945b5319f0",
           "urls": [
-            "https://github.com/microsoft/edit/releases/download/v2.0.0/edit-2.0.0-aarch64-windows.zip"
+            "https://github.com/microsoft/edit/releases/download/v2.1.0/edit-2.1.0-aarch64-windows.zip"
           ],
           "files": [
             {
@@ -5839,7 +5839,7 @@
               "to": "edit.exe"
             }
           ],
-          "size": 1123851
+          "size": 1220850
         }
       },
       "update": {
