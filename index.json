@@ -7582,7 +7582,7 @@
     },
     {
       "name": "cloudflared",
-      "version": "2026.8.2",
+      "version": "2026.12.2",
       "description": "Cloudflare Tunnel client for exposing local services to the internet.",
       "kind": "external",
       "category": "network",
@@ -7593,9 +7593,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "c29eee2b121f5436a642eed69fd9767da7e7b8c510fa50aaa130337f931357b5",
+          "sha256": "6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264",
           "urls": [
-            "https://github.com/cloudflare/cloudflared/releases/download/2026.8.2/cloudflared-windows-amd64.exe"
+            "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe"
           ],
           "files": [
             {
@@ -7603,7 +7603,7 @@
               "to": "cloudflared.exe"
             }
           ],
-          "size": 54893480
+          "size": 56006800
         }
       },
       "update": {
