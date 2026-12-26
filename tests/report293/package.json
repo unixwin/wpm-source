@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@actions/expressions": "^0.3.62"
+  }
+}
