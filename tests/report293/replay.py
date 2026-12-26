@@ -16,9 +16,10 @@ assert pr['jobs']['smoke']==candidate['jobs']['smoke']
 assert pr[True]==candidate[True] and pr['permissions']==candidate['permissions']
 job=candidate['jobs']['report']
 assert job['if']==pr['jobs']['report']['if']
-assert job['permissions']==pr['jobs']['report']['permissions']
-assert job['steps'][-1]['env']['GH_REPO']=='${{ github.repository }}'
-assert 'gh issue close' not in job['steps'][-1]['run']
+assert job['permissions']=={'contents':'read'}
+assert job['steps'][:-1]==pr['jobs']['report']['steps'][:-1]
+assert 'env' not in job['steps'][-1]
+assert 'gh ' not in job['steps'][-1]['run']
 steps=candidate['jobs']['smoke']['steps']
 upload=next(s for s in steps if s.get('uses','').startswith('actions/upload-artifact'))
 assert upload['if']=='always()' and upload['with']==dict(name='install-report',path='install-report.json')
@@ -70,7 +71,8 @@ if [[ "$1 $2" == "issue list" ]]; then echo "$ID"; fi
    for stage in (['pass','install'] if selected else ['pass']):
     for existing in ('','99'):
      env=dict(PATH=td,HOME=td,ID=existing,GH_TOKEN='mock',GITHUB_STEP_SUMMARY=td+'/summary')
-     if label!='main':env['GH_REPO']='offline/fixture'
+     if label=='pr293':env['GH_REPO']='offline/fixture'
+     if label=='candidate':del env['GH_TOKEN']
      calls=root/'calls';calls.write_text('')
      file=root/'install-report.json'
      results=[dict(stage=stage if i==0 else 'pass',name=n,version='1',type='zip',size=1,detail='fixture') for i,n in enumerate(selected)]
@@ -83,11 +85,17 @@ if [[ "$1 $2" == "issue list" ]]; then echo "$ID"; fi
       subprocess.run(['/bin/bash','-e','-c',summary],cwd=root,env=env,check=True,stdout=subprocess.DEVNULL)
       assert 'tested' in (root/'summary').read_text()
       if enabled:subprocess.run(['/bin/bash','-e','-c',report['steps'][-1]['run']],cwd=root,env=env,check=True)
+      if label=='candidate':
+       text=(root/'summary').read_text()
+       assert ('Install smoke (windows-x64,' in text)==enabled
+       if enabled:
+        assert f"{len(data['failed'])} failed, {len(data['missing'])} missing." in text
+        for r in data['failed']:assert f"**{r['name']}**" in text
       assert file.read_bytes()==before
       file.unlink()
      actual=calls.read_text().splitlines()
      expected=[]
-     if enabled and (label!='candidate' or data['failed']):
+     if enabled and label!='candidate':
       expected=['label create','issue list']
       if data['failed']:expected+=['issue edit','issue comment'] if existing else ['issue create']
       elif existing:expected+=['issue close']

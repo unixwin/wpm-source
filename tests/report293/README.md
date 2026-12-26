@@ -1,6 +1,6 @@
 # Offline install-smoke regression for #293
 
-Use a full Git clone with both baseline commits, Linux, Bash, Python 3.10+,
+Use a full Git clone with the baseline commits, Linux, Bash, Python 3.10+,
 PyYAML 6 and Node 20+. From this directory run
 
     npm ci --ignore-scripts
@@ -13,30 +13,32 @@ The artifact check covers the upload configuration and unchanged report bytes.
 The mock assumes a working repository context even on main to expose what
 would happen after restoring GH_REPO. Tests never contact a tracking issue.
 
-The commit f470779 removes automatic closure. Red reports can still replace
-the body of an existing issue. This evidence branch is separate from the draft.
+## Current behavior
+
+This handoff keeps the draft's triggers, scope selection, PR gate, smoke
+summary and install-report artifact. Scheduled and unscoped dispatch runs
+also show the scoped x64 failure details and missing count in the report
+job summary. Explicit lists and pull requests retain their smoke summary
+and artifact. They skip the separate report job as before.
+
+The report job no longer has issue write access or receives a gh token.
+Maintainers review the artifact, check affected packages and architectures
+against earlier failures, and handle labels, issue creation, updates,
+comments and closure manually. There is no automatic issue notification.
+Existing tracking issues remain untouched. The separate index-health
+workflow is unchanged.
 
 ## Second failure
 
-The same command also exercises red_cases.py using a temporary issue body.
-The mock first creates an issue for a package from bucket 1. It then sees a
-different failing package from bucket 2. A separate scenario seeds unresolved
-ARM64 evidence for the same package now failing on x64. This architecture
-history is synthetic because the producer currently runs on x64 only.
+The same command runs red_cases.py with a temporary issue body. The old
+f470779 workflow seeds a failure from bucket 1. Bucket 2 then reports a
+different failing package. A second scenario seeds an unresolved ARM64
+failure for the same package now failing on x64. The ARM64 history is
+synthetic because the producer currently tests x64 only.
 
-Both patches are inert alternatives against f470779. Neither is applied to
-the workflow in this branch. The fixture applies each to a temporary copy.
-The tests additionally require the standard patch utility.
-
-- summary-only.patch keeps summary and artifact delivery and removes the
-  issue token. This is the conservative choice when coverage cannot be
-  reconciled. It also stops opening new issues for partial failures.
-- append.patch posts the new report as a comment instead of replacing the
-  body. This preserves the original body but leaves an outdated headline,
-  can duplicate comments, and still needs issue write access. The selection
-  of the first labeled issue is not a unique incident identifier. An append
-  is evidence, not a reconciliation of current state.
-
-Neither alternative automatically closes issues. The branch itself still
-contains the earlier green-report fix, so red reports still overwrite the
-body unless a separate alternative is adopted.
+The candidate in both tests is the actual checked-out workflow. The two
+historical patches target f470779 only. The fixture applies append.patch
+to a temporary copy of that commit with the standard patch utility for
+comparison. The append alternative still writes to the issue and is not
+enabled. summary-only.patch records the original proposal, now implemented
+with direct step summary output and explicit scope information.

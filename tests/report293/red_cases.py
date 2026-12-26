@@ -24,19 +24,20 @@ case "$1 $2" in
 esac
 """)
     path = Path(".github/workflows/install-smoke.yml")
-    current = (Path("../..") / path).read_bytes()
-    flows = {"f470779": candidate}
-    for name in ("summary-only", "append"):
-        dest = root / path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(current)
-        subprocess.run(["patch", "--silent", "--fuzz=0", "-p1"], cwd=root,
-                       input=Path(name + ".patch").read_bytes(), check=True)
-        flow = yaml.safe_load(dest.read_text())
-        assert flow["jobs"]["smoke"] == candidate["jobs"]["smoke"]
-        assert flow[True] == candidate[True]
-        assert flow["jobs"]["report"]["if"] == candidate["jobs"]["report"]["if"]
-        flows[name] = flow
+    current = subprocess.check_output([
+        "git", "show", "f4707793ffbeb8d4d8f35246724a337b1151b44d:" + str(path)
+    ])
+    flows = {"f470779": yaml.safe_load(current), "summary-only": candidate}
+    dest = root / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(current)
+    subprocess.run(["patch", "--silent", "--fuzz=0", "-p1"], cwd=root,
+                   input=Path("append.patch").read_bytes(), check=True)
+    flow = yaml.safe_load(dest.read_text())
+    assert flow["jobs"]["smoke"] == candidate["jobs"]["smoke"]
+    assert flow[True] == candidate[True]
+    assert flow["jobs"]["report"]["if"] == candidate["jobs"]["report"]["if"]
+    flows["append"] = flow
 
     def run(name, week, package):
         item = dict(name=package, version="1", stage="install", type="zip",
@@ -53,7 +54,10 @@ esac
             subprocess.run(["/bin/bash", "-e", "-c", script], cwd=root,
                            env=env, stdout=subprocess.DEVNULL, check=True)
         assert report.read_bytes() == before
-        assert package in (root / "summary").read_text()
+        text = (root / "summary").read_text()
+        assert package in text
+        if name == "summary-only":
+            assert f"**{package}**" in text and "1 failed, 0 missing" in text
         calls = (root / "calls").read_text().splitlines()
         assert "issue close" not in calls
         return calls
