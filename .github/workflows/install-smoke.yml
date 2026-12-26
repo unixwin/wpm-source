@@ -15,7 +15,8 @@ name: install-smoke
 #                    plus one of six name-sorted rotation buckets, so
 #                    the whole catalog is covered every six weeks
 #   dispatch      -> explicit package list, or core / core+rotation
-# Scheduled and dispatch failures keep ONE tracking issue (label:
+# Explicit package lists never sync the shared issue.
+# Scheduled and unscoped dispatch failures keep ONE tracking issue (label:
 # install-smoke) in step, same pattern as index-health.
 
 on:
@@ -180,7 +181,10 @@ jobs:
 
   report:
     needs: smoke
-    if: github.event_name != 'pull_request' && needs.smoke.outputs.has_report == 'true'
+    if: >-
+      needs.smoke.outputs.has_report == 'true' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.packages == ''))
     runs-on: ubuntu-latest
     permissions:
       contents: read
