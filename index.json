@@ -1952,7 +1952,7 @@
     },
     {
       "name": "bottom",
-      "version": "0.15.0",
+      "version": "0.16.1",
       "description": "Graphical terminal system monitor.",
       "kind": "external",
       "category": "system",
@@ -1963,9 +1963,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "aeff72e355116516d2583f34348e31f60c5899e394a08eeda79a2bdb361e27bd",
+          "sha256": "f6cdb5cff471340a28ed4e9b0b770b3bcda0940a579b6dc5b8e42b49b454d0f9",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1973,13 +1973,13 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1931891
+          "size": 2105776
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "d59701b6c2791765cf1d88dbd21bfe21215ecde12575a1fd22cebf6560b4e5e1",
+          "sha256": "a3cdb68d5dc82ed83275201e298958a791794fbb564b6de9d31c6a6fca4a477b",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1987,7 +1987,7 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1720113
+          "size": 1873785
         }
       },
       "update": {
