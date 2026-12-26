@@ -15,8 +15,7 @@ name: install-smoke
 #                    plus one of six name-sorted rotation buckets, so
 #                    the whole catalog is covered every six weeks
 #   dispatch      -> explicit package list, or core / core+rotation
-# Scheduled and dispatch failures keep ONE tracking issue (label:
-# install-smoke) in step, same pattern as index-health.
+# Partial reports remain in summaries and artifacts for maintainer review.
 
 on:
   pull_request:
@@ -180,27 +179,28 @@ jobs:
 
   report:
     needs: smoke
-    if: github.event_name != 'pull_request' && needs.smoke.outputs.has_report == 'true'
+    if: >-
+      needs.smoke.outputs.has_report == 'true' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.packages == ''))
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: install-report
-      - name: Sync the tracking issue
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Summarize the scoped report
         run: |
           python3 - <<'PYEOF'
-          import json
+          import json, os
           d = json.load(open("install-report.json"))
           by = {"install": [], "link": [], "probe": []}
           for r in d["failed"]:
               by[r["stage"]].append(r)
-          lines = [f"Install smoke ({d['mode']}, week {d['week']}): "
-                   f"{d['tested']} packages tested, {len(d['failed'])} failed.", ""]
+          lines = [f"Install smoke (windows-x64, {d['mode']}, week {d['week']}): "
+                   f"{d['tested']} packages tested, {len(d['failed'])} failed, "
+                   f"{len(d.get('missing', []))} missing.", ""]
           titles = {"install": "Install failures", "link": "Link failures",
                     "probe": "Command failures (--version probe)"}
           for stage in ("install", "link", "probe"):
@@ -211,26 +211,9 @@ jobs:
                   lines.append(f"- **{r['name']}** {r['version']} "
                                f"({r['type']}, {r['size']} B): {r['detail']}")
               lines.append("")
-          lines.append("Remediation: fix the index entry (files mapping, "
-                       "pin, layout) or the package, then let the next "
-                       "scheduled run confirm.")
-          open("issue-body.md", "w").write("\n".join(lines))
-          with open("fail-count.txt", "w") as fh:
-              fh.write(str(len(d["failed"])))
+          if d["failed"] or d.get("missing"):
+              lines.append("Verify affected packages on the same architecture "
+                           "before manually updating the tracking issue.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("\n".join(lines), file=summary)
           PYEOF
-          gh label create install-smoke --force \
-            --description "wpm install smoke test failures" >/dev/null 2>&1 || true
-          FAILS=$(cat fail-count.txt)
-          EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
-          if [ "$FAILS" -gt 0 ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file issue-body.md
-              gh issue comment "$EXISTING" --body "Run $(date -u +%F): $FAILS failing package(s), report refreshed in the issue body."
-            else
-              gh issue create --label install-smoke \
-                --title "install-smoke: $FAILS package(s) failing install testing" \
-                --body-file issue-body.md
-            fi
-          elif [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Run $(date -u +%F): all tested packages install and start. Closing."
-          fi
