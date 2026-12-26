@@ -649,7 +649,7 @@
     },
     {
       "name": "yq",
-      "version": "4.53.6",
+      "version": "4.55.1",
       "description": "Command-line YAML, JSON, XML, CSV, TOML and properties processor.",
       "kind": "external",
       "category": "data",
@@ -660,9 +660,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "44806582e2f8c1c586d092fcdb9e78ed48c05e28edaee7371bd3140bafff5989",
+          "sha256": "2f83d888e1d1338d45e962b48e9e96c89d38a697d13e9f9c433868f1972e77cd",
           "urls": [
-            "https://github.com/mikefarah/yq/releases/download/v4.53.6/yq_windows_amd64.zip"
+            "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_amd64.zip"
           ],
           "files": [
             {
@@ -670,13 +670,13 @@
               "to": "yq.exe"
             }
           ],
-          "size": 5829127
+          "size": 6447646
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "57cc55eb815c166102d899043c24acfde6e4e86567eb7f28fd95198d466e989c",
+          "sha256": "063edc9a6d17ccc5e865ed0123bfac477bf521c50bdbaf004345bc5bb286724f",
           "urls": [
-            "https://github.com/mikefarah/yq/releases/download/v4.53.6/yq_windows_arm64.zip"
+            "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_arm64.zip"
           ],
           "files": [
             {
@@ -684,7 +684,7 @@
               "to": "yq.exe"
             }
           ],
-          "size": 5186900
+          "size": 5701897
         }
       },
       "update": {
