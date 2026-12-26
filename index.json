@@ -1679,7 +1679,7 @@
     },
     {
       "name": "just",
-      "version": "1.58.0",
+      "version": "1.59.0",
       "description": "Command runner for project recipes.",
       "kind": "external",
       "category": "developer",
@@ -1690,9 +1690,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "759f16fb7aa17c5c8b9594b6d4a8c1a6630dfd042cf2b3ff84841454d3d188dc",
+          "sha256": "9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.58.0/just-1.58.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1700,13 +1700,13 @@
               "to": "just.exe"
             }
           ],
-          "size": 2252404
+          "size": 2292448
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a39ed629eb67678976c811a4da46f7985a2c22f4dbabe017b8b2eb5ceb5d01c",
+          "sha256": "a72808bc8f8028c25aaae87cf26405d2bd85d2769a779380b344c69607216971",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.58.0/just-1.58.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1714,7 +1714,7 @@
               "to": "just.exe"
             }
           ],
-          "size": 2053202
+          "size": 2098112
         }
       },
       "update": {
@@ -2376,7 +2376,7 @@
     },
     {
       "name": "starship",
-      "version": "1.26.0",
+      "version": "1.28.1",
       "description": "Cross-shell prompt renderer.",
       "kind": "external",
       "category": "shell",
@@ -2387,9 +2387,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "690021e22f2bf2c57d5867dc0fababe5e55e714c26942bd909ffddb6c5df42f2",
+          "sha256": "902e7e321b0021e88a27d4faabd0d04798346a18721b857f139ef62e2d532601",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-x86_64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2397,13 +2397,13 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4758038
+          "size": 5464282
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "52e60a2182aed66af225401d8906b2eb8cd2a08d206c7304d503c2cf44345f77",
+          "sha256": "8036aa2d863278520252406757e55966e870b3ee5daf5bfd4b521c78b7d280d1",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-aarch64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2411,7 +2411,7 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4419491
+          "size": 5021447
         }
       },
       "update": {
@@ -2596,7 +2596,7 @@
     },
     {
       "name": "lazygit",
-      "version": "0.64.0",
+      "version": "0.68.0",
       "description": "Terminal UI for git.",
       "kind": "external",
       "category": "developer",
@@ -2607,9 +2607,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "d8b723dd25e098c4a229e7d9a87ff1c3a5779902ebea242b8678f4ac195c1d90",
+          "sha256": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.64.0/lazygit_0.64.0_windows_x86_64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip"
           ],
           "files": [
             {
@@ -2617,13 +2617,13 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 7172612
+          "size": 8167824
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "c126db1d2e02135307443b60f80c51a1cb30a1852f250e438fcb944866896bbd",
+          "sha256": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.64.0/lazygit_0.64.0_windows_arm64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2631,7 +2631,7 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 6411443
+          "size": 7270710
         }
       },
       "update": {
@@ -4733,7 +4733,7 @@
     },
     {
       "name": "f2",
-      "version": "2.2.2",
+      "version": "2.3.1",
       "description": "Fast batch file and directory renamer.",
       "kind": "external",
       "category": "filesystem",
@@ -4744,10 +4744,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 5711184,
-          "sha256": "64eba7ddbadeca9cd5657b344058311f3c42d342c5e88f93a68d8f07fb8d0a53",
+          "size": 6473827,
+          "sha256": "d9ed6d99a71aac91d21a69a8a4c8ccdb2a1ef51e0237d863f25ea927de27c20b",
           "urls": [
-            "https://github.com/ayoisaiah/f2/releases/download/v2.2.2/f2_2.2.2_windows_amd64.zip"
+            "https://github.com/ayoisaiah/f2/releases/download/v2.3.1/f2_2.3.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -6227,7 +6227,7 @@
     },
     {
       "name": "brotli",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Brotli general-purpose lossless compression tool.",
       "kind": "external",
       "license": "MIT",
@@ -6237,9 +6237,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "3208ab82d4f08e062a25660cf38092db4e8415792aa1e579956d37740f8d8924",
+          "sha256": "9556acc3223662402cbc5b1a3fa3c4328badf231a7ed1be7128fc6750207188e",
           "urls": [
-            "https://github.com/google/brotli/releases/download/v1.2.0/brotli-x64-windows-static.zip"
+            "https://github.com/google/brotli/releases/download/v1.2.1/brotli-x64-windows-static.zip"
           ],
           "files": [
             {
@@ -6247,13 +6247,13 @@
               "to": "brotli.exe"
             }
           ],
-          "size": 367340
+          "size": 370564
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6b79ffee25fec9d9cfc7d2b7c67351231506228bb99b461f037b201ef510d432",
+          "sha256": "ec9344034b04ac76e1ef3bad0b344f6f3f187110cf49c027fe0e399f5448dd4f",
           "urls": [
-            "https://github.com/google/brotli/releases/download/v1.2.0/brotli-arm64-windows-static.zip"
+            "https://github.com/google/brotli/releases/download/v1.2.1/brotli-arm64-windows-static.zip"
           ],
           "files": [
             {
@@ -6261,7 +6261,7 @@
               "to": "brotli.exe"
             }
           ],
-          "size": 372494
+          "size": 379559
         }
       },
       "category": "archive",
@@ -9692,7 +9692,7 @@
     },
     {
       "name": "cue",
-      "version": "0.17.0",
+      "version": "0.18.1",
       "description": "Configuration language with validation and unification.",
       "kind": "external",
       "category": "data",
@@ -9703,9 +9703,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "5ee7c2a1ad13b8ed7521b164532e48c8bc1618b500ac3c5808cbbd47d4c9ccb8",
+          "sha256": "90e90e51bdfdaa55922071b0df2ca40b9cef9f8b72d3e803c711b0b1368465e5",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_amd64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -9713,13 +9713,13 @@
               "to": "cue.exe"
             }
           ],
-          "size": 9908216
+          "size": 10610860
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "cefcfc8aad2cd6374512f45975fb8cd0dc69dcb6e3c2ca2022e2e1761f5fb858",
+          "sha256": "72b8c53078c15f8d13c525aee30ba08390f26ff6d94fcb8e96fd7d651c0b9a25",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_arm64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_arm64.zip"
           ],
           "files": [
             {
@@ -9727,7 +9727,7 @@
               "to": "cue.exe"
             }
           ],
-          "size": 8848214
+          "size": 9415177
         }
       },
       "update": {
@@ -11983,7 +11983,7 @@
     },
     {
       "name": "zola",
-      "version": "0.23.4",
+      "version": "0.23.6",
       "description": "A fast static site generator in a single binary with built-in Sass and syntax highlighting.",
       "kind": "external",
       "license": "MIT",
@@ -11993,9 +11993,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "dc839498e27b631f60fd5e1527935198b7f002eb09b8446a1e2913a8fa386925",
+          "sha256": "79179284f816febc281adbedb27189806cf22f83e8be4d0fca6835fbeeb09587",
           "urls": [
-            "https://github.com/getzola/zola/releases/download/v0.23.4/zola-v0.23.4-x86_64-pc-windows-msvc.zip"
+            "https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12003,7 +12003,7 @@
               "to": "zola.exe"
             }
           ],
-          "size": 15314311
+          "size": 17092134
         }
       },
       "category": "developer",
@@ -12261,7 +12261,7 @@
     },
     {
       "name": "skim",
-      "version": "5.6.5",
+      "version": "5.9.0",
       "description": "Fuzzy finder — fzf alternative written in Rust with fast performance.",
       "kind": "external",
       "category": "text",
@@ -12272,9 +12272,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "21388461dd73205bfc8cf55482d9c0ea99dcac0dde80e8933510996a935c0f50",
+          "sha256": "12ffcb2568b070d3337aeb00c9eafb84fab63b76f00dc709ab9e0079ee1e1e27",
           "urls": [
-            "https://github.com/skim-rs/skim/releases/download/v5.6.5/skim-x86_64-pc-windows-msvc.zip"
+            "https://github.com/skim-rs/skim/releases/download/v5.9.0/skim-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12282,7 +12282,7 @@
               "to": "sk.exe"
             }
           ],
-          "size": 3805097
+          "size": 3870293
         }
       },
       "update": {
