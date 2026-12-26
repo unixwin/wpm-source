@@ -10644,7 +10644,7 @@
     },
     {
       "name": "bun",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Bun JavaScript/TypeScript runtime, bundler, test runner and package manager (single static exe).",
       "kind": "external",
       "license": "MIT",
@@ -10654,9 +10654,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e6f093d39da486b20262ca8cdd5ed6a9e8bc9c2f275b78e6d3a0c5b28cc95901",
+          "sha256": "a0d14cdac6a3b97cb232fa0786fd371f2634241067e3e6b7f0ed73dcb3054511",
           "urls": [
-            "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-windows-x64.zip"
+            "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64.zip"
           ],
           "files": [
             {
@@ -10664,21 +10664,21 @@
               "to": "bun.exe"
             }
           ],
-          "size": 40060247
+          "size": 81664439
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "f473bfe2df73ee770548c93dd5d380aea7120c218ec2aa1afdd0bbba7bf18c47",
+          "sha256": "57487677cf4310a3770b6eab8758611cb267a40b50df5f13eefd0bcdff2e42c5",
           "urls": [
-            "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-windows-aarch64.zip"
+            "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-aarch64.zip"
           ],
           "files": [
             {
-              "from": "bun-windows-x64/bun.exe",
+              "from": "bun-windows-aarch64/bun.exe",
               "to": "bun.exe"
             }
           ],
-          "size": 36434879
+          "size": 77585480
         }
       },
       "category": "toolchain",
