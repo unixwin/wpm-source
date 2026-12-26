@@ -834,7 +834,7 @@
     },
     {
       "name": "miller",
-      "version": "6.21.0",
+      "version": "6.24.0",
       "description": "Name-indexed data processing tool for CSV, TSV, JSON and structured records.",
       "kind": "external",
       "category": "data",
@@ -845,9 +845,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e4730fafce659db22c619c0fde51eba050edc584a0804fd2c8b2883c8f8d8250",
+          "sha256": "c3f4bfc178b0263dc4cdb4d7da1cf605a16e0ee29b4b0efbce4f459101e5d189",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-amd64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -855,13 +855,13 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 6109224
+          "size": 6429768
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "2f50142276a2058d00742335842831c987cb1961390a7ce7084eee2da6e7f7d5",
+          "sha256": "73b141883a936a9b8981e6c0fe5c7713c90bea343078968ca8d8af730897bcc2",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-arm64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -869,7 +869,7 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 5369064
+          "size": 5598159
         }
       },
       "update": {
@@ -1277,7 +1277,7 @@
     },
     {
       "name": "fd",
-      "version": "10.4.2",
+      "version": "10.5.2",
       "description": "Fast user-friendly file finder.",
       "kind": "external",
       "category": "search",
@@ -1288,9 +1288,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b2816e506390a89941c63c9187d58a3cc10e9a55f2ef0685f9ea0eccaf7c98c8",
+          "sha256": "7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1298,13 +1298,13 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1525898
+          "size": 1564536
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "4f9110c2d5b33a7f760bfa5510f4c113d828109f7277d421b1053a9943c0fc92",
+          "sha256": "0ee570ad513e6e1909642dbd79bf7177cf3457652e912c27726582c0f49df86e",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1312,7 +1312,7 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1370473
+          "size": 1388549
         }
       },
       "update": {
@@ -1383,7 +1383,7 @@
     },
     {
       "name": "bat",
-      "version": "0.26.1",
+      "version": "0.27.0",
       "description": "Cat-like file viewer with syntax highlighting.",
       "kind": "external",
       "category": "viewer",
@@ -1394,9 +1394,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f729b4b6f5f28d395c641eacc2e9ff68d0096b85aa0eec344aa62425144b69b",
+          "sha256": "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1404,13 +1404,13 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3613318
+          "size": 4014447
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "af07dd1939e99f7f5892d197fc5653cb8cb6c5999552731135ad156eca7e38a5",
+          "sha256": "6ff99417cb09e0a269eeba854d80972663a9a0aaed29673b47201c142e6774f9",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1418,7 +1418,7 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3434291
+          "size": 3828480
         }
       },
       "update": {
@@ -1512,7 +1512,7 @@
     },
     {
       "name": "delta",
-      "version": "0.19.2",
+      "version": "0.25.0",
       "description": "Syntax-highlighting pager for git, diff and grep output.",
       "kind": "external",
       "category": "viewer",
@@ -1523,9 +1523,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "ac8ebb4a9f1cbee8b9ea897ba119808a244181adae6f3bed1f3b6b923c50b557",
+          "sha256": "5f5a533507d1e201eff1653a08201a7abd2b04d7467cbf28531bca7520457dac",
           "urls": [
-            "https://github.com/dandavison/delta/releases/download/0.19.2/delta-0.19.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1533,7 +1533,7 @@
               "to": "delta.exe"
             }
           ],
-          "size": 3427675
+          "size": 7970214
         }
       },
       "update": {
@@ -2901,7 +2901,7 @@
     },
     {
       "name": "k9s",
-      "version": "0.51.0",
+      "version": "0.60.0",
       "description": "Terminal UI for Kubernetes clusters.",
       "kind": "external",
       "category": "cloud",
@@ -2912,10 +2912,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 42330705,
-          "sha256": "bba299f1877913979831543a008f2e104995d2ea4ac8f23d7f49c0444857d973",
+          "size": 45171931,
+          "sha256": "054cf1ccfb98971d7518ebe35006b1f61cf3e08cab16a7f82ee69d2cff01e226",
           "urls": [
-            "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Windows_amd64.zip"
+            "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Windows_amd64.zip"
           ],
           "files": [
             {
@@ -2926,9 +2926,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a61c11ac1e9c64e02ce852dd43b630abafda8f0a2c5fd46c752a39f0670a0244",
+          "sha256": "da9f2eb499226185d6b65680dcf6cb87b01d777510ac34e555e45727b6a2897f",
           "urls": [
-            "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Windows_arm64.zip"
+            "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -2936,7 +2936,7 @@
               "to": "k9s.exe"
             }
           ],
-          "size": 37580994
+          "size": 40152876
         }
       },
       "update": {
@@ -3045,7 +3045,7 @@
     },
     {
       "name": "opentofu",
-      "version": "1.12.5",
+      "version": "1.13.12",
       "description": "Open-source infrastructure-as-code CLI compatible with Terraform workflows.",
       "kind": "external",
       "category": "cloud",
@@ -3056,10 +3056,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 35446533,
-          "sha256": "465adc4bdf4aa80c650387b7ada2cf750f7908bf1fae7f35b05402c384e79928",
+          "size": 36028397,
+          "sha256": "94cda459f6162a50fe1885dfc56ef38fd5407bccc61eea54bad82259d8397489",
           "urls": [
-            "https://github.com/opentofu/opentofu/releases/download/v1.12.5/tofu_1.12.5_windows_amd64.zip"
+            "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4595,7 +4595,7 @@
     },
     {
       "name": "oras",
-      "version": "1.3.3",
+      "version": "1.5.0",
       "description": "OCI registry client.",
       "kind": "external",
       "category": "cloud",
@@ -4606,9 +4606,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "30ca213a565a450de33001dae83053db53c221e6674c5233dc3406b686657969",
+          "sha256": "251dd31946534b14b771f965ec96ebe6547e8e07d85a232754ce3ff9e966a643",
           "urls": [
-            "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_windows_amd64.zip"
+            "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4616,7 +4616,7 @@
               "to": "oras.exe"
             }
           ],
-          "size": 4817885
+          "size": 6792393
         }
       },
       "update": {
@@ -6582,7 +6582,7 @@
     },
     {
       "name": "atuin",
-      "version": "18.19.0",
+      "version": "18.29.0",
       "description": " Magical shell history with sync, search and stats.",
       "kind": "external",
       "category": "shell",
@@ -6593,9 +6593,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "905f4c08d05e018723341dabdcb2fd5bee705bb1e1b76d876a6cedeece9bb307",
+          "sha256": "6a3e95c13e06f3c9e9fbffe5c8c1c505af202943b88dbcc7be4e1d97f661b343",
           "urls": [
-            "https://github.com/atuinsh/atuin/releases/download/v18.19.0/atuin-x86_64-pc-windows-msvc.zip"
+            "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -6603,7 +6603,7 @@
               "to": "atuin.exe"
             }
           ],
-          "size": 11961967
+          "size": 27096627
         }
       },
       "update": {
