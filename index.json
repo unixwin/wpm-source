@@ -7749,7 +7749,7 @@
     },
     {
       "name": "subfinder",
-      "version": "2.15.0",
+      "version": "2.17.0",
       "description": "Fast passive subdomain enumeration tool for security assessments.",
       "kind": "external",
       "category": "security",
@@ -7760,9 +7760,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "37fca8541b4cb9e2a9b542a94defd671a9fd2f6003b2cc64c38d20c736b28be4",
+          "sha256": "a3fd612928d591fb31c1e59a2e06055e364421ba32251e553073f5673a2d3103",
           "urls": [
-            "https://github.com/projectdiscovery/subfinder/releases/download/v2.15.0/subfinder_2.15.0_windows_amd64.zip"
+            "https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -7770,13 +7770,13 @@
               "to": "subfinder.exe"
             }
           ],
-          "size": 10247003
+          "size": 10578907
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "8fb75a6647566a9eeb839537f52b1df7e3f4e8ec8fc249c217f78543ace50f15",
+          "sha256": "579f8dc7b5bb3da01672fb8b48ba1c232002fe20d1f22d3ddf4b952790f65fe9",
           "urls": [
-            "https://github.com/projectdiscovery/subfinder/releases/download/v2.15.0/subfinder_2.15.0_windows_arm64.zip"
+            "https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -7784,7 +7784,7 @@
               "to": "subfinder.exe"
             }
           ],
-          "size": 9154993
+          "size": 9418633
         }
       },
       "update": {
