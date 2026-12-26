@@ -1746,7 +1746,7 @@
     },
     {
       "name": "dua",
-      "version": "2.42.1",
+      "version": "3.2.0",
       "description": "Interactive disk usage analyzer.",
       "kind": "external",
       "category": "filesystem",
@@ -1757,10 +1757,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 1647713,
-          "sha256": "6e81d82dee23e45fb7e93b61c94ad827e5805cd4e6169882298eab4d07b0330d",
+          "size": 2177605,
+          "sha256": "08db5438aafa1fff8cf73eaf67cfb89ce4a164d3b7d0e8357dccd57489bf65db",
           "urls": [
-            "https://github.com/Byron/dua-cli/releases/download/v2.42.1/dua-v2.42.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1771,9 +1771,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "de051d2af06e8af21bd906cc3cb085e9a70747f91ebf4e41b46f7104d5465ddc",
+          "sha256": "8885716b97f29f14438cff1c987731258b4031611acd2274ccc160fdad197df0",
           "urls": [
-            "https://github.com/Byron/dua-cli/releases/download/v2.42.1/dua-v2.42.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/Byron/dua-cli/releases/download/v3.2.0/dua-v3.2.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1781,7 +1781,7 @@
               "to": "dua.exe"
             }
           ],
-          "size": 1647724
+          "size": 2177618
         }
       },
       "update": {
