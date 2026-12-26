@@ -223,11 +223,13 @@ jobs:
           with open("fail-count.txt", "w") as fh:
               fh.write(str(len(d["failed"])))
           PYEOF
-          gh label create install-smoke --force \
-            --description "wpm install smoke test failures" >/dev/null 2>&1 || true
           FAILS=$(cat fail-count.txt)
-          EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
+          # A clean x64 subset cannot clear earlier failures outside its scope.
+          # Maintainers close the shared issue after verifying recovery.
           if [ "$FAILS" -gt 0 ]; then
+            gh label create install-smoke --force \
+              --description "wpm install smoke test failures" >/dev/null 2>&1 || true
+            EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
             if [ -n "$EXISTING" ]; then
               gh issue edit "$EXISTING" --body-file issue-body.md
               gh issue comment "$EXISTING" --body "Run $(date -u +%F): $FAILS failing package(s), report refreshed in the issue body."
@@ -236,6 +238,4 @@ jobs:
                 --title "install-smoke: $FAILS package(s) failing install testing" \
                 --body-file issue-body.md
             fi
-          elif [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Run $(date -u +%F): all tested packages install and start. Closing."
           fi
