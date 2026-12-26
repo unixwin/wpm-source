@@ -4212,7 +4212,7 @@
     },
     {
       "name": "b3sum",
-      "version": "1.8.6",
+      "version": "1.8.9",
       "description": "BLAKE3 cryptographic hash command-line tool.",
       "kind": "external",
       "category": "security",
@@ -4223,9 +4223,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "6e6c583cfa52a0f11b885f4dfcf29ecb9a668acf3ec43558be19af1ec7b3c602",
+          "sha256": "0c38bcc3dd1ead6a421bec85718216c542bd347c22bd00dde9972760f84ab9d1",
           "urls": [
-            "https://github.com/BLAKE3-team/BLAKE3/releases/download/1.8.6/b3sum_windows_x64_bin.exe"
+            "https://github.com/BLAKE3-team/BLAKE3/releases/download/1.8.9/b3sum_windows_x64_bin.exe"
           ],
           "files": [
             {
@@ -4233,7 +4233,7 @@
               "to": "b3sum.exe"
             }
           ],
-          "size": 1021952
+          "size": 1020416
         }
       },
       "update": {
