@@ -9629,7 +9629,7 @@
     },
     {
       "name": "goreleaser",
-      "version": "2.20.6",
+      "version": "2.20.7",
       "description": "Deliver Go binaries as fast and easily as possible.",
       "kind": "external",
       "category": "developer",
@@ -9640,9 +9640,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "1c0a7e20eda1e5c03218fc115b4da21044f1657281b1b459dc36fa2fd5b787b2",
+          "sha256": "7c8eec455ecc93437efc4ce64c17d5f59a90f290f6b6c9b98cd91c94954d0c92",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_x86_64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.7/goreleaser_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -9650,13 +9650,13 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 30132963
+          "size": 30238940
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "4545798c0754f4fc313412f9a7d96e696cd3bb3187c5d0ab4d62bf9babe06875",
+          "sha256": "ea64f5f95f9660d622527622f1e9dbda681513f773c549358d484740ff3003db",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_arm64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.7/goreleaser_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -9664,7 +9664,7 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 26627390
+          "size": 26773487
         }
       },
       "update": {
