@@ -3903,7 +3903,7 @@
     },
     {
       "name": "watchexec",
-      "version": "2.5.1",
+      "version": "2.9.1",
       "description": "Run commands when files change.",
       "kind": "external",
       "category": "developer",
@@ -3914,9 +3914,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "aa448c2704ca1a37ce0f1fc75381d9a411946dd293cf6236293f549426a577f7",
+          "sha256": "859e5fc095ee7d1aa7d0880576d63d91396b665aac570f1a9658cb401b44eb22",
           "urls": [
-            "https://github.com/watchexec/watchexec/releases/download/v2.5.1/watchexec-2.5.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/watchexec/watchexec/releases/download/v2.9.1/watchexec-2.9.1-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3924,7 +3924,7 @@
               "to": "watchexec.exe"
             }
           ],
-          "size": 3336586
+          "size": 4019253
         }
       },
       "update": {
