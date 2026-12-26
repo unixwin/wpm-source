@@ -81,7 +81,7 @@
 
 bundle 自身不安装任何文件(`artifacts` 为空、正常不写 `installs` 之外的字段),`wpm install <bundle>` 在下载前一次性展开 `installs`:去重保序、嵌套 bundle 带访问链防环(深度上限 4)、已安装成员跳过且不重下。`wpm info` 以 `Bundle of:` 行显示成员,`wpm installed` 只列出成员(不出现 bundle 名)。
 
-以 CMake 为例，将整个目录映射到 `./` 时应使用 `shim`，让目标目录落在包的私有目录下。若使用 `flat`，目标会指向已存在的安装根目录，安装时可能报 `destinations exist but are not wpm-managed`。
+CMake 通过可执行文件的相对路径查找 `../share/cmake-<主版本.次版本>`。WPM 会把无私有 DLL 的可执行文件硬链接到 `bin`，因此两处入口都需要对应的模块树。此包用 `flat` 单独映射三个命令，并将版本目录映射到 `share` 和 `usr/share` 下，避免用整个安装根作为映射目标。更新次版本时需同时核对这两个目录。
 
 ### aliases
 
