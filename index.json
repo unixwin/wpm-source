@@ -1679,7 +1679,7 @@
     },
     {
       "name": "just",
-      "version": "1.59.0",
+      "version": "1.60.0",
       "description": "Command runner for project recipes.",
       "kind": "external",
       "category": "developer",
@@ -1690,9 +1690,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0",
+          "sha256": "a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1700,13 +1700,13 @@
               "to": "just.exe"
             }
           ],
-          "size": 2292448
+          "size": 2520936
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a72808bc8f8028c25aaae87cf26405d2bd85d2769a779380b344c69607216971",
+          "sha256": "8f7fa830382e21a57e8ab72f62cbb2b624d84e990740c553560b3b0562347027",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1714,7 +1714,7 @@
               "to": "just.exe"
             }
           ],
-          "size": 2098112
+          "size": 2298278
         }
       },
       "update": {
