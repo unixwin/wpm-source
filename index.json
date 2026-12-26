@@ -1330,7 +1330,7 @@
     },
     {
       "name": "fzf",
-      "version": "0.74.2",
+      "version": "0.76.0",
       "description": "Command-line fuzzy finder.",
       "kind": "external",
       "category": "interactive",
@@ -1341,9 +1341,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "a5a3b27dd203469139d10669721952335b9b46f19346e3d1abc102a67ea60804",
+          "sha256": "5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-windows_amd64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
           ],
           "files": [
             {
@@ -1351,13 +1351,13 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 2195038
+          "size": 2620738
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "287075f98e5d0a4dff5bd4e800846cb3b5986b89b2e558b75d21a643a90d13ec",
+          "sha256": "5d72b6b1678d49466dc694ac4f6937bdbf92abbcb6dbc7671c2c93d9ec912ca6",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-windows_arm64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_arm64.zip"
           ],
           "files": [
             {
@@ -1365,7 +1365,7 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 1992662
+          "size": 2369820
         }
       },
       "update": {
@@ -3508,7 +3508,7 @@
     },
     {
       "name": "typos",
-      "version": "1.49.0",
+      "version": "1.53.0",
       "description": "Fast source-code spell checker.",
       "kind": "external",
       "category": "developer",
@@ -3519,10 +3519,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 3217350,
-          "sha256": "06d3a1b71c282e021671070696a72696d5c60ea485b47dc4f8f1fbcf90144d02",
+          "size": 3277960,
+          "sha256": "275d91f4f695cd26a1f296154e4073ff1efbbe7ebbdd6d041ed5cd5dd96ebf1b",
           "urls": [
-            "https://github.com/crate-ci/typos/releases/download/v1.49.0/typos-v1.49.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3637,7 +3637,7 @@
     },
     {
       "name": "dprint",
-      "version": "0.55.2",
+      "version": "0.67.1",
       "description": "Pluggable code formatter for TypeScript, JavaScript, JSON, Markdown and more.",
       "kind": "external",
       "category": "developer",
@@ -3648,10 +3648,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8769657,
-          "sha256": "12e8c26abc8c436223e70f5a30a2864001c92fa356a859eb93e06b97ab7dbd12",
+          "size": 11783923,
+          "sha256": "4445c286bcd014c72f2798f0a2390063caa6fbb78f49d7e54fa74b8c6f296073",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3662,9 +3662,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "65846975b2a8f4e36982ddff875147157c2c9b04c6eb17134d6655ed51e3a931",
+          "sha256": "7881ab750c12eb436c255a9df83d42335ea7316ac03d8aa9d73e73ff3355c628",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-aarch64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3672,7 +3672,7 @@
               "to": "dprint.exe"
             }
           ],
-          "size": 7786640
+          "size": 10484439
         }
       },
       "update": {
@@ -3690,7 +3690,7 @@
     },
     {
       "name": "ruff",
-      "version": "0.16.3",
+      "version": "0.17.8",
       "description": "Fast Python linter and formatter distributed as a standalone binary.",
       "kind": "external",
       "category": "developer",
@@ -3701,10 +3701,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 10562234,
-          "sha256": "f10c709755b393fd9821506b21070bcca969b9966504edd1e490efd08e3662ba",
+          "size": 10436119,
+          "sha256": "ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0",
           "urls": [
-            "https://github.com/astral-sh/ruff/releases/download/0.16.3/ruff-x86_64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3715,9 +3715,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "9a9915c54b27b26c972271fbd603845610bb379a7f29571daf923fd8d2bda33e",
+          "sha256": "fddc23e264ebc264a3cb9bd756de5790aebf207537a21c29b135e8895dedf6b3",
           "urls": [
-            "https://github.com/astral-sh/ruff/releases/download/0.16.3/ruff-aarch64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3725,7 +3725,7 @@
               "to": "ruff.exe"
             }
           ],
-          "size": 10459494
+          "size": 9918919
         }
       },
       "update": {
@@ -3874,7 +3874,7 @@
     },
     {
       "name": "scc",
-      "version": "3.7.0",
+      "version": "4.1.0",
       "description": "Fast source code counter.",
       "kind": "external",
       "category": "developer",
@@ -3885,9 +3885,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "97abf9d55d4b79d3310536d576ccbdf5017aeb425780e850336120b6e67622e1",
+          "sha256": "4a433984f45ff29c94eeb3af6db5b511c58f5bf74063dccedafcbf473cb8ff31",
           "urls": [
-            "https://github.com/boyter/scc/releases/download/v3.7.0/scc_Windows_x86_64.zip"
+            "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -3895,13 +3895,13 @@
               "to": "scc.exe"
             }
           ],
-          "size": 1897074
+          "size": 7244303
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "fd114614c10382c9ed2e32d5455cc4b51960a9f71691c5c1ca42b31adea5b84d",
+          "sha256": "fdc1188bec07ab46fd391686c404abcd0bed92fffb5f1bb03aa9050dd7bc7f15",
           "urls": [
-            "https://github.com/boyter/scc/releases/download/v3.7.0/scc_Windows_arm64.zip"
+            "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -3909,7 +3909,7 @@
               "to": "scc.exe"
             }
           ],
-          "size": 1699615
+          "size": 6405521
         }
       },
       "update": {
@@ -10138,7 +10138,7 @@
     },
     {
       "name": "xan",
-      "version": "0.60.0",
+      "version": "0.61.0",
       "description": "CSV processing tool powered by Polars — SIMD-accelerated, parallel queries.",
       "kind": "external",
       "category": "data",
@@ -10149,9 +10149,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e7ad980fb033381f0ae8445330328e086f92443828f89b3e5a6777409b2ec3bd",
+          "sha256": "5f7bef4dcffbfb3a3a937ac180ed76cdf966cb13647251beffddb84d01c1ae54",
           "urls": [
-            "https://github.com/medialab/xan/releases/download/0.60.0/xan-x86_64-pc-windows-msvc.zip"
+            "https://github.com/medialab/xan/releases/download/0.61.0/xan-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10159,7 +10159,7 @@
               "to": "xan.exe"
             }
           ],
-          "size": 6473779
+          "size": 6473075
         }
       },
       "update": {
@@ -11340,7 +11340,7 @@
     },
     {
       "name": "fq",
-      "version": "0.17.0",
+      "version": "0.18.0",
       "description": "jq for binary formats — query and process MP4, PNG, FLAC, pcap, and more.",
       "kind": "external",
       "category": "text",
@@ -11351,9 +11351,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9a84c41a4c088d7df748c8b210afbb3b5307cf69c2605d86aead595c6785fd97",
+          "sha256": "b255a2f2716a25132607f235e6cb564659ad037eb8bf48d60815edd82f21758d",
           "urls": [
-            "https://github.com/wader/fq/releases/download/v0.17.0/fq_0.17.0_windows_amd64.zip"
+            "https://github.com/wader/fq/releases/download/v0.18.0/fq_0.18.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11361,13 +11361,13 @@
               "to": "fq.exe"
             }
           ],
-          "size": 4785476
+          "size": 4924380
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "488346a0935e6519e48a29e655b18d6af2f30412f1faebb0e98c9d27c0ed2b91",
+          "sha256": "420ea5bec0d9e6a5edffbc3d87a3763aa3ac71b756aa5e66a39e8d460a028f12",
           "urls": [
-            "https://github.com/wader/fq/releases/download/v0.17.0/fq_0.17.0_windows_arm64.zip"
+            "https://github.com/wader/fq/releases/download/v0.18.0/fq_0.18.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -11375,7 +11375,7 @@
               "to": "fq.exe"
             }
           ],
-          "size": 4255181
+          "size": 4361426
         }
       },
       "update": {
@@ -11727,7 +11727,7 @@
     },
     {
       "name": "goawk",
-      "version": "1.31.0",
+      "version": "1.33.0",
       "description": "Go AWK implementation — cross-platform awk with JSON support.",
       "kind": "external",
       "category": "text",
@@ -11738,9 +11738,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8c59523cf56d47621a9b84124a9fc15f580048103195caacf4f8964dfe632e78",
+          "sha256": "adc27b98131d4778e10f1c3003def802d3f605f324f1c1d7ea82378f2de0e199",
           "urls": [
-            "https://github.com/benhoyt/goawk/releases/download/v1.31.0/goawk_v1.31.0_windows_amd64.zip"
+            "https://github.com/benhoyt/goawk/releases/download/v1.33.0/goawk_v1.33.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11748,7 +11748,7 @@
               "to": "goawk.exe"
             }
           ],
-          "size": 1557117
+          "size": 1687251
         }
       },
       "update": {
@@ -13218,7 +13218,7 @@
     },
     {
       "name": "vale",
-      "version": "3.22.0",
+      "version": "3.32.0",
       "description": "Syntax-aware linter for prose.",
       "kind": "external",
       "category": "document",
@@ -13229,11 +13229,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "7e55b39881f48ced8cf27406129c065a20247800e82e816a9e79d06c4b1a199e",
+          "sha256": "7d2015ac2e57b0b603b9d2ff36f4b8c6dbca082196902885cb4b926a29a93cb7",
           "urls": [
-            "https://github.com/vale-cli/vale/releases/download/v3.22.0/vale_3.22.0_Windows_64-bit.zip"
+            "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Windows_64-bit.zip"
           ],
-          "size": 12493409,
+          "size": 15104346,
           "files": [
             {
               "from": "vale.exe",
