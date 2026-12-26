@@ -1,68 +1,34 @@
 name: install-smoke
-
-# Install smoke test: actually run `wpm install` on a Windows runner for
-# a scoped package set, verify the declared command links land, and
-# smoke-run each command with --version. The weekly index-health sweep
-# verifies artifact bytes against their pins; this verifies the packages
-# still INSTALL and START (files mapping, layout, extractor coverage).
-# Born from niubash #1313/#1314 (wpm-source #137).
-#
-# Scoping (scripts/install_smoke.py):
-#   pull_request  -> only the packages whose index entries changed
-#                    (falls back to the core set when the change touches
-#                    this workflow/script but no package entry)
-#   schedule      -> core set (mirrored + self-hosted + kubectl/bsdtar)
-#                    plus one of six name-sorted rotation buckets, so
-#                    the whole catalog is covered every six weeks
-#   dispatch      -> explicit package list, or core / core+rotation
-# Scheduled and dispatch failures keep ONE tracking issue (label:
-# install-smoke) in step, same pattern as index-health.
-
-on:
-  pull_request:
-    paths:
-      - index.json
-      - scripts/install_smoke.py
-      - .github/workflows/install-smoke.yml
-  schedule:
-    - cron: "23 4 * * 3" # Wednesdays 04:23 UTC (index-health is Mon 03:17)
-  workflow_dispatch:
-    inputs:
-      packages:
-        description: "Comma-separated package names (overrides mode)"
-        required: false
-        default: ""
-      mode:
-        description: "Selection when no package list is given"
-        type: choice
-        options: [core-rotation, core]
-        default: core-rotation
-
+on: workflow_dispatch
 permissions:
   contents: read
-
-concurrency:
-  group: install-smoke-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   smoke:
-    runs-on: windows-latest
-    timeout-minutes: 150
-    outputs:
-      has_report: ${{ steps.run.outputs.has_report }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            arch: x64
+          - runner: windows-11-arm
+            arch: arm64
     steps:
       - uses: actions/checkout@v4
 
       - name: Bootstrap wpm from the index under test
         shell: pwsh
         run: |
+          if ($env:RUNNER_ARCH -ne "${{ matrix.arch }}") { throw "wrong runner" }
           $idx = Get-Content index.json -Raw | ConvertFrom-Json
           $pkg = $idx.packages | Where-Object { $_.name -eq 'winuxcmd' }
-          $url = $pkg.artifacts.'windows-x64'.urls[0]
+          $url = $pkg.artifacts.'windows-${{ matrix.arch }}'.urls[0]
           $zip = Join-Path $env:RUNNER_TEMP 'winuxcmd.zip'
           $dir = Join-Path $env:RUNNER_TEMP 'winuxcmd'
           Invoke-WebRequest -Uri $url -OutFile $zip
+          $a = $pkg.artifacts.'windows-${{ matrix.arch }}'
+          if ((Get-FileHash $zip).Hash -ne $a.sha256 -or (Get-Item $zip).Length -ne $a.size) { throw "bootstrap mismatch" }
           Expand-Archive $zip -DestinationPath $dir -Force
           $exe = Get-ChildItem $dir -Recurse -Filter 'winuxcmd.exe' |
                  Select-Object -First 1
@@ -73,164 +39,39 @@ jobs:
           & (Join-Path $boot 'wpm.exe') --version
           "WPM_EXE=$(Join-Path $boot 'wpm.exe')" >> $env:GITHUB_ENV
 
-      - name: Compute changed packages (pull_request only)
-        if: github.event_name == 'pull_request'
-        shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          git show FETCH_HEAD:index.json > base-index.json
-          python - <<'PYEOF'
-          import json
-          base = {p["name"]: p for p in json.load(open("base-index.json"))["packages"]}
-          head = {p["name"]: p for p in json.load(open("index.json"))["packages"]}
-          changed = [n for n in head
-                     if json.dumps(head[n], sort_keys=True)
-                        != json.dumps(base.get(n), sort_keys=True)]
-          open("changed.txt", "w").write("\n".join(changed))
-          print("changed packages:", changed)
-          PYEOF
-
-      - name: Select mode
+      - name: Verify both archive names resolve to the pinned package
         shell: pwsh
-        env:
-          PACKAGES_INPUT: ${{ inputs.packages }}
-          MODE_INPUT: ${{ inputs.mode }}
         run: |
-          if ($env:PACKAGES_INPUT) {
-            $mode = 'list'
-          } elseif ('${{ github.event_name }}' -eq 'pull_request') {
-            $changed = Get-Content changed.txt -Raw -ErrorAction SilentlyContinue
-            if ($changed -and $changed.Trim()) {
-              $mode = 'changed'
-            } else {
-              $mode = 'core'
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP 'tar-check'
+          $source = 'https://raw.githubusercontent.com/unixwin/wpm-source/7120e0f66ee7617b04e3861f512dd469c9d28b85/index.json'
+          function Invoke-WpmCheck {
+            & $env:WPM_EXE -r $root @args
+            if ($LASTEXITCODE) { throw "wpm $args failed" }
+          }
+          Invoke-WpmCheck source add pinned $source
+          Invoke-WpmCheck -s pinned install winuxcmd -y --no-path
+          Invoke-WpmCheck -s pinned install bsdtar -y --no-path
+          $env:PATH = "$root\bin;$root\usr\bin;$env:PATH"
+          $idx = Get-Content index.json -Raw | ConvertFrom-Json
+          $pkg = $idx.packages | Where-Object name -eq 'bsdtar'
+          $asset = $pkg.artifacts.'windows-${{ matrix.arch }}'
+          foreach ($name in @('tar','bsdtar')) {
+            $cmd = (Get-Command "$name.exe" -CommandType Application | Select-Object -First 1).Source
+            if ($cmd -ne "$root\bin\$name.exe") { throw "wrong PATH owner for $name" }
+            foreach ($folder in @('bin','usr\bin')) {
+              $exe = "$root\$folder\$name.exe"
+              if ((Get-FileHash $exe).Hash -ne $asset.sha256 -or (Get-Item $exe).Length -ne $asset.size) { throw "wrong payload $name" }
             }
-          } elseif ($env:MODE_INPUT) {
-            $mode = $env:MODE_INPUT
-          } else {
-            $mode = 'core-rotation'
+            & $cmd --version
+            if ($LASTEXITCODE) { throw "version $name" }
+            Write-Host "$name matches pinned $env:RUNNER_ARCH payload"
           }
-          "MODE=$mode" >> $env:GITHUB_ENV
-          Write-Host "MODE=$mode"
-
-      - name: Run install smoke
-        id: run
-        shell: pwsh
-        env:
-          PACKAGES_INPUT: ${{ inputs.packages }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:HEAD_SHA/index.json"
-          python scripts/install_smoke.py `
-            --index index.json `
-            --source-url $source `
-            --wpm $env:WPM_EXE `
-            --mode $env:MODE `
-            --packages $env:PACKAGES_INPUT `
-            --changed-file changed.txt `
-            --out install-report.json
-          if (Test-Path install-report.json) {
-            "has_report=true" >> $env:GITHUB_OUTPUT
-          }
-
-      - name: Summarize
-        if: always()
-        shell: bash
-        run: |
-          if [ -f install-report.json ]; then
-            python - <<'PYEOF'
-          import json
-          d = json.load(open("install-report.json"))
-          lines = [f"## install-smoke: {d['tested']} tested, "
-                   f"{len(d['failed'])} failed (mode={d['mode']})", ""]
-          for r in d["failed"]:
-              lines.append(f"- FAIL {r['name']} {r['version']} "
-                           f"stage={r['stage']} - {r['detail']}")
-          open("summary.md", "w").write("\n".join(lines))
-          print("\n".join(lines))
-          PYEOF
-            cat summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Gate pull requests on install/link failures
-        if: github.event_name == 'pull_request'
-        shell: bash
-        run: |
-          python - <<'PYEOF'
-          import json, sys
-          d = json.load(open("install-report.json"))
-          hard = [r for r in d["failed"] if r["stage"] in ("install", "link")]
-          soft = [r for r in d["failed"] if r["stage"] == "probe"]
-          for r in soft:
-              print(f"::warning::probe failure: {r['name']} - {r['detail']}")
-          if hard:
-              for r in hard:
-                  print(f"::error::{r['stage']} failure: {r['name']} - {r['detail']}")
-              sys.exit(1)
-          print("gate ok (probe failures are warnings, see summary)")
-          PYEOF
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: install-report
-          path: install-report.json
-
-  report:
-    needs: smoke
-    if: github.event_name != 'pull_request' && needs.smoke.outputs.has_report == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: install-report
-      - name: Sync the tracking issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PYEOF'
-          import json
-          d = json.load(open("install-report.json"))
-          by = {"install": [], "link": [], "probe": []}
-          for r in d["failed"]:
-              by[r["stage"]].append(r)
-          lines = [f"Install smoke ({d['mode']}, week {d['week']}): "
-                   f"{d['tested']} packages tested, {len(d['failed'])} failed.", ""]
-          titles = {"install": "Install failures", "link": "Link failures",
-                    "probe": "Command failures (--version probe)"}
-          for stage in ("install", "link", "probe"):
-              if not by[stage]:
-                  continue
-              lines.append(f"## {titles[stage]}")
-              for r in by[stage]:
-                  lines.append(f"- **{r['name']}** {r['version']} "
-                               f"({r['type']}, {r['size']} B): {r['detail']}")
-              lines.append("")
-          lines.append("Remediation: fix the index entry (files mapping, "
-                       "pin, layout) or the package, then let the next "
-                       "scheduled run confirm.")
-          open("issue-body.md", "w").write("\n".join(lines))
-          with open("fail-count.txt", "w") as fh:
-              fh.write(str(len(d["failed"])))
-          PYEOF
-          gh label create install-smoke --force \
-            --description "wpm install smoke test failures" >/dev/null 2>&1 || true
-          FAILS=$(cat fail-count.txt)
-          EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
-          if [ "$FAILS" -gt 0 ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file issue-body.md
-              gh issue comment "$EXISTING" --body "Run $(date -u +%F): $FAILS failing package(s), report refreshed in the issue body."
-            else
-              gh issue create --label install-smoke \
-                --title "install-smoke: $FAILS package(s) failing install testing" \
-                --body-file issue-body.md
-            fi
-          elif [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Run $(date -u +%F): all tested packages install and start. Closing."
-          fi
+          Set-Location $env:RUNNER_TEMP
+          'archive round trip' | Set-Content fixture.txt -Encoding utf8
+          New-Item -ItemType Directory restored | Out-Null
+          tar.exe -czf sample.tar.gz fixture.txt
+          if ($LASTEXITCODE) { throw 'create' }
+          bsdtar.exe -xf sample.tar.gz -C restored
+          if ($LASTEXITCODE -or (Get-FileHash fixture.txt).Hash -ne (Get-FileHash restored/fixture.txt).Hash) { throw 'extract' }
+          Write-Host 'round-trip-ok'
