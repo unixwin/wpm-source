@@ -1000,7 +1000,7 @@
     },
     {
       "name": "curl",
-      "version": "8.21.0_7",
+      "version": "8.24.0_4",
       "description": "Official curl for Windows command-line client for transferring data with URLs.",
       "kind": "external",
       "category": "network",
@@ -1011,46 +1011,38 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8629814,
-          "sha256": "e469dcdb219d0eca9236b01c7e4bb34fe04af3d4036d350829178dc60f241ae4",
+          "size": 8804067,
+          "sha256": "0dde57adcdb805c3eb0a1200d944527c19c16bddc84c5465ce3efdad7b4e4064",
           "urls": [
-            "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64-mingw.zip"
+            "https://curl.se/windows/dl-8.24.0_4/curl-8.24.0_4-win64-mingw.zip"
           ],
           "files": [
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl.exe",
+              "from": "curl-8.24.0_4-win64-mingw/bin/curl.exe",
               "to": "curl.exe"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/libcurl-x64.dll",
+              "from": "curl-8.24.0_4-win64-mingw/bin/libcurl-x64.dll",
               "to": "libcurl-x64.dll"
-            },
-            {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl-ca-bundle.crt",
-              "to": "curl-ca-bundle.crt"
             }
           ],
           "layout": "shim"
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "ac666fcb35cd359056823b105d71f4ec59c1226a8b5642a85439810eba1a4d4b",
+          "sha256": "9dd5a3caeb2cebcd59163bb2d9e485861abf11e78b9900ac853a23d30072cb6a",
           "urls": [
-            "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64a-mingw.zip"
+            "https://curl.se/windows/dl-8.24.0_4/curl-8.24.0_4-win64a-mingw.zip"
           ],
-          "size": 8375423,
+          "size": 8611736,
           "files": [
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl.exe",
+              "from": "curl-8.24.0_4-win64a-mingw/bin/curl.exe",
               "to": "curl.exe"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/libcurl-arm64.dll",
-              "to": "libcurl-x64.dll"
-            },
-            {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl-ca-bundle.crt",
-              "to": "curl-ca-bundle.crt"
+              "from": "curl-8.24.0_4-win64a-mingw/bin/libcurl-arm64.dll",
+              "to": "libcurl-arm64.dll"
             }
           ],
           "layout": "shim"
@@ -5025,19 +5017,19 @@
           "type": "zip",
           "sha256": "db580001caa24ac104c8cb856cd113a87b0a443f7bdf47d8c12b1d740584a2ec",
           "urls": [
-            "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-8.1.2-essentials_build.zip"
+            "https://github.com/GyanD/codexffmpeg/releases/download/8.1.2/ffmpeg-8.1.2-essentials_build.zip"
           ],
           "files": [
             {
-              "from": "ffmpeg.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffmpeg.exe",
               "to": "ffmpeg.exe"
             },
             {
-              "from": "ffprobe.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffprobe.exe",
               "to": "ffprobe.exe"
             },
             {
-              "from": "ffplay.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffplay.exe",
               "to": "ffplay.exe"
             }
           ],
@@ -5046,7 +5038,7 @@
       },
       "update": {
         "mode": "manual",
-        "reason": "gyan.dev upstream is unstable (wpm-source #131); wait for upstream recovery"
+        "reason": "Gyan.dev essentials build uses versioned archive paths; verify the release asset and file mappings together"
       }
     },
     {

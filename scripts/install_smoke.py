@@ -154,7 +154,9 @@ def test_package(wpm, source_url, work, name, pkg, keep_roots):
         for cmd in commands:
             link = os.path.join(root, "bin", cmd + ".exe")
             probe = None
-            for form in PROBE_FORMS:
+            # FFmpeg tools use a single dash for version output.
+            forms = (("-version",),) if name == "ffmpeg" else PROBE_FORMS
+            for form in forms:
                 rc, out = run([link, *form], PROBE_TIMEOUT, env=env)
                 first = next((ln.strip() for ln in out.splitlines()
                               if ln.strip()), "")
