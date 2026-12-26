@@ -4,25 +4,30 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        scenario: [git, draft]
+        include:
+          - runner: windows-latest
+            arch: x64
+          - runner: windows-11-arm
+            arch: arm64
     steps:
       - uses: actions/checkout@v4
 
       - name: Bootstrap wpm from the index under test
         shell: pwsh
         run: |
+          if ($env:RUNNER_ARCH -ne "${{ matrix.arch }}") { throw "wrong runner" }
           $idx = Get-Content index.json -Raw | ConvertFrom-Json
           $pkg = $idx.packages | Where-Object { $_.name -eq 'winuxcmd' }
-          $url = $pkg.artifacts.'windows-x64'.urls[0]
+          $url = $pkg.artifacts.'windows-${{ matrix.arch }}'.urls[0]
           $zip = Join-Path $env:RUNNER_TEMP 'winuxcmd.zip'
           $dir = Join-Path $env:RUNNER_TEMP 'winuxcmd'
           Invoke-WebRequest -Uri $url -OutFile $zip
-          $a = $pkg.artifacts.'windows-x64'
+          $a = $pkg.artifacts.'windows-${{ matrix.arch }}'
           if ((Get-FileHash $zip).Hash -ne $a.sha256 -or (Get-Item $zip).Length -ne $a.size) { throw "bootstrap mismatch" }
           Expand-Archive $zip -DestinationPath $dir -Force
           $exe = Get-ChildItem $dir -Recurse -Filter 'winuxcmd.exe' |
@@ -34,51 +39,52 @@ jobs:
           & (Join-Path $boot 'wpm.exe') --version
           "WPM_EXE=$(Join-Path $boot 'wpm.exe')" >> $env:GITHUB_ENV
 
-      - name: Exercise isolated wpm entry points
+      - name: Verify in-place Rust upgrade or native ARM64 curl
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:GITHUB_SHA/index.json"
-          $main = "https://raw.githubusercontent.com/unixwin/wpm-source/e991c4e75e1dc91accc46b5c1c1db798193240b9/index.json"
+          $root = Join-Path $env:RUNNER_TEMP "wpm-check"
+          $repo = "https://raw.githubusercontent.com/unixwin/wpm-source"
+          $base = "e991c4e75e1dc91accc46b5c1c1db798193240b9"
+          $curl = "2e0191a1e6ec5eb6233f5908d535d94ac8899e20"
+          function Invoke-WpmCheck {
+            & $env:WPM_EXE -r $root @args
+            if ($LASTEXITCODE) { throw "wpm $args failed ($LASTEXITCODE)" }
+          }
+          if ($env:RUNNER_ARCH -eq "ARM64") {
+            Invoke-WpmCheck source add candidate "$repo/$curl/index.json"
+            Invoke-WpmCheck -s candidate install winuxcmd -y --no-path
+            Invoke-WpmCheck -s candidate install curl -y --no-path
+            $bytes = [IO.File]::ReadAllBytes("$root\opt\curl\curl.exe")
+            $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes,60)+4)
+            if ($machine -ne 0xaa64) { throw "wrong curl machine $machine" }
+            $info = & "$root\bin\curl.exe" --version
+            $info[0]
+            if ($LASTEXITCODE -or $info[0] -notmatch '^curl 8\.24\.0 ') { throw "curl failed" }
+            & "$root\bin\curl.exe" -fsS https://curl.se/windows/ -o NUL
+            if ($LASTEXITCODE) { throw "HTTPS failed" }
+            Write-Host 'arm64-curl-ok'
+            exit 0
+          }
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
           & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-          foreach ($case in @("${{ matrix.scenario }}")) {
-            $root = Join-Path $env:RUNNER_TEMP $case
-            $url = if ($case -eq "fixed") { $source } elseif ($case -eq "draft") { "https://raw.githubusercontent.com/unixwin/wpm-source/8bcd25cb1160b0c4b091caf247a0f2fbaf134d8f/index.json" } else { $main }
-            $pkg = if ($case -eq "git") { "git" } else { "rust" }
-            & $env:WPM_EXE -r $root source add smoke $url
-            if ($LASTEXITCODE) { throw "source" }
-            foreach ($name in @("winuxcmd", $pkg)) {
-              & $env:WPM_EXE -r $root -s smoke install $name -y --no-path
-              if ($LASTEXITCODE) { throw "install $name" }
+          Invoke-WpmCheck source add baseline "$repo/$base/index.json"
+          Invoke-WpmCheck -s baseline install winuxcmd -y --no-path
+          Invoke-WpmCheck -s baseline install rust -y --no-path
+          Invoke-WpmCheck source add candidate "$repo/$env:GITHUB_SHA/index.json"
+          Invoke-WpmCheck -s candidate update rust -y --no-path
+          $env:PATH = "$root\bin;$root\usr\bin;$env:PATH"
+          $failed = @()
+          foreach ($dir in @("bin","usr\bin")) {
+            foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
+              & "$root\$dir\$tool.exe" --version
+              Write-Host "$dir $tool exit=$LASTEXITCODE"
+              if ($LASTEXITCODE) { $failed += "$dir/$tool" }
             }
-            $saved = $env:PATH
-            $env:PATH = "$root\bin;$root\usr\bin;$saved"
-            if ($pkg -eq "git") {
-              $git = "$root\bin\git.exe"
-              & $git --version
-              & $git --exec-path
-              & $git init "$root\test"
-              if ($LASTEXITCODE) { throw "init" }
-              & $git ls-remote https://github.com/unixwin/wpm-source.git HEAD
-              if ($LASTEXITCODE) { throw "https" }
-              & $git clone --depth 1 https://github.com/unixwin/wpm-source.git "$root\clone"
-              if ($LASTEXITCODE -or !(Test-Path "$root\clone\index.json")) { throw "clone" }
-              & $git -C "$root\clone" rev-parse HEAD
-            } else {
-              foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
-                & "$root\bin\$tool.exe" --version
-                Write-Host "$case $tool exit=$LASTEXITCODE"
-                if ($case -eq "fixed" -and $LASTEXITCODE) { throw $tool }
-              }
-              if ($case -eq "fixed") {
-                'fn main(){println!("entry-ok");}' | Set-Content hello.rs
-                & "$root\bin\rustc.exe" hello.rs
-                if ($LASTEXITCODE) { throw "compile" }
-                .\hello.exe
-                if ($LASTEXITCODE) { throw "execution" }
-              }
-            }
-            $env:PATH = $saved
           }
-          exit 0
+          if ($failed.Count) { throw "failed after update $failed" }
+          'fn main(){println!("upgrade-ok");}' | Set-Content hello.rs
+          & "$root\bin\rustc.exe" hello.rs
+          if ($LASTEXITCODE) { throw "compile" }
+          .\hello.exe
+          if ($LASTEXITCODE) { throw "execution" }
