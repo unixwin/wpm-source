@@ -6109,7 +6109,7 @@
     },
     {
       "name": "xz",
-      "version": "5.8.3",
+      "version": "5.8.5",
       "description": "XZ and LZMA compression and decompression tools.",
       "kind": "external",
       "license": "0BSD",
@@ -6120,9 +6120,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8d0048ee51177b11ef1613959c2a268c951f4e7f6fb3706e681e00e34bb6d5e3",
+          "sha256": "af1b1e7a2fab7bece9ea8d3d65e8d944de572db079253ed0ce356fa95b2e4264",
           "urls": [
-            "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3-windows.zip"
+            "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5-windows.zip"
           ],
           "files": [
             {
@@ -6146,7 +6146,7 @@
               "to": "liblzma.dll"
             }
           ],
-          "size": 1090907,
+          "size": 1103678,
           "layout": "shim"
         }
       },
