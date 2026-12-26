@@ -1823,7 +1823,7 @@
     },
     {
       "name": "gdu",
-      "version": "5.37.0",
+      "version": "6.0.0",
       "description": "Fast disk usage analyzer with interactive and non-interactive modes.",
       "kind": "external",
       "category": "filesystem",
@@ -1834,14 +1834,14 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8680872,
-          "sha256": "c8eebbad26799d5d0bd55b740e1acf0353c8889be4dccd98bc3aeac73660eee3",
+          "size": 8135421,
+          "sha256": "832cf6301fd61fdfabdb363c44bc6c4abd18f44d1a333c9e7620bfe459a79eb5",
           "urls": [
-            "https://github.com/dundee/gdu/releases/download/v5.37.0/gdu_windows_amd64.exe.zip"
+            "https://github.com/dundee/gdu/releases/download/v6.0.0/gdu_windows_amd64.exe.zip"
           ],
           "files": [
             {
-              "from": "gdu.exe",
+              "from": "gdu_windows_amd64.exe",
               "to": "gdu.exe"
             }
           ]
@@ -4107,7 +4107,7 @@
     },
     {
       "name": "hurl",
-      "version": "8.0.1",
+      "version": "8.1.0",
       "description": "Run and test HTTP requests with plain text files.",
       "kind": "external",
       "category": "network",
@@ -4119,10 +4119,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 4728872,
-          "sha256": "2bb8c64ea3dbde464b92432cedd48aaa0fafdff4a39cb9c05c271c306bc8f124",
+          "size": 5039487,
+          "sha256": "dd4eb70d966f37f872d5df9be3926ea18d97e9a93f216cd0875bf0db447d7798",
           "urls": [
-            "https://github.com/Orange-OpenSource/hurl/releases/download/8.0.1/hurl-8.0.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -4132,8 +4132,29 @@
             {
               "from": "hurlfmt.exe",
               "to": "hurlfmt.exe"
+            },
+            {
+              "from": "iconv-2.dll",
+              "to": "iconv-2.dll"
+            },
+            {
+              "from": "libcurl.dll",
+              "to": "libcurl.dll"
+            },
+            {
+              "from": "libxml2.dll",
+              "to": "libxml2.dll"
+            },
+            {
+              "from": "nghttp2.dll",
+              "to": "nghttp2.dll"
+            },
+            {
+              "from": "z.dll",
+              "to": "z.dll"
             }
-          ]
+          ],
+          "layout": "shim"
         }
       },
       "update": {
@@ -4699,7 +4720,7 @@
     },
     {
       "name": "restic",
-      "version": "0.19.1",
+      "version": "0.20.0",
       "description": "Fast encrypted backup tool.",
       "kind": "external",
       "category": "backup",
@@ -4710,17 +4731,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "da948ad707ed690426473aaba2046cd61f8f90f6f0e7dab6be0d5796531de67d",
+          "sha256": "bba9061c3dce081701ab353ec8cb73a78be73b71a538aad560f2d1067602b7fe",
           "urls": [
-            "https://github.com/restic/restic/releases/download/v0.19.1/restic_0.19.1_windows_amd64.zip"
+            "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_windows_amd64.zip"
           ],
           "files": [
             {
-              "from": "restic_0.19.1_windows_amd64.exe",
+              "from": "restic_0.20.0_windows_amd64.exe",
               "to": "restic.exe"
             }
           ],
-          "size": 11237567
+          "size": 13944434
         }
       },
       "update": {
@@ -6935,7 +6956,7 @@
     },
     {
       "name": "iperf3",
-      "version": "3.21",
+      "version": "3.22.2",
       "description": "Network bandwidth measurement tool for TCP, UDP and SCTP.",
       "kind": "external",
       "category": "network",
@@ -6946,17 +6967,22 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9b73b7e0e0326347b5f4ac4f6a1fc34fe60a5966e5fd172c7bfcd0e1cc93e709",
+          "sha256": "9f72d0526ce9c8768a3ec5b3fc2e6ed4ec2a45412c5522a9e267941d429c25af",
           "urls": [
-            "https://github.com/ar51an/iperf3-win-builds/releases/download/3.21/iperf-3.21-win64.zip"
+            "https://github.com/ar51an/iperf3-win-builds/releases/download/3.22.2/iperf-3.22.2-win64.zip"
           ],
           "files": [
             {
               "from": "iperf3.exe",
               "to": "iperf3.exe"
+            },
+            {
+              "from": "cygwin1.dll",
+              "to": "cygwin1.dll"
             }
           ],
-          "size": 1184513
+          "size": 1214289,
+          "layout": "shim"
         }
       },
       "update": {
@@ -12087,7 +12113,7 @@
     },
     {
       "name": "etcd",
-      "version": "3.7.1",
+      "version": "3.7.5",
       "description": "Distributed reliable key-value store for the most critical data of a distributed system.",
       "kind": "external",
       "license": "Apache-2.0",
@@ -12099,18 +12125,18 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "228d600d103e0f48715687c768de8dcaeacb19eef2006261160a9a677e36cc59",
+          "sha256": "48c4cf4a13823cef7715c13de14e1709c555476c3eb5d47944fcb942ee926b4b",
           "urls": [
-            "https://github.com/etcd-io/etcd/releases/download/v3.7.1/etcd-v3.7.1-windows-amd64.zip"
+            "https://github.com/etcd-io/etcd/releases/download/v3.7.5/etcd-v3.7.5-windows-amd64.zip"
           ],
           "files": [
             {
-              "from": "etcd-v3.7.1-windows-amd64/",
+              "from": "etcd-v3.7.5-windows-amd64/",
               "to": "./"
             }
           ],
           "layout": "shim",
-          "size": 24404364
+          "size": 24518734
         }
       },
       "category": "data",
