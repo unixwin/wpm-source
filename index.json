@@ -4716,7 +4716,7 @@
           ],
           "files": [
             {
-              "from": "restic_0.19.1_windows_amd64.exe",
+              "from": "restic_0.20.0_windows_amd64.exe",
               "to": "restic.exe"
             }
           ],
