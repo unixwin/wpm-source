@@ -97,3 +97,12 @@ if [[ "$1 $2" == "issue list" ]]; then echo "$ID"; fi
   print(label,'cases',count,'mock closures',closed,'green runs calling gh',green_calls)
   if label=='candidate':assert closed==green_calls==0
 print('PASS')
+
+from red_cases import replay_red
+with tempfile.TemporaryDirectory() as td:
+ root=Path(td)
+ for cmd in ('python','python3','date','cat'):
+  (root/cmd).symlink_to(shutil.which('python3' if cmd=='python' else cmd))
+ (root/'gh').touch(mode=0o700)
+ replay_red(root,candidate,summary,chosen,dict(PATH=td,HOME=td,GH_TOKEN='mock',
+            GH_REPO='offline/fixture',GITHUB_STEP_SUMMARY=td+'/summary'))

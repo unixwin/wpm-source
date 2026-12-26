@@ -1,0 +1,12 @@
+--- a/.github/workflows/install-smoke.yml
++++ b/.github/workflows/install-smoke.yml
+@@ -231,8 +231,7 @@
+               --description "wpm install smoke test failures" >/dev/null 2>&1 || true
+             EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
+             if [ -n "$EXISTING" ]; then
+-              gh issue edit "$EXISTING" --body-file issue-body.md
+-              gh issue comment "$EXISTING" --body "Run $(date -u +%F): $FAILS failing package(s), report refreshed in the issue body."
++              gh issue comment "$EXISTING" --body-file issue-body.md
+             else
+               gh issue create --label install-smoke \
+                 --title "install-smoke: $FAILS package(s) failing install testing" \
