@@ -734,7 +734,7 @@
     },
     {
       "name": "dasel",
-      "version": "3.11.2",
+      "version": "3.12.1",
       "description": "Selector-driven processor for JSON, YAML, TOML, XML and CSV data.",
       "kind": "external",
       "category": "data",
@@ -745,9 +745,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "7f37a5aba88c702884edca3bcf2ad0a67b3f2533cbfbf1f6bc414e25e2fe1d24",
+          "sha256": "29d73c87bec630fe3188309f043e022d3a1dcb5e282609a1f5727b57f36f2c5a",
           "urls": [
-            "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_windows_amd64.exe"
+            "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_windows_amd64.exe"
           ],
           "files": [
             {
@@ -755,7 +755,7 @@
               "to": "dasel.exe"
             }
           ],
-          "size": 10756608
+          "size": 13168128
         }
       },
       "update": {
@@ -3303,7 +3303,7 @@
     },
     {
       "name": "tealdeer",
-      "version": "1.8.1",
+      "version": "1.9.1",
       "description": "Fast tldr client with offline caching.",
       "kind": "external",
       "category": "document",
@@ -3314,9 +3314,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "0fafa28d6503ec2a96efd71c5f1a57c8c547efd72706fd26fc53015415da7eb9",
+          "sha256": "f75a3e4b43e7b03d30bac88eccf928af90b8993cd354fe207aec1c643910736f",
           "urls": [
-            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-windows-x86_64-msvc.exe"
+            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-windows-x86_64-msvc.exe"
           ],
           "files": [
             {
@@ -3324,7 +3324,7 @@
               "to": "tldr.exe"
             }
           ],
-          "size": 3482112
+          "size": 3695104
         }
       },
       "update": {
@@ -3379,7 +3379,7 @@
     },
     {
       "name": "shfmt",
-      "version": "3.13.1",
+      "version": "3.15.0",
       "description": "Shell parser and formatter.",
       "kind": "external",
       "category": "developer",
@@ -3390,9 +3390,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "60cd368533d0ad73fa86d93d5bbf95ef40587245ce684ed138c1b31557b5fe97",
+          "sha256": "78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5",
           "urls": [
-            "https://github.com/mvdan/sh/releases/download/v3.13.1/shfmt_v3.13.1_windows_amd64.exe"
+            "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
           ],
           "files": [
             {
@@ -3400,7 +3400,7 @@
               "to": "shfmt.exe"
             }
           ],
-          "size": 3323904
+          "size": 3917824
         }
       },
       "update": {
@@ -3417,7 +3417,7 @@
     },
     {
       "name": "hadolint",
-      "version": "2.15.1",
+      "version": "2.17.0",
       "description": "Dockerfile linter.",
       "kind": "external",
       "category": "developer",
@@ -3428,9 +3428,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a",
+          "sha256": "c091485e4f0aff4756fb55162f47de3188e052f80dcc2faf01b456ab3bd0795a",
           "urls": [
-            "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe"
+            "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-windows-x86_64.exe"
           ],
           "files": [
             {
@@ -3438,7 +3438,7 @@
               "to": "hadolint.exe"
             }
           ],
-          "size": 85316096
+          "size": 79853056
         }
       },
       "update": {
@@ -6702,7 +6702,7 @@
     },
     {
       "name": "dbmate",
-      "version": "2.35.0",
+      "version": "2.39.0",
       "description": "Lightweight, framework-agnostic database migration tool.",
       "kind": "external",
       "category": "data",
@@ -6713,9 +6713,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "51e1387015305614ca5b87ee0dbf30ce6f9b75ac058155cfaebb99a30ecc46b1",
+          "sha256": "749b5263f0abd2c7767413890f58c1712ab450558fd8c09a9f9f4affb958398a",
           "urls": [
-            "https://github.com/amacneil/dbmate/releases/download/v2.35.0/dbmate-windows-amd64.exe"
+            "https://github.com/amacneil/dbmate/releases/download/v2.39.0/dbmate-windows-amd64.exe"
           ],
           "files": [
             {
@@ -6723,7 +6723,7 @@
               "to": "dbmate.exe"
             }
           ],
-          "size": 34268672
+          "size": 34376704
         }
       },
       "update": {
@@ -7014,7 +7014,7 @@
     },
     {
       "name": "fx",
-      "version": "39.2.0",
+      "version": "40.0.2",
       "description": "Terminal JSON viewer with interactive navigation and filtering.",
       "kind": "external",
       "category": "data",
@@ -7025,9 +7025,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "00fbddd7bd67f747a51aecc0a5bafcc695a21dfae7b912684510722c8e2d6d22",
+          "sha256": "9bd2715d51cbbb478720f060a04fc0501ca5a66e24782652ff423aa86735fe06",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_amd64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_amd64.exe"
           ],
           "files": [
             {
@@ -7035,13 +7035,13 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18734592
+          "size": 22725632
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "10d4e3ab80b2d28ee9335979384192fb643bf1e868e3f0c29e59f77dd5ae4766",
+          "sha256": "43f0b5d98fe78843734d483c0f604953a22616e021530540a4ca2925be933c40",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_arm64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_arm64.exe"
           ],
           "files": [
             {
@@ -7049,7 +7049,7 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18041856
+          "size": 21158912
         }
       },
       "update": {
@@ -10890,7 +10890,7 @@
     },
     {
       "name": "gofumpt",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Stricter Go code formatter — superset of gofmt.",
       "kind": "external",
       "category": "developer",
@@ -10901,9 +10901,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "e7ae4253344a600f1116e4b5c7d0d0fcc108abbbf383c3d786a530077b4d4622",
+          "sha256": "66bd679908b64864fc85417e7ea01148774b477364b9a02ab1c194333a55c997",
           "urls": [
-            "https://github.com/mvdan/gofumpt/releases/download/v0.11.0/gofumpt_v0.11.0_windows_amd64.exe"
+            "https://github.com/mvdan/gofumpt/releases/download/v0.12.0/gofumpt_v0.12.0_windows_amd64.exe"
           ],
           "files": [
             {
@@ -10911,7 +10911,7 @@
               "to": "gofumpt.exe"
             }
           ],
-          "size": 3407360
+          "size": 3425792
         }
       },
       "update": {
@@ -10981,7 +10981,7 @@
     },
     {
       "name": "logdy",
-      "version": "0.17.1",
+      "version": "0.20.2",
       "description": "Real-time log viewer with web UI — tail logs with live filtering.",
       "kind": "external",
       "category": "monitoring",
@@ -10992,9 +10992,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "13edbec7cb479b21bc20e7198de2711166247e1cf508f749f325e6d11ed73a0f",
+          "sha256": "20842798513aff1f30e45d4380514a4c0eebfb22f55f3dc15473a4d5857386c7",
           "urls": [
-            "https://github.com/logdyhq/logdy-core/releases/download/v0.17.1/logdy_windows_amd64.exe"
+            "https://github.com/logdyhq/logdy-core/releases/download/v0.20.2/logdy_windows_amd64.exe"
           ],
           "files": [
             {
@@ -11002,7 +11002,7 @@
               "to": "logdy.exe"
             }
           ],
-          "size": 45358592
+          "size": 62917120
         }
       },
       "update": {
@@ -11674,7 +11674,7 @@
     },
     {
       "name": "tabiew",
-      "version": "0.14.2",
+      "version": "0.16.0",
       "description": "Lightweight TSV/CSV viewer with keyboard navigation.",
       "kind": "external",
       "category": "data",
@@ -11685,9 +11685,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "3780efdb8848de54bc9cb5b2f81865f414d873938d3ebb929602eff8aed28ea9",
+          "sha256": "1b6d6db9f0a6befa3a785fa1d01b44fe00f2c3c15f7eb6c17916ba8721f4f172",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-x86_64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-x86_64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11695,13 +11695,13 @@
               "to": "tw.exe"
             }
           ],
-          "size": 67956736
+          "size": 69689856
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "5ddd34b02af63f0bceee7f353779580d06ca123b4ec23301864a0e3bc302cc31",
+          "sha256": "be88ea10b14826dce409cb32a3c68acf628d5b7d6da055de12cf4c1d04f59f90",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-aarch64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-aarch64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11709,7 +11709,7 @@
               "to": "tw.exe"
             }
           ],
-          "size": 57534976
+          "size": 59223552
         }
       },
       "update": {
