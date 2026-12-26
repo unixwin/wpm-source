@@ -4098,7 +4098,7 @@
     },
     {
       "name": "websocat",
-      "version": "1.14.1",
+      "version": "1.14.2",
       "description": "Command-line WebSocket client and relay for shell pipelines.",
       "kind": "external",
       "category": "network",
@@ -4109,10 +4109,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 1929728,
-          "sha256": "284339b5b86f2b11496137d97b6705bb2ef27e64f21527c1ba240bdb6177ba3b",
+          "size": 1950720,
+          "sha256": "90797ce63356c5d2acb2e295c62642d8d28e86dd12908eaa5c3d254370036acd",
           "urls": [
-            "https://github.com/vi/websocat/releases/download/v1.14.1/websocat.x86_64-pc-windows-gnu.exe"
+            "https://github.com/vi/websocat/releases/download/v1.14.2/websocat.x86_64-pc-windows-gnu.exe"
           ],
           "files": [
             {
