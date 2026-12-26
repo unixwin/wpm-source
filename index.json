@@ -218,6 +218,10 @@
               "to": "bin/rustfmt.exe"
             },
             {
+              "from": "bin/std-44a584f44bc3dd65.dll",
+              "to": "bin/std-44a584f44bc3dd65.dll"
+            },
+            {
               "from": "lib/",
               "to": "lib/"
             },

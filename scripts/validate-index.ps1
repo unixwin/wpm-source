@@ -169,8 +169,12 @@ foreach ($pkg in $packages) {
   }
 
   $artifactProps = @()
-  if ($pkg.PSObject.Properties.Name -contains "artifacts" -and $pkg.artifacts) {
-    $artifactProps = @($pkg.artifacts.PSObject.Properties)
+  # alias (git) and bundle (build-base) entries carry no artifacts; strict
+  # mode raises on plain property access when the key is absent.
+  if ($pkg.PSObject.Properties.Name -contains "artifacts") {
+    if ($pkg.artifacts) {
+      $artifactProps = @($pkg.artifacts.PSObject.Properties)
+    }
   }
 
   if ($artifactProps.Count -eq 0) {
