@@ -3744,7 +3744,7 @@
     {
       "name": "cmake",
       "version": "4.4.2-unixwin1",
-      "description": "Portable CMake build-system command-line tools without compilers or global setup. Layout is shim (as go/node/python/llvm/neovim already are): the tree lands in opt\\cmake\\ and cmake/ctest/cpack are usr\\bin forwarders, so the payload no longer drops bin\\ and share\\ into the installation root - a PATH directory that is not a private place. The old flat mapping also made every install fail with \"destinations exist but are not wpm-managed\" (its only destination was the root itself, which always exists); a flat install can be replaced once with `wpm install cmake --force`.",
+      "description": "Portable CMake, CTest and CPack command-line tools. Both bin and usr/bin entries resolve the versioned module tree relative to the executable. Does not include the GUI or a compiler.",
       "kind": "external",
       "category": "developer",
       "license": "BSD-3-Clause",
@@ -3758,29 +3758,61 @@
           "type": "zip",
           "size": 54405968,
           "sha256": "e8139d85b3813bc38833142ae1940472e9a587e9b5d2718ac1804c60f4e57a64",
-          "layout": "shim",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-x86_64.zip"
           ],
           "files": [
             {
-              "from": "cmake-4.4.2-windows-x86_64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-x86_64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         },
         "windows-arm64": {
           "type": "zip",
           "sha256": "8502cf1c5b1984e439d13df154c3c28d080d706efd52db4de1bb3cc7022db521",
-          "layout": "shim",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-arm64.zip"
           ],
           "size": 52560254,
           "files": [
             {
-              "from": "cmake-4.4.2-windows-arm64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-arm64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         }

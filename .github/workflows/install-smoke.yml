@@ -42,13 +42,18 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $root = Join-Path $env:RUNNER_TEMP 'build-root'
-          $source = 'https://raw.githubusercontent.com/unixwin/wpm-source/0003b785269ad74d2ccd1d0149b378793aeb764b/index.json'
+          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:GITHUB_SHA/index.json"
           function Invoke-WpmCheck {
             & $env:WPM_EXE -r $root @args
             if ($LASTEXITCODE) { throw "wpm $args failed" }
           }
           Invoke-WpmCheck source add pinned $source
           Invoke-WpmCheck -s pinned install winuxcmd -y --no-path
+          Invoke-WpmCheck links rebuild --no-path
+          $env:PATH = "$root\bin;$root\usr\bin;$env:SystemRoot\System32;$env:SystemRoot"
+          $lsBefore = (Get-Command ls.exe -CommandType Application | Select-Object -First 1).Source
+          $core = (Get-FileHash "$root\usr\bin\winuxcmd.exe").Hash
+          if ((Get-FileHash $lsBefore).Hash -ne $core) { throw 'ls not core' }
           Invoke-WpmCheck -s pinned install build-base -y --no-path
           $idx = Get-Content index.json -Raw | ConvertFrom-Json
           $members = ($idx.packages | Where-Object name -eq 'build-base').installs
@@ -70,7 +75,12 @@ jobs:
             if ($LASTEXITCODE) { throw "$name failed" }
             $out[0]
           }
-          if ((Get-Command ls.exe -CommandType Application | Select-Object -First 1).Source -ne "$root\bin\ls.exe") { throw 'ls displaced' }
+          if ((Get-Command ls.exe -CommandType Application | Select-Object -First 1).Source -ne $lsBefore -or (Get-FileHash $lsBefore).Hash -ne $core) { throw 'ls displaced' }
+          foreach ($dir in @("bin","usr\bin")) {
+            $report = & "$root\$dir\cmake.exe" --system-information 2>&1
+            if ($LASTEXITCODE -or "$report" -match 'Could not find CMAKE_ROOT') { throw "invalid $dir CMake root" }
+            $report | Select-String '^CMAKE_ROOT ' | Select-Object -First 1
+          }
           New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\probe" | Out-Null
           Set-Location "$env:RUNNER_TEMP\probe"
           '#include <stdio.h>', 'int main(void){ puts("build-base-ok"); return 0; }' | Set-Content hello.c -Encoding ascii
