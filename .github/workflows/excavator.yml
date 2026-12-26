@@ -97,7 +97,7 @@ jobs:
           import json
           r = json.load(open("excavator-check.json"))
           names = [u["name"] for u in r["updates"]]
-          open("outdated.txt", "w").write("\n".join(names))
+          open("outdated.txt", "w").writelines(f"{name}\n" for name in names)
           print(f"{len(names)} outdated: {names}")
           PYEOF
 

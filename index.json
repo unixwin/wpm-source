@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "official",
-  "version": "official-2026.12.18",
-  "updated": "2026-12-18",
+  "version": "official-2026.12.25",
+  "updated": "2026-12-25",
   "sources": [
     {
       "name": "official-github-raw",
@@ -168,7 +168,7 @@
     },
     {
       "name": "rust",
-      "version": "1.98.1",
+      "version": "1.98.1-unixwin1",
       "description": "Relocatable Rust MSVC toolchain with cargo, rustfmt, and clippy.",
       "kind": "external",
       "category": "toolchain",
@@ -189,8 +189,56 @@
           ],
           "files": [
             {
-              "from": "bin/",
-              "to": "bin/"
+              "from": "bin/cargo-clippy.exe",
+              "to": "bin/cargo-clippy.exe"
+            },
+            {
+              "from": "bin/cargo-fmt.exe",
+              "to": "bin/cargo-fmt.exe"
+            },
+            {
+              "from": "bin/cargo.exe",
+              "to": "bin/cargo.exe"
+            },
+            {
+              "from": "bin/clippy-driver.exe",
+              "to": "bin/clippy-driver.exe"
+            },
+            {
+              "from": "bin/rust-gdb",
+              "to": "bin/rust-gdb"
+            },
+            {
+              "from": "bin/rust-gdbgui",
+              "to": "bin/rust-gdbgui"
+            },
+            {
+              "from": "bin/rust-lldb",
+              "to": "bin/rust-lldb"
+            },
+            {
+              "from": "bin/rust-windbg.cmd",
+              "to": "bin/rust-windbg.cmd"
+            },
+            {
+              "from": "bin/rustc.exe",
+              "to": "bin/rustc.exe"
+            },
+            {
+              "from": "bin/rustc_driver-573e106f78c6e3e0.dll",
+              "to": "bin/rustc_driver-573e106f78c6e3e0.dll"
+            },
+            {
+              "from": "bin/rustdoc.exe",
+              "to": "bin/rustdoc.exe"
+            },
+            {
+              "from": "bin/rustfmt.exe",
+              "to": "bin/rustfmt.exe"
+            },
+            {
+              "from": "bin/std-44a584f44bc3dd65.dll",
+              "to": "bin/std-44a584f44bc3dd65.dll"
             },
             {
               "from": "lib/",
@@ -199,22 +247,6 @@
             {
               "from": "etc/",
               "to": "etc/"
-            },
-            {
-              "from": "bin/rustc.exe",
-              "to": "rustc.exe"
-            },
-            {
-              "from": "bin/cargo.exe",
-              "to": "cargo.exe"
-            },
-            {
-              "from": "bin/rustfmt.exe",
-              "to": "rustfmt.exe"
-            },
-            {
-              "from": "bin/clippy-driver.exe",
-              "to": "clippy-driver.exe"
             }
           ],
           "layout": "shim",
@@ -228,7 +260,7 @@
     },
     {
       "name": "winuxcmd",
-      "version": "1.2.9",
+      "version": "1.2.10",
       "description": "WinuxCmd core command set",
       "kind": "external",
       "license": "MIT",
@@ -238,9 +270,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "adb1d1eda024ef6bc2ff5e580eb8ea560b386de7acd6067862dff358816cf945",
+          "sha256": "8a55050e92652d0d3c0731fc2aefeeed33023dcf3c7b633330c269a1dfbedf81",
           "urls": [
-            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.9/WinuxCmd-1.2.9-win-x64.zip"
+            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.10/WinuxCmd-1.2.10-win-x64.zip"
           ],
           "files": [
             {
@@ -252,13 +284,13 @@
               "to": "winuxcmd-shim.exe"
             }
           ],
-          "size": 3844791
+          "size": 3861114
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "4a240d6bf8c6844309ad2593bcc515e7dbdb5f9af0a36647d2c23c17175bfe7f",
+          "sha256": "9671bd8c1e6965c57d1f6142a5c77982e9381a6e6dacd3b2754206d2fff8cba5",
           "urls": [
-            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.9/WinuxCmd-1.2.9-win-arm64.zip"
+            "https://github.com/unixwin/WinuxCmd/releases/download/v1.2.10/WinuxCmd-1.2.10-win-arm64.zip"
           ],
           "files": [
             {
@@ -270,7 +302,7 @@
               "to": "winuxcmd-shim.exe"
             }
           ],
-          "size": 3548718
+          "size": 3570380
         }
       },
       "update": {
@@ -520,7 +552,7 @@
     },
     {
       "name": "parallel",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Native parallel command runner for niubash workflows, installed from rush as a practical parallel.exe provider; not a full GNU Parallel compatibility package.",
       "kind": "external",
       "category": "shell",
@@ -531,9 +563,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "4ed40a085fa19ccdb02af418d639f9ef3dba11289454695aef7609a6431ef07e",
+          "sha256": "4b81911ebf7f4b7343fbe099c2f07947c7e75047342ad8ff207a952c0bb48656",
           "urls": [
-            "https://github.com/shenwei356/rush/releases/download/v0.9.0/rush_windows_amd64.exe.tar.gz"
+            "https://github.com/shenwei356/rush/releases/download/v0.11.1/rush_windows_amd64.exe.tar.gz"
           ],
           "files": [
             {
@@ -541,7 +573,7 @@
               "to": "parallel.exe"
             }
           ],
-          "size": 3692608
+          "size": 4457419
         }
       },
       "update": {
@@ -558,7 +590,7 @@
     },
     {
       "name": "rush",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Cross-platform command-line tool for executing jobs in parallel.",
       "kind": "external",
       "category": "shell",
@@ -569,9 +601,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "4ed40a085fa19ccdb02af418d639f9ef3dba11289454695aef7609a6431ef07e",
+          "sha256": "4b81911ebf7f4b7343fbe099c2f07947c7e75047342ad8ff207a952c0bb48656",
           "urls": [
-            "https://github.com/shenwei356/rush/releases/download/v0.9.0/rush_windows_amd64.exe.tar.gz"
+            "https://github.com/shenwei356/rush/releases/download/v0.11.1/rush_windows_amd64.exe.tar.gz"
           ],
           "files": [
             {
@@ -579,7 +611,7 @@
               "to": "rush.exe"
             }
           ],
-          "size": 3692608
+          "size": 4457419
         }
       },
       "update": {
@@ -702,7 +734,7 @@
     },
     {
       "name": "dasel",
-      "version": "3.11.2",
+      "version": "3.12.1",
       "description": "Selector-driven processor for JSON, YAML, TOML, XML and CSV data.",
       "kind": "external",
       "category": "data",
@@ -713,9 +745,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "7f37a5aba88c702884edca3bcf2ad0a67b3f2533cbfbf1f6bc414e25e2fe1d24",
+          "sha256": "29d73c87bec630fe3188309f043e022d3a1dcb5e282609a1f5727b57f36f2c5a",
           "urls": [
-            "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_windows_amd64.exe"
+            "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_windows_amd64.exe"
           ],
           "files": [
             {
@@ -723,7 +755,7 @@
               "to": "dasel.exe"
             }
           ],
-          "size": 10756608
+          "size": 13168128
         }
       },
       "update": {
@@ -802,7 +834,7 @@
     },
     {
       "name": "miller",
-      "version": "6.21.0",
+      "version": "6.24.0",
       "description": "Name-indexed data processing tool for CSV, TSV, JSON and structured records.",
       "kind": "external",
       "category": "data",
@@ -813,9 +845,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e4730fafce659db22c619c0fde51eba050edc584a0804fd2c8b2883c8f8d8250",
+          "sha256": "c3f4bfc178b0263dc4cdb4d7da1cf605a16e0ee29b4b0efbce4f459101e5d189",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-amd64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -823,13 +855,13 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 6109224
+          "size": 6429768
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "2f50142276a2058d00742335842831c987cb1961390a7ce7084eee2da6e7f7d5",
+          "sha256": "73b141883a936a9b8981e6c0fe5c7713c90bea343078968ca8d8af730897bcc2",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.21.0/miller-6.21.0-windows-arm64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -837,7 +869,7 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 5369064
+          "size": 5598159
         }
       },
       "update": {
@@ -1000,7 +1032,7 @@
     },
     {
       "name": "curl",
-      "version": "8.21.0_7",
+      "version": "8.24.0_4",
       "description": "Official curl for Windows command-line client for transferring data with URLs.",
       "kind": "external",
       "category": "network",
@@ -1011,46 +1043,38 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8629814,
-          "sha256": "e469dcdb219d0eca9236b01c7e4bb34fe04af3d4036d350829178dc60f241ae4",
+          "size": 8804067,
+          "sha256": "0dde57adcdb805c3eb0a1200d944527c19c16bddc84c5465ce3efdad7b4e4064",
           "urls": [
-            "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64-mingw.zip"
+            "https://curl.se/windows/dl-8.24.0_4/curl-8.24.0_4-win64-mingw.zip"
           ],
           "files": [
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl.exe",
+              "from": "curl-8.24.0_4-win64-mingw/bin/curl.exe",
               "to": "curl.exe"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/libcurl-x64.dll",
+              "from": "curl-8.24.0_4-win64-mingw/bin/libcurl-x64.dll",
               "to": "libcurl-x64.dll"
-            },
-            {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl-ca-bundle.crt",
-              "to": "curl-ca-bundle.crt"
             }
           ],
           "layout": "shim"
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "ac666fcb35cd359056823b105d71f4ec59c1226a8b5642a85439810eba1a4d4b",
+          "sha256": "9dd5a3caeb2cebcd59163bb2d9e485861abf11e78b9900ac853a23d30072cb6a",
           "urls": [
-            "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64a-mingw.zip"
+            "https://curl.se/windows/dl-8.24.0_4/curl-8.24.0_4-win64a-mingw.zip"
           ],
-          "size": 8375423,
+          "size": 8611736,
           "files": [
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl.exe",
+              "from": "curl-8.24.0_4-win64a-mingw/bin/curl.exe",
               "to": "curl.exe"
             },
             {
-              "from": "curl-8.21.0_7-win64-mingw/bin/libcurl-arm64.dll",
-              "to": "libcurl-x64.dll"
-            },
-            {
-              "from": "curl-8.21.0_7-win64-mingw/bin/curl-ca-bundle.crt",
-              "to": "curl-ca-bundle.crt"
+              "from": "curl-8.24.0_4-win64a-mingw/bin/libcurl-arm64.dll",
+              "to": "libcurl-arm64.dll"
             }
           ],
           "layout": "shim"
@@ -1253,7 +1277,7 @@
     },
     {
       "name": "fd",
-      "version": "10.4.2",
+      "version": "10.5.2",
       "description": "Fast user-friendly file finder.",
       "kind": "external",
       "category": "search",
@@ -1264,9 +1288,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b2816e506390a89941c63c9187d58a3cc10e9a55f2ef0685f9ea0eccaf7c98c8",
+          "sha256": "7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1274,13 +1298,13 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1525898
+          "size": 1564536
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "4f9110c2d5b33a7f760bfa5510f4c113d828109f7277d421b1053a9943c0fc92",
+          "sha256": "0ee570ad513e6e1909642dbd79bf7177cf3457652e912c27726582c0f49df86e",
           "urls": [
-            "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1288,7 +1312,7 @@
               "to": "fd.exe"
             }
           ],
-          "size": 1370473
+          "size": 1388549
         }
       },
       "update": {
@@ -1306,7 +1330,7 @@
     },
     {
       "name": "fzf",
-      "version": "0.74.2",
+      "version": "0.76.0",
       "description": "Command-line fuzzy finder.",
       "kind": "external",
       "category": "interactive",
@@ -1317,9 +1341,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "a5a3b27dd203469139d10669721952335b9b46f19346e3d1abc102a67ea60804",
+          "sha256": "5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-windows_amd64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
           ],
           "files": [
             {
@@ -1327,13 +1351,13 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 2195038
+          "size": 2620738
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "287075f98e5d0a4dff5bd4e800846cb3b5986b89b2e558b75d21a643a90d13ec",
+          "sha256": "5d72b6b1678d49466dc694ac4f6937bdbf92abbcb6dbc7671c2c93d9ec912ca6",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-windows_arm64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_arm64.zip"
           ],
           "files": [
             {
@@ -1341,7 +1365,7 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 1992662
+          "size": 2369820
         }
       },
       "update": {
@@ -1359,7 +1383,7 @@
     },
     {
       "name": "bat",
-      "version": "0.26.1",
+      "version": "0.27.0",
       "description": "Cat-like file viewer with syntax highlighting.",
       "kind": "external",
       "category": "viewer",
@@ -1370,9 +1394,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f729b4b6f5f28d395c641eacc2e9ff68d0096b85aa0eec344aa62425144b69b",
+          "sha256": "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1380,13 +1404,13 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3613318
+          "size": 4014447
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "af07dd1939e99f7f5892d197fc5653cb8cb6c5999552731135ad156eca7e38a5",
+          "sha256": "6ff99417cb09e0a269eeba854d80972663a9a0aaed29673b47201c142e6774f9",
           "urls": [
-            "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1394,7 +1418,7 @@
               "to": "bat.exe"
             }
           ],
-          "size": 3434291
+          "size": 3828480
         }
       },
       "update": {
@@ -1488,7 +1512,7 @@
     },
     {
       "name": "delta",
-      "version": "0.19.2",
+      "version": "0.25.0",
       "description": "Syntax-highlighting pager for git, diff and grep output.",
       "kind": "external",
       "category": "viewer",
@@ -1499,9 +1523,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "ac8ebb4a9f1cbee8b9ea897ba119808a244181adae6f3bed1f3b6b923c50b557",
+          "sha256": "5f5a533507d1e201eff1653a08201a7abd2b04d7467cbf28531bca7520457dac",
           "urls": [
-            "https://github.com/dandavison/delta/releases/download/0.19.2/delta-0.19.2-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1509,7 +1533,7 @@
               "to": "delta.exe"
             }
           ],
-          "size": 3427675
+          "size": 7970214
         }
       },
       "update": {
@@ -1655,7 +1679,7 @@
     },
     {
       "name": "just",
-      "version": "1.58.0",
+      "version": "1.59.0",
       "description": "Command runner for project recipes.",
       "kind": "external",
       "category": "developer",
@@ -1666,9 +1690,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "759f16fb7aa17c5c8b9594b6d4a8c1a6630dfd042cf2b3ff84841454d3d188dc",
+          "sha256": "9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.58.0/just-1.58.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1676,13 +1700,13 @@
               "to": "just.exe"
             }
           ],
-          "size": 2252404
+          "size": 2292448
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a39ed629eb67678976c811a4da46f7985a2c22f4dbabe017b8b2eb5ceb5d01c",
+          "sha256": "a72808bc8f8028c25aaae87cf26405d2bd85d2769a779380b344c69607216971",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.58.0/just-1.58.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1690,7 +1714,7 @@
               "to": "just.exe"
             }
           ],
-          "size": 2053202
+          "size": 2098112
         }
       },
       "update": {
@@ -1928,7 +1952,7 @@
     },
     {
       "name": "bottom",
-      "version": "0.14.9",
+      "version": "0.15.0",
       "description": "Graphical terminal system monitor.",
       "kind": "external",
       "category": "system",
@@ -1939,9 +1963,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "01660721b0fdc72b191f2b27b78dc9a3087aeb7b3fad4a890c53870089d6b500",
+          "sha256": "aeff72e355116516d2583f34348e31f60c5899e394a08eeda79a2bdb361e27bd",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_x86_64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1949,13 +1973,13 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1926802
+          "size": 1931891
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "fabe9fc4850d12917150295900119eaa5455724658d1d709e013cacdc0390349",
+          "sha256": "d59701b6c2791765cf1d88dbd21bfe21215ecde12575a1fd22cebf6560b4e5e1",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_aarch64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1963,7 +1987,7 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1720657
+          "size": 1720113
         }
       },
       "update": {
@@ -2352,7 +2376,7 @@
     },
     {
       "name": "starship",
-      "version": "1.26.0",
+      "version": "1.28.1",
       "description": "Cross-shell prompt renderer.",
       "kind": "external",
       "category": "shell",
@@ -2363,9 +2387,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "690021e22f2bf2c57d5867dc0fababe5e55e714c26942bd909ffddb6c5df42f2",
+          "sha256": "902e7e321b0021e88a27d4faabd0d04798346a18721b857f139ef62e2d532601",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-x86_64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2373,13 +2397,13 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4758038
+          "size": 5464282
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "52e60a2182aed66af225401d8906b2eb8cd2a08d206c7304d503c2cf44345f77",
+          "sha256": "8036aa2d863278520252406757e55966e870b3ee5daf5bfd4b521c78b7d280d1",
           "urls": [
-            "https://github.com/starship/starship/releases/download/v1.26.0/starship-aarch64-pc-windows-msvc.zip"
+            "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -2387,7 +2411,7 @@
               "to": "starship.exe"
             }
           ],
-          "size": 4419491
+          "size": 5021447
         }
       },
       "update": {
@@ -2519,7 +2543,7 @@
     },
     {
       "name": "chezmoi",
-      "version": "2.72.0",
+      "version": "2.75.0",
       "description": "Dotfile manager.",
       "kind": "external",
       "category": "developer",
@@ -2530,9 +2554,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b01b6d449db1e4ca62694482d53ab8395c891cade237c404defc1701ebd2bf66",
+          "sha256": "ff4a64907b5070cc1015e1cd6f038e2b1241a44de9077ec6bf9524504e310870",
           "urls": [
-            "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_windows_amd64.zip"
+            "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -2540,13 +2564,13 @@
               "to": "chezmoi.exe"
             }
           ],
-          "size": 15958350
+          "size": 17096086
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "b5236c1cf266232bbfbca9d7ebf287a2a82c8c578908978ef274b6ed6aa29309",
+          "sha256": "a1d50490f2ca0106679c4bb2edc38eaec14295f87fd9a8b8c8fe930530f35675",
           "urls": [
-            "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_windows_arm64.zip"
+            "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2554,7 +2578,7 @@
               "to": "chezmoi.exe"
             }
           ],
-          "size": 14281351
+          "size": 15205253
         }
       },
       "update": {
@@ -2572,7 +2596,7 @@
     },
     {
       "name": "lazygit",
-      "version": "0.64.0",
+      "version": "0.68.0",
       "description": "Terminal UI for git.",
       "kind": "external",
       "category": "developer",
@@ -2583,9 +2607,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "d8b723dd25e098c4a229e7d9a87ff1c3a5779902ebea242b8678f4ac195c1d90",
+          "sha256": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.64.0/lazygit_0.64.0_windows_x86_64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip"
           ],
           "files": [
             {
@@ -2593,13 +2617,13 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 7172612
+          "size": 8167824
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "c126db1d2e02135307443b60f80c51a1cb30a1852f250e438fcb944866896bbd",
+          "sha256": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.64.0/lazygit_0.64.0_windows_arm64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2607,7 +2631,7 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 6411443
+          "size": 7270710
         }
       },
       "update": {
@@ -2877,7 +2901,7 @@
     },
     {
       "name": "k9s",
-      "version": "0.51.0",
+      "version": "0.60.0",
       "description": "Terminal UI for Kubernetes clusters.",
       "kind": "external",
       "category": "cloud",
@@ -2888,10 +2912,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 42330705,
-          "sha256": "bba299f1877913979831543a008f2e104995d2ea4ac8f23d7f49c0444857d973",
+          "size": 45171931,
+          "sha256": "054cf1ccfb98971d7518ebe35006b1f61cf3e08cab16a7f82ee69d2cff01e226",
           "urls": [
-            "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Windows_amd64.zip"
+            "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Windows_amd64.zip"
           ],
           "files": [
             {
@@ -2902,9 +2926,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a61c11ac1e9c64e02ce852dd43b630abafda8f0a2c5fd46c752a39f0670a0244",
+          "sha256": "da9f2eb499226185d6b65680dcf6cb87b01d777510ac34e555e45727b6a2897f",
           "urls": [
-            "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Windows_arm64.zip"
+            "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -2912,7 +2936,7 @@
               "to": "k9s.exe"
             }
           ],
-          "size": 37580994
+          "size": 40152876
         }
       },
       "update": {
@@ -2930,7 +2954,7 @@
     },
     {
       "name": "stern",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "description": "Multi-pod Kubernetes log tailer.",
       "kind": "external",
       "category": "cloud",
@@ -2941,10 +2965,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 14575823,
-          "sha256": "a7a1a06e16d98ec2b99deb7578bd2c8b95f4e6ba75cc580a30ece98d8a639c32",
+          "size": 15220366,
+          "sha256": "eb2fba5caa9a0f8e4b58045de2ed1efa59d283770607f937aaf50d836bd285ac",
           "urls": [
-            "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_windows_amd64.zip"
+            "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -2955,9 +2979,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6781ba5b44cdef5ab1676f3066f3c0da5f7e8a17d916601a7a02fceb593be15b",
+          "sha256": "15e3195331d22684254dd0ee5db464133cb4acfdffb048222e7621db0402b516",
           "urls": [
-            "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_windows_arm64.zip"
+            "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2965,7 +2989,7 @@
               "to": "stern.exe"
             }
           ],
-          "size": 12687604
+          "size": 13189533
         }
       },
       "update": {
@@ -3021,7 +3045,7 @@
     },
     {
       "name": "opentofu",
-      "version": "1.12.5",
+      "version": "1.13.12",
       "description": "Open-source infrastructure-as-code CLI compatible with Terraform workflows.",
       "kind": "external",
       "category": "cloud",
@@ -3032,10 +3056,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 35446533,
-          "sha256": "465adc4bdf4aa80c650387b7ada2cf750f7908bf1fae7f35b05402c384e79928",
+          "size": 36028397,
+          "sha256": "94cda459f6162a50fe1885dfc56ef38fd5407bccc61eea54bad82259d8397489",
           "urls": [
-            "https://github.com/opentofu/opentofu/releases/download/v1.12.5/tofu_1.12.5_windows_amd64.zip"
+            "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_windows_amd64.zip"
           ],
           "files": [
             {
@@ -3279,7 +3303,7 @@
     },
     {
       "name": "tealdeer",
-      "version": "1.8.1",
+      "version": "1.9.1",
       "description": "Fast tldr client with offline caching.",
       "kind": "external",
       "category": "document",
@@ -3290,9 +3314,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "0fafa28d6503ec2a96efd71c5f1a57c8c547efd72706fd26fc53015415da7eb9",
+          "sha256": "f75a3e4b43e7b03d30bac88eccf928af90b8993cd354fe207aec1c643910736f",
           "urls": [
-            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-windows-x86_64-msvc.exe"
+            "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-windows-x86_64-msvc.exe"
           ],
           "files": [
             {
@@ -3300,7 +3324,7 @@
               "to": "tldr.exe"
             }
           ],
-          "size": 3482112
+          "size": 3695104
         }
       },
       "update": {
@@ -3355,7 +3379,7 @@
     },
     {
       "name": "shfmt",
-      "version": "3.13.1",
+      "version": "3.15.0",
       "description": "Shell parser and formatter.",
       "kind": "external",
       "category": "developer",
@@ -3366,9 +3390,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "60cd368533d0ad73fa86d93d5bbf95ef40587245ce684ed138c1b31557b5fe97",
+          "sha256": "78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5",
           "urls": [
-            "https://github.com/mvdan/sh/releases/download/v3.13.1/shfmt_v3.13.1_windows_amd64.exe"
+            "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
           ],
           "files": [
             {
@@ -3376,7 +3400,7 @@
               "to": "shfmt.exe"
             }
           ],
-          "size": 3323904
+          "size": 3917824
         }
       },
       "update": {
@@ -3393,7 +3417,7 @@
     },
     {
       "name": "hadolint",
-      "version": "2.15.1",
+      "version": "2.17.0",
       "description": "Dockerfile linter.",
       "kind": "external",
       "category": "developer",
@@ -3404,9 +3428,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a",
+          "sha256": "c091485e4f0aff4756fb55162f47de3188e052f80dcc2faf01b456ab3bd0795a",
           "urls": [
-            "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe"
+            "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-windows-x86_64.exe"
           ],
           "files": [
             {
@@ -3414,7 +3438,7 @@
               "to": "hadolint.exe"
             }
           ],
-          "size": 85316096
+          "size": 79853056
         }
       },
       "update": {
@@ -3484,7 +3508,7 @@
     },
     {
       "name": "typos",
-      "version": "1.49.0",
+      "version": "1.53.0",
       "description": "Fast source-code spell checker.",
       "kind": "external",
       "category": "developer",
@@ -3495,10 +3519,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 3217350,
-          "sha256": "06d3a1b71c282e021671070696a72696d5c60ea485b47dc4f8f1fbcf90144d02",
+          "size": 3277960,
+          "sha256": "275d91f4f695cd26a1f296154e4073ff1efbbe7ebbdd6d041ed5cd5dd96ebf1b",
           "urls": [
-            "https://github.com/crate-ci/typos/releases/download/v1.49.0/typos-v1.49.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3613,7 +3637,7 @@
     },
     {
       "name": "dprint",
-      "version": "0.55.2",
+      "version": "0.67.1",
       "description": "Pluggable code formatter for TypeScript, JavaScript, JSON, Markdown and more.",
       "kind": "external",
       "category": "developer",
@@ -3624,10 +3648,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 8769657,
-          "sha256": "12e8c26abc8c436223e70f5a30a2864001c92fa356a859eb93e06b97ab7dbd12",
+          "size": 11783923,
+          "sha256": "4445c286bcd014c72f2798f0a2390063caa6fbb78f49d7e54fa74b8c6f296073",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3638,9 +3662,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "65846975b2a8f4e36982ddff875147157c2c9b04c6eb17134d6655ed51e3a931",
+          "sha256": "7881ab750c12eb436c255a9df83d42335ea7316ac03d8aa9d73e73ff3355c628",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.55.2/dprint-aarch64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3648,7 +3672,7 @@
               "to": "dprint.exe"
             }
           ],
-          "size": 7786640
+          "size": 10484439
         }
       },
       "update": {
@@ -3666,7 +3690,7 @@
     },
     {
       "name": "ruff",
-      "version": "0.16.3",
+      "version": "0.17.8",
       "description": "Fast Python linter and formatter distributed as a standalone binary.",
       "kind": "external",
       "category": "developer",
@@ -3677,10 +3701,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 10562234,
-          "sha256": "f10c709755b393fd9821506b21070bcca969b9966504edd1e490efd08e3662ba",
+          "size": 10436119,
+          "sha256": "ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0",
           "urls": [
-            "https://github.com/astral-sh/ruff/releases/download/0.16.3/ruff-x86_64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3691,9 +3715,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "9a9915c54b27b26c972271fbd603845610bb379a7f29571daf923fd8d2bda33e",
+          "sha256": "fddc23e264ebc264a3cb9bd756de5790aebf207537a21c29b135e8895dedf6b3",
           "urls": [
-            "https://github.com/astral-sh/ruff/releases/download/0.16.3/ruff-aarch64-pc-windows-msvc.zip"
+            "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3701,7 +3725,7 @@
               "to": "ruff.exe"
             }
           ],
-          "size": 10459494
+          "size": 9918919
         }
       },
       "update": {
@@ -3719,8 +3743,8 @@
     },
     {
       "name": "cmake",
-      "version": "4.4.2",
-      "description": "Portable CMake build-system command-line tools without compilers or global setup.",
+      "version": "4.4.2-unixwin1",
+      "description": "Portable CMake, CTest and CPack on PATH. The full distribution, including bin/cmake-gui.exe, cmcldeps, documentation and completions, is under opt/cmake. Both bin and usr/bin CLI entries have a matching module tree. No compiler is included.",
       "kind": "external",
       "category": "developer",
       "license": "BSD-3-Clause",
@@ -3734,27 +3758,93 @@
           "type": "zip",
           "size": 54405968,
           "sha256": "e8139d85b3813bc38833142ae1940472e9a587e9b5d2718ac1804c60f4e57a64",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-x86_64.zip"
           ],
           "files": [
             {
-              "from": "cmake-4.4.2-windows-x86_64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-x86_64/bin/",
+              "to": "opt/cmake/bin/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/doc/",
+              "to": "opt/cmake/doc/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/man/",
+              "to": "opt/cmake/man/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/",
+              "to": "opt/cmake/share/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         },
         "windows-arm64": {
           "type": "zip",
           "sha256": "8502cf1c5b1984e439d13df154c3c28d080d706efd52db4de1bb3cc7022db521",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-arm64.zip"
           ],
           "size": 52560254,
           "files": [
             {
-              "from": "cmake-4.4.2-windows-arm64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-arm64/bin/",
+              "to": "opt/cmake/bin/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/doc/",
+              "to": "opt/cmake/doc/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/man/",
+              "to": "opt/cmake/man/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/",
+              "to": "opt/cmake/share/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         }
@@ -3765,8 +3855,8 @@
         "repo": "Kitware/CMake",
         "tag_template": "v$version",
         "url_templates": {
-          "windows-x64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-x86_64.zip",
-          "windows-arm64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-arm64.zip"
+          "windows-x64": "https://cmake.org/files/v$version_mm/cmake-$version_core-windows-x86_64.zip",
+          "windows-arm64": "https://cmake.org/files/v$version_mm/cmake-$version_core-windows-arm64.zip"
         },
         "hash": "download",
         "mirror": true
@@ -3850,7 +3940,7 @@
     },
     {
       "name": "scc",
-      "version": "3.7.0",
+      "version": "4.1.0",
       "description": "Fast source code counter.",
       "kind": "external",
       "category": "developer",
@@ -3861,9 +3951,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "97abf9d55d4b79d3310536d576ccbdf5017aeb425780e850336120b6e67622e1",
+          "sha256": "4a433984f45ff29c94eeb3af6db5b511c58f5bf74063dccedafcbf473cb8ff31",
           "urls": [
-            "https://github.com/boyter/scc/releases/download/v3.7.0/scc_Windows_x86_64.zip"
+            "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -3871,13 +3961,13 @@
               "to": "scc.exe"
             }
           ],
-          "size": 1897074
+          "size": 7244303
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "fd114614c10382c9ed2e32d5455cc4b51960a9f71691c5c1ca42b31adea5b84d",
+          "sha256": "fdc1188bec07ab46fd391686c404abcd0bed92fffb5f1bb03aa9050dd7bc7f15",
           "urls": [
-            "https://github.com/boyter/scc/releases/download/v3.7.0/scc_Windows_arm64.zip"
+            "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -3885,7 +3975,7 @@
               "to": "scc.exe"
             }
           ],
-          "size": 1699615
+          "size": 6405521
         }
       },
       "update": {
@@ -4174,7 +4264,7 @@
     },
     {
       "name": "grpcurl",
-      "version": "1.9.3",
+      "version": "1.9.4",
       "description": "Command-line gRPC client.",
       "kind": "external",
       "category": "network",
@@ -4185,9 +4275,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "895335dfa7be74803eeb5acf3ec5d3b06c1e9483fdda3c7622bdef9ad388f32a",
+          "sha256": "412dbe98dc6f3fddfbdc15db061768495d3b4c6ee24de998c83c36f79857680d",
           "urls": [
-            "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.3/grpcurl_1.9.3_windows_x86_64.zip"
+            "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.9.4_windows_x86_64.zip"
           ],
           "files": [
             {
@@ -4195,7 +4285,7 @@
               "to": "grpcurl.exe"
             }
           ],
-          "size": 8147832
+          "size": 10257221
         }
       },
       "update": {
@@ -4571,7 +4661,7 @@
     },
     {
       "name": "oras",
-      "version": "1.3.3",
+      "version": "1.5.0",
       "description": "OCI registry client.",
       "kind": "external",
       "category": "cloud",
@@ -4582,9 +4672,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "30ca213a565a450de33001dae83053db53c221e6674c5233dc3406b686657969",
+          "sha256": "251dd31946534b14b771f965ec96ebe6547e8e07d85a232754ce3ff9e966a643",
           "urls": [
-            "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_windows_amd64.zip"
+            "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4592,7 +4682,7 @@
               "to": "oras.exe"
             }
           ],
-          "size": 4817885
+          "size": 6792393
         }
       },
       "update": {
@@ -4709,7 +4799,7 @@
     },
     {
       "name": "f2",
-      "version": "2.2.2",
+      "version": "2.3.1",
       "description": "Fast batch file and directory renamer.",
       "kind": "external",
       "category": "filesystem",
@@ -4720,10 +4810,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 5711184,
-          "sha256": "64eba7ddbadeca9cd5657b344058311f3c42d342c5e88f93a68d8f07fb8d0a53",
+          "size": 6473827,
+          "sha256": "d9ed6d99a71aac91d21a69a8a4c8ccdb2a1ef51e0237d863f25ea927de27c20b",
           "urls": [
-            "https://github.com/ayoisaiah/f2/releases/download/v2.2.2/f2_2.2.2_windows_amd64.zip"
+            "https://github.com/ayoisaiah/f2/releases/download/v2.3.1/f2_2.3.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -4747,7 +4837,7 @@
     },
     {
       "name": "ouch",
-      "version": "0.8.1",
+      "version": "0.8.3",
       "description": "Compression and decompression utility.",
       "kind": "external",
       "category": "archive",
@@ -4758,9 +4848,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "a958d9db34bbefd9d7f7288ea4989a78085bc48ab2d92d92a1e5b9776f19e0d5",
+          "sha256": "6383a95987894412d5c9c4172e3d1d87c86aa322acb2b7ffcad42f492abc5dfe",
           "urls": [
-            "https://github.com/ouch-org/ouch/releases/download/0.8.1/ouch-x86_64-pc-windows-msvc.zip"
+            "https://github.com/ouch-org/ouch/releases/download/0.8.3/ouch-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -4768,21 +4858,21 @@
               "to": "ouch.exe"
             }
           ],
-          "size": 2689498
+          "size": 2684389
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "1c8edacfd3d557be6b8bccaed8d83ac1a5511882f628182bcf0e6887a7de0dfa",
+          "sha256": "2ffacd22c03a5a73cf4084ef8d70f13788268dfa7148242ad9fc5002e167c4c7",
           "urls": [
-            "https://github.com/ouch-org/ouch/releases/download/0.8.1/ouch-aarch64-pc-windows-msvc.zip"
+            "https://github.com/ouch-org/ouch/releases/download/0.8.3/ouch-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
-              "from": "ouch-x86_64-pc-windows-msvc/ouch.exe",
+              "from": "ouch-aarch64-pc-windows-msvc/ouch.exe",
               "to": "ouch.exe"
             }
           ],
-          "size": 2502520
+          "size": 2496831
         }
       },
       "update": {
@@ -5025,19 +5115,19 @@
           "type": "zip",
           "sha256": "db580001caa24ac104c8cb856cd113a87b0a443f7bdf47d8c12b1d740584a2ec",
           "urls": [
-            "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-8.1.2-essentials_build.zip"
+            "https://github.com/GyanD/codexffmpeg/releases/download/8.1.2/ffmpeg-8.1.2-essentials_build.zip"
           ],
           "files": [
             {
-              "from": "ffmpeg.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffmpeg.exe",
               "to": "ffmpeg.exe"
             },
             {
-              "from": "ffprobe.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffprobe.exe",
               "to": "ffprobe.exe"
             },
             {
-              "from": "ffplay.exe",
+              "from": "ffmpeg-8.1.2-essentials_build/bin/ffplay.exe",
               "to": "ffplay.exe"
             }
           ],
@@ -5046,7 +5136,7 @@
       },
       "update": {
         "mode": "manual",
-        "reason": "gyan.dev upstream is unstable (wpm-source #131); wait for upstream recovery"
+        "reason": "Gyan.dev essentials build uses versioned archive paths; verify the release asset and file mappings together"
       }
     },
     {
@@ -5804,7 +5894,7 @@
     },
     {
       "name": "edit",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Microsoft official portable command-line text editor.",
       "kind": "external",
       "category": "text",
@@ -5815,9 +5905,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "97b8f2c667faea8f211af5f9c879602949164911d74d16f540bbe31ad46c14cb",
+          "sha256": "2e3b14025766ca920d4cc88525002bcb451b97746a41d652a5fa2868abc35b9a",
           "urls": [
-            "https://github.com/microsoft/edit/releases/download/v2.0.0/edit-2.0.0-x86_64-windows.zip"
+            "https://github.com/microsoft/edit/releases/download/v2.1.0/edit-2.1.0-x86_64-windows.zip"
           ],
           "files": [
             {
@@ -5825,13 +5915,13 @@
               "to": "edit.exe"
             }
           ],
-          "size": 1152332
+          "size": 1245636
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "074012a4fa080391407d4e9963d3463cd24da007729f915490362e48061d2488",
+          "sha256": "0213a8eac7a7b84a77e83a1c1d8adf0b42d0b41edb5a4f2b3040e5945b5319f0",
           "urls": [
-            "https://github.com/microsoft/edit/releases/download/v2.0.0/edit-2.0.0-aarch64-windows.zip"
+            "https://github.com/microsoft/edit/releases/download/v2.1.0/edit-2.1.0-aarch64-windows.zip"
           ],
           "files": [
             {
@@ -5839,7 +5929,7 @@
               "to": "edit.exe"
             }
           ],
-          "size": 1123851
+          "size": 1220850
         }
       },
       "update": {
@@ -6203,7 +6293,7 @@
     },
     {
       "name": "brotli",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Brotli general-purpose lossless compression tool.",
       "kind": "external",
       "license": "MIT",
@@ -6213,9 +6303,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "3208ab82d4f08e062a25660cf38092db4e8415792aa1e579956d37740f8d8924",
+          "sha256": "9556acc3223662402cbc5b1a3fa3c4328badf231a7ed1be7128fc6750207188e",
           "urls": [
-            "https://github.com/google/brotli/releases/download/v1.2.0/brotli-x64-windows-static.zip"
+            "https://github.com/google/brotli/releases/download/v1.2.1/brotli-x64-windows-static.zip"
           ],
           "files": [
             {
@@ -6223,13 +6313,13 @@
               "to": "brotli.exe"
             }
           ],
-          "size": 367340
+          "size": 370564
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6b79ffee25fec9d9cfc7d2b7c67351231506228bb99b461f037b201ef510d432",
+          "sha256": "ec9344034b04ac76e1ef3bad0b344f6f3f187110cf49c027fe0e399f5448dd4f",
           "urls": [
-            "https://github.com/google/brotli/releases/download/v1.2.0/brotli-arm64-windows-static.zip"
+            "https://github.com/google/brotli/releases/download/v1.2.1/brotli-arm64-windows-static.zip"
           ],
           "files": [
             {
@@ -6237,7 +6327,7 @@
               "to": "brotli.exe"
             }
           ],
-          "size": 372494
+          "size": 379559
         }
       },
       "category": "archive",
@@ -6558,7 +6648,7 @@
     },
     {
       "name": "atuin",
-      "version": "18.19.0",
+      "version": "18.29.0",
       "description": " Magical shell history with sync, search and stats.",
       "kind": "external",
       "category": "shell",
@@ -6569,9 +6659,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "905f4c08d05e018723341dabdcb2fd5bee705bb1e1b76d876a6cedeece9bb307",
+          "sha256": "6a3e95c13e06f3c9e9fbffe5c8c1c505af202943b88dbcc7be4e1d97f661b343",
           "urls": [
-            "https://github.com/atuinsh/atuin/releases/download/v18.19.0/atuin-x86_64-pc-windows-msvc.zip"
+            "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -6579,7 +6669,7 @@
               "to": "atuin.exe"
             }
           ],
-          "size": 11961967
+          "size": 27096627
         }
       },
       "update": {
@@ -6640,7 +6730,7 @@
     },
     {
       "name": "usql",
-      "version": "0.21.4",
+      "version": "0.21.6",
       "description": "Universal command-line interface for SQL databases.",
       "kind": "external",
       "category": "data",
@@ -6651,9 +6741,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9f5e9311ba98703af69b6d8e1d618a232a0e6ec902edc2316b04dd5a99d6b1f3",
+          "sha256": "9b5dd191fc13d2619e7cefd9f619093bf151381bc7eb4f01dce88d03bea02a99",
           "urls": [
-            "https://github.com/xo/usql/releases/download/v0.21.4/usql-0.21.4-windows-amd64.zip"
+            "https://github.com/xo/usql/releases/download/v0.21.6/usql-0.21.6-windows-amd64.zip"
           ],
           "files": [
             {
@@ -6661,7 +6751,7 @@
               "to": "usql.exe"
             }
           ],
-          "size": 44946790
+          "size": 46885327
         }
       },
       "update": {
@@ -6678,7 +6768,7 @@
     },
     {
       "name": "dbmate",
-      "version": "2.35.0",
+      "version": "2.39.0",
       "description": "Lightweight, framework-agnostic database migration tool.",
       "kind": "external",
       "category": "data",
@@ -6689,9 +6779,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "51e1387015305614ca5b87ee0dbf30ce6f9b75ac058155cfaebb99a30ecc46b1",
+          "sha256": "749b5263f0abd2c7767413890f58c1712ab450558fd8c09a9f9f4affb958398a",
           "urls": [
-            "https://github.com/amacneil/dbmate/releases/download/v2.35.0/dbmate-windows-amd64.exe"
+            "https://github.com/amacneil/dbmate/releases/download/v2.39.0/dbmate-windows-amd64.exe"
           ],
           "files": [
             {
@@ -6699,7 +6789,7 @@
               "to": "dbmate.exe"
             }
           ],
-          "size": 34268672
+          "size": 34376704
         }
       },
       "update": {
@@ -6754,7 +6844,7 @@
     },
     {
       "name": "act",
-      "version": "0.2.89",
+      "version": "0.2.99",
       "description": "Run your GitHub Actions locally for fast feedback and debugging.",
       "kind": "external",
       "category": "developer",
@@ -6765,9 +6855,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f8cf866ad7e32421a219fc551a0a0ea5d12ead464de12ebfeafd334a5973b50",
+          "sha256": "f65de87205f8a45bf73d8fc63819cab65f60195f1e815a4c472e944af723d6a6",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_x86_64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -6775,13 +6865,13 @@
               "to": "act.exe"
             }
           ],
-          "size": 8415005
+          "size": 8704367
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "bb8121d304c3a78ba172cc45b789fd2555e7638a15b0da12d7057319159409d7",
+          "sha256": "61da54b51aa3bbb4597665d3b42b814ee3b7dce2b3c5462e261a8f62592d709c",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_arm64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -6789,7 +6879,7 @@
               "to": "act.exe"
             }
           ],
-          "size": 7531033
+          "size": 7738181
         }
       },
       "update": {
@@ -6990,7 +7080,7 @@
     },
     {
       "name": "fx",
-      "version": "39.2.0",
+      "version": "40.0.2",
       "description": "Terminal JSON viewer with interactive navigation and filtering.",
       "kind": "external",
       "category": "data",
@@ -7001,9 +7091,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "00fbddd7bd67f747a51aecc0a5bafcc695a21dfae7b912684510722c8e2d6d22",
+          "sha256": "9bd2715d51cbbb478720f060a04fc0501ca5a66e24782652ff423aa86735fe06",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_amd64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_amd64.exe"
           ],
           "files": [
             {
@@ -7011,13 +7101,13 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18734592
+          "size": 22725632
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "10d4e3ab80b2d28ee9335979384192fb643bf1e868e3f0c29e59f77dd5ae4766",
+          "sha256": "43f0b5d98fe78843734d483c0f604953a22616e021530540a4ca2925be933c40",
           "urls": [
-            "https://github.com/antonmedv/fx/releases/download/39.2.0/fx_windows_arm64.exe"
+            "https://github.com/antonmedv/fx/releases/download/40.0.2/fx_windows_arm64.exe"
           ],
           "files": [
             {
@@ -7025,7 +7115,7 @@
               "to": "fx.exe"
             }
           ],
-          "size": 18041856
+          "size": 21158912
         }
       },
       "update": {
@@ -7165,7 +7255,7 @@
     },
     {
       "name": "regctl",
-      "version": "0.11.5",
+      "version": "0.12.0",
       "description": "OCI container registry client for interacting with registries.",
       "kind": "external",
       "category": "cloud",
@@ -7176,9 +7266,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "9b83975d464e4ee5a9f899a3ead26072ed67e9a8ed0f582897bfad8141b45938",
+          "sha256": "ce7eade7d92ffe64ebf1d33fc209fd7c097f2bf9da392b48d68b2c8487166bea",
           "urls": [
-            "https://github.com/regclient/regclient/releases/download/v0.11.5/regctl-windows-amd64.exe"
+            "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-windows-amd64.exe"
           ],
           "files": [
             {
@@ -7186,7 +7276,7 @@
               "to": "regctl.exe"
             }
           ],
-          "size": 12487168
+          "size": 13188096
         }
       },
       "update": {
@@ -8492,7 +8582,7 @@
     },
     {
       "name": "gping",
-      "version": "1.20.4",
+      "version": "1.21.0",
       "description": "Ping with a graph — visualize latency to multiple hosts in real-time.",
       "kind": "external",
       "category": "network",
@@ -8503,9 +8593,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e2211da5056092c13a5690a23c0e03feac7b4caf147e2400ebcad80ca82cabe3",
+          "sha256": "0de92fab46f4de8ac63f6d3247e9426bf430fae08d231bb513987dc7ea5b331d",
           "urls": [
-            "https://github.com/orf/gping/releases/download/gping-v1.20.4/gping-Windows-msvc-x86_64.zip"
+            "https://github.com/orf/gping/releases/download/gping-v1.21.0/gping-Windows-msvc-x86_64.zip"
           ],
           "files": [
             {
@@ -8513,7 +8603,7 @@
               "to": "gping.exe"
             }
           ],
-          "size": 636628
+          "size": 1165727
         }
       },
       "update": {
@@ -8917,7 +9007,7 @@
     },
     {
       "name": "hugo",
-      "version": "0.165.0",
+      "version": "0.172.4",
       "description": "The fastest framework for building websites, written in Go.",
       "kind": "external",
       "category": "developer",
@@ -8928,9 +9018,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "bdd9cc7837a42389067b2d0df7858d5878ceddef21307c2dd27fa10885fbbcf9",
+          "sha256": "6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_0.165.0_windows-amd64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
           ],
           "files": [
             {
@@ -8938,13 +9028,13 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 21523673
+          "size": 23019967
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "d8be89dacb04144b332a725e50a2950e3a2d9d64c987d38e1aeb506d6569ff60",
+          "sha256": "3a12cc82c446017528be5b787a801d45f4ee511e9917d7e346d1b122c59218f9",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_0.165.0_windows-arm64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-arm64.zip"
           ],
           "files": [
             {
@@ -8952,7 +9042,7 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 19759768
+          "size": 21182149
         }
       },
       "update": {
@@ -9539,7 +9629,7 @@
     },
     {
       "name": "goreleaser",
-      "version": "2.17.1",
+      "version": "2.20.6",
       "description": "Deliver Go binaries as fast and easily as possible.",
       "kind": "external",
       "category": "developer",
@@ -9550,9 +9640,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "53314ce7cc16c3229f2d3b98a932c1618c427964eb2170a1efafbdfa862a556f",
+          "sha256": "1c0a7e20eda1e5c03218fc115b4da21044f1657281b1b459dc36fa2fd5b787b2",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.17.1/goreleaser_Windows_x86_64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -9560,13 +9650,13 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 27389643
+          "size": 30132963
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6eec917c98df13ba83b8bb9c261e017df2d1d5b08e525442b5918325627fdf91",
+          "sha256": "4545798c0754f4fc313412f9a7d96e696cd3bb3187c5d0ab4d62bf9babe06875",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.17.1/goreleaser_Windows_arm64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -9574,7 +9664,7 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 24295745
+          "size": 26627390
         }
       },
       "update": {
@@ -9668,7 +9758,7 @@
     },
     {
       "name": "cue",
-      "version": "0.17.0",
+      "version": "0.18.1",
       "description": "Configuration language with validation and unification.",
       "kind": "external",
       "category": "data",
@@ -9679,9 +9769,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "5ee7c2a1ad13b8ed7521b164532e48c8bc1618b500ac3c5808cbbd47d4c9ccb8",
+          "sha256": "90e90e51bdfdaa55922071b0df2ca40b9cef9f8b72d3e803c711b0b1368465e5",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_amd64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -9689,13 +9779,13 @@
               "to": "cue.exe"
             }
           ],
-          "size": 9908216
+          "size": 10610860
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "cefcfc8aad2cd6374512f45975fb8cd0dc69dcb6e3c2ca2022e2e1761f5fb858",
+          "sha256": "72b8c53078c15f8d13c525aee30ba08390f26ff6d94fcb8e96fd7d651c0b9a25",
           "urls": [
-            "https://github.com/cue-lang/cue/releases/download/v0.17.0/cue_v0.17.0_windows_arm64.zip"
+            "https://github.com/cue-lang/cue/releases/download/v0.18.1/cue_v0.18.1_windows_arm64.zip"
           ],
           "files": [
             {
@@ -9703,7 +9793,7 @@
               "to": "cue.exe"
             }
           ],
-          "size": 8848214
+          "size": 9415177
         }
       },
       "update": {
@@ -10114,7 +10204,7 @@
     },
     {
       "name": "xan",
-      "version": "0.60.0",
+      "version": "0.61.0",
       "description": "CSV processing tool powered by Polars — SIMD-accelerated, parallel queries.",
       "kind": "external",
       "category": "data",
@@ -10125,9 +10215,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e7ad980fb033381f0ae8445330328e086f92443828f89b3e5a6777409b2ec3bd",
+          "sha256": "5f7bef4dcffbfb3a3a937ac180ed76cdf966cb13647251beffddb84d01c1ae54",
           "urls": [
-            "https://github.com/medialab/xan/releases/download/0.60.0/xan-x86_64-pc-windows-msvc.zip"
+            "https://github.com/medialab/xan/releases/download/0.61.0/xan-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10135,7 +10225,7 @@
               "to": "xan.exe"
             }
           ],
-          "size": 6473779
+          "size": 6473075
         }
       },
       "update": {
@@ -10501,7 +10591,7 @@
     },
     {
       "name": "deno",
-      "version": "2.9.5",
+      "version": "2.9.9",
       "description": "Deno JavaScript/TypeScript runtime with built-in toolchain (single static exe).",
       "kind": "external",
       "license": "MIT",
@@ -10511,9 +10601,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "171efab55ac6b9881fd53ee4c20f8bf3bb1340ffc618483746909014db12216a",
+          "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-x86_64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10521,13 +10611,13 @@
               "to": "deno.exe"
             }
           ],
-          "size": 42691248
+          "size": 44360302
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "73f20b3566a0a6e3f6912fd7bf5b3a7ccd04d68414baedea3b397437bdec6472",
+          "sha256": "ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-aarch64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10535,7 +10625,7 @@
               "to": "deno.exe"
             }
           ],
-          "size": 40905829
+          "size": 42111634
         }
       },
       "category": "toolchain",
@@ -10866,7 +10956,7 @@
     },
     {
       "name": "gofumpt",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Stricter Go code formatter — superset of gofmt.",
       "kind": "external",
       "category": "developer",
@@ -10877,9 +10967,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "e7ae4253344a600f1116e4b5c7d0d0fcc108abbbf383c3d786a530077b4d4622",
+          "sha256": "66bd679908b64864fc85417e7ea01148774b477364b9a02ab1c194333a55c997",
           "urls": [
-            "https://github.com/mvdan/gofumpt/releases/download/v0.11.0/gofumpt_v0.11.0_windows_amd64.exe"
+            "https://github.com/mvdan/gofumpt/releases/download/v0.12.0/gofumpt_v0.12.0_windows_amd64.exe"
           ],
           "files": [
             {
@@ -10887,7 +10977,7 @@
               "to": "gofumpt.exe"
             }
           ],
-          "size": 3407360
+          "size": 3425792
         }
       },
       "update": {
@@ -10957,7 +11047,7 @@
     },
     {
       "name": "logdy",
-      "version": "0.17.1",
+      "version": "0.20.2",
       "description": "Real-time log viewer with web UI — tail logs with live filtering.",
       "kind": "external",
       "category": "monitoring",
@@ -10968,9 +11058,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "13edbec7cb479b21bc20e7198de2711166247e1cf508f749f325e6d11ed73a0f",
+          "sha256": "20842798513aff1f30e45d4380514a4c0eebfb22f55f3dc15473a4d5857386c7",
           "urls": [
-            "https://github.com/logdyhq/logdy-core/releases/download/v0.17.1/logdy_windows_amd64.exe"
+            "https://github.com/logdyhq/logdy-core/releases/download/v0.20.2/logdy_windows_amd64.exe"
           ],
           "files": [
             {
@@ -10978,7 +11068,7 @@
               "to": "logdy.exe"
             }
           ],
-          "size": 45358592
+          "size": 62917120
         }
       },
       "update": {
@@ -11048,7 +11138,7 @@
     },
     {
       "name": "logcli",
-      "version": "3.7.6",
+      "version": "3.7.11",
       "description": "Loki log query CLI — query Grafana Loki logs from the command line.",
       "kind": "external",
       "category": "monitoring",
@@ -11059,9 +11149,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "091fe541bf5922de4ff098bd9a1d06c0d185e9fef4c0c0390e5d5f261f29748d",
+          "sha256": "d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b",
           "urls": [
-            "https://github.com/grafana/loki/releases/download/v3.7.6/logcli-windows-amd64.exe.zip"
+            "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip"
           ],
           "files": [
             {
@@ -11069,7 +11159,7 @@
               "to": "logcli.exe"
             }
           ],
-          "size": 38073028
+          "size": 39891712
         }
       },
       "update": {
@@ -11316,7 +11406,7 @@
     },
     {
       "name": "fq",
-      "version": "0.17.0",
+      "version": "0.18.0",
       "description": "jq for binary formats — query and process MP4, PNG, FLAC, pcap, and more.",
       "kind": "external",
       "category": "text",
@@ -11327,9 +11417,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9a84c41a4c088d7df748c8b210afbb3b5307cf69c2605d86aead595c6785fd97",
+          "sha256": "b255a2f2716a25132607f235e6cb564659ad037eb8bf48d60815edd82f21758d",
           "urls": [
-            "https://github.com/wader/fq/releases/download/v0.17.0/fq_0.17.0_windows_amd64.zip"
+            "https://github.com/wader/fq/releases/download/v0.18.0/fq_0.18.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11337,13 +11427,13 @@
               "to": "fq.exe"
             }
           ],
-          "size": 4785476
+          "size": 4924380
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "488346a0935e6519e48a29e655b18d6af2f30412f1faebb0e98c9d27c0ed2b91",
+          "sha256": "420ea5bec0d9e6a5edffbc3d87a3763aa3ac71b756aa5e66a39e8d460a028f12",
           "urls": [
-            "https://github.com/wader/fq/releases/download/v0.17.0/fq_0.17.0_windows_arm64.zip"
+            "https://github.com/wader/fq/releases/download/v0.18.0/fq_0.18.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -11351,7 +11441,7 @@
               "to": "fq.exe"
             }
           ],
-          "size": 4255181
+          "size": 4361426
         }
       },
       "update": {
@@ -11445,7 +11535,7 @@
     },
     {
       "name": "tflint",
-      "version": "0.64.0",
+      "version": "0.66.0",
       "description": "Terraform linter with plugin support for provider-specific rules.",
       "kind": "external",
       "category": "developer",
@@ -11456,9 +11546,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "fb42fb859d844b156a8ea9d3363078c4d8b85ca78782e60876b08c9b8e59f303",
+          "sha256": "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7",
           "urls": [
-            "https://github.com/terraform-linters/tflint/releases/download/v0.64.0/tflint_windows_amd64.zip"
+            "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11466,7 +11556,7 @@
               "to": "tflint.exe"
             }
           ],
-          "size": 17551140
+          "size": 18384871
         }
       },
       "update": {
@@ -11650,7 +11740,7 @@
     },
     {
       "name": "tabiew",
-      "version": "0.14.2",
+      "version": "0.16.0",
       "description": "Lightweight TSV/CSV viewer with keyboard navigation.",
       "kind": "external",
       "category": "data",
@@ -11661,9 +11751,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "3780efdb8848de54bc9cb5b2f81865f414d873938d3ebb929602eff8aed28ea9",
+          "sha256": "1b6d6db9f0a6befa3a785fa1d01b44fe00f2c3c15f7eb6c17916ba8721f4f172",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-x86_64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-x86_64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11671,13 +11761,13 @@
               "to": "tw.exe"
             }
           ],
-          "size": 67956736
+          "size": 69689856
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "5ddd34b02af63f0bceee7f353779580d06ca123b4ec23301864a0e3bc302cc31",
+          "sha256": "be88ea10b14826dce409cb32a3c68acf628d5b7d6da055de12cf4c1d04f59f90",
           "urls": [
-            "https://github.com/shshemi/tabiew/releases/download/v0.14.2/tw-aarch64-pc-windows-msvc.exe"
+            "https://github.com/shshemi/tabiew/releases/download/v0.16.0/tw-aarch64-pc-windows-msvc.exe"
           ],
           "files": [
             {
@@ -11685,7 +11775,7 @@
               "to": "tw.exe"
             }
           ],
-          "size": 57534976
+          "size": 59223552
         }
       },
       "update": {
@@ -11703,7 +11793,7 @@
     },
     {
       "name": "goawk",
-      "version": "1.31.0",
+      "version": "1.33.0",
       "description": "Go AWK implementation — cross-platform awk with JSON support.",
       "kind": "external",
       "category": "text",
@@ -11714,9 +11804,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8c59523cf56d47621a9b84124a9fc15f580048103195caacf4f8964dfe632e78",
+          "sha256": "adc27b98131d4778e10f1c3003def802d3f605f324f1c1d7ea82378f2de0e199",
           "urls": [
-            "https://github.com/benhoyt/goawk/releases/download/v1.31.0/goawk_v1.31.0_windows_amd64.zip"
+            "https://github.com/benhoyt/goawk/releases/download/v1.33.0/goawk_v1.33.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11724,7 +11814,7 @@
               "to": "goawk.exe"
             }
           ],
-          "size": 1557117
+          "size": 1687251
         }
       },
       "update": {
@@ -11959,7 +12049,7 @@
     },
     {
       "name": "zola",
-      "version": "0.23.4",
+      "version": "0.23.6",
       "description": "A fast static site generator in a single binary with built-in Sass and syntax highlighting.",
       "kind": "external",
       "license": "MIT",
@@ -11969,9 +12059,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "dc839498e27b631f60fd5e1527935198b7f002eb09b8446a1e2913a8fa386925",
+          "sha256": "79179284f816febc281adbedb27189806cf22f83e8be4d0fca6835fbeeb09587",
           "urls": [
-            "https://github.com/getzola/zola/releases/download/v0.23.4/zola-v0.23.4-x86_64-pc-windows-msvc.zip"
+            "https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -11979,7 +12069,7 @@
               "to": "zola.exe"
             }
           ],
-          "size": 15314311
+          "size": 17092134
         }
       },
       "category": "developer",
@@ -12184,7 +12274,7 @@
     },
     {
       "name": "task",
-      "version": "3.44.0",
+      "version": "3.55.0",
       "description": "Task runner / simpler Make alternative — Taskfile.yml based.",
       "kind": "external",
       "category": "developer",
@@ -12195,9 +12285,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "db39c209f677c8f1513bec1b22c0997131d56e252db0a2d57208414c96ad9056",
+          "sha256": "f2f584bb9707daddd351c60e95f18ccee0d9215e95153364a09d78a08a9e5a4c",
           "urls": [
-            "https://github.com/go-task/task/releases/download/v3.44.0/task_windows_amd64.zip"
+            "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip"
           ],
           "files": [
             {
@@ -12205,13 +12295,13 @@
               "to": "task.exe"
             }
           ],
-          "size": 7029837
+          "size": 18861146
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "e2cf946b4352626b4635e87ec8f2d65734b7f08a4eef2187e02f1d99cb2f1012",
+          "sha256": "ff3c3a8b317c83b44f170a2fedf0eca9968320298b65d256d86c42c061149fa7",
           "urls": [
-            "https://github.com/go-task/task/releases/download/v3.44.0/task_windows_arm64.zip"
+            "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip"
           ],
           "files": [
             {
@@ -12219,7 +12309,7 @@
               "to": "task.exe"
             }
           ],
-          "size": 6379581
+          "size": 16736213
         }
       },
       "update": {
@@ -12237,7 +12327,7 @@
     },
     {
       "name": "skim",
-      "version": "5.6.5",
+      "version": "5.9.0",
       "description": "Fuzzy finder — fzf alternative written in Rust with fast performance.",
       "kind": "external",
       "category": "text",
@@ -12248,9 +12338,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "21388461dd73205bfc8cf55482d9c0ea99dcac0dde80e8933510996a935c0f50",
+          "sha256": "12ffcb2568b070d3337aeb00c9eafb84fab63b76f00dc709ab9e0079ee1e1e27",
           "urls": [
-            "https://github.com/skim-rs/skim/releases/download/v5.6.5/skim-x86_64-pc-windows-msvc.zip"
+            "https://github.com/skim-rs/skim/releases/download/v5.9.0/skim-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12258,7 +12348,7 @@
               "to": "sk.exe"
             }
           ],
-          "size": 3805097
+          "size": 3870293
         }
       },
       "update": {
@@ -13194,7 +13284,7 @@
     },
     {
       "name": "vale",
-      "version": "3.22.0",
+      "version": "3.32.0",
       "description": "Syntax-aware linter for prose.",
       "kind": "external",
       "category": "document",
@@ -13205,11 +13295,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "7e55b39881f48ced8cf27406129c065a20247800e82e816a9e79d06c4b1a199e",
+          "sha256": "7d2015ac2e57b0b603b9d2ff36f4b8c6dbca082196902885cb4b926a29a93cb7",
           "urls": [
-            "https://github.com/vale-cli/vale/releases/download/v3.22.0/vale_3.22.0_Windows_64-bit.zip"
+            "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Windows_64-bit.zip"
           ],
-          "size": 12493409,
+          "size": 15104346,
           "files": [
             {
               "from": "vale.exe",
@@ -13665,15 +13755,16 @@
     },
     {
       "name": "build-base",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "kind": "bundle",
       "category": "toolchain",
       "license": "metadata-only",
       "homepage": "https://github.com/unixwin/wpm-source",
       "commands": [],
-      "description": "Meta-bundle: `wpm install build-base` = mingw (GCC/binutils/mingw32-make/gdb) + cmake + ninja + bsdtar - a complete configure && make toolchain without MSYS; already-installed members are skipped, not reinstalled.",
+      "description": "Meta-bundle (windows-x64): `wpm install build-base` = mingw (GCC/binutils/mingw32-make/gdb) + make + cmake + ninja + bsdtar - a complete configure && make toolchain without MSYS. GNU make is a member because WinLibs only ships mingw32-make, and a shim-layout command cannot be aliased (its usr\\bin entry is a forwarder, not the payload), so `make` from configure-generated Makefiles needs the real entry. Every name the bundle puts in usr\\bin is disjoint from WinuxCmd's 172 default-edition entries - nothing already on PATH is installed twice; members already present are skipped, not reinstalled. cmake/ninja/bsdtar also exist inside the WinLibs payload, but as payload-only files that never get an entry, so exactly one copy of each name is reachable from PATH.",
       "installs": [
         "mingw",
+        "make",
         "cmake",
         "ninja",
         "bsdtar"
@@ -13853,7 +13944,7 @@
     },
     {
       "name": "vim",
-      "version": "9.2.1523",
+      "version": "9.2.1569",
       "description": "Vim 9.2 (Vi IMproved) console editor from the official vim-win32-installer portable zip. Layout shim: every depth-1 entry of the upstream vim92 tree is enumerated (runtime directories as directory mappings, top-level exes/DLLs/runtime files as file mappings), so the payload lands flat in opt\u000bim - vim.exe beside its private DLLs (vim64.dll, libiconv-2.dll, libintl-8.dll, libsodium.dll, winpty64.dll) and the full runtime (autoload/colors/compiler/doc/ftplugin/indent/keymap/lang/macros/pack/plugin/spell/syntax/tools/tutor) - measured with the real wpm client in an isolated root: $VIMRUNTIME resolves to opt\u000bim and rust filetype+syntax detection works from there, no VIM/VIMRUNTIME environment variables. Exposes vim and vi; vi is a second mapping of the same vim.exe because a shim-layout alias cannot answer the name (the forwarder resolves its payload strictly by its own image name in shims.map, so an alias has no payload to run - zstd/unzstd is the same pattern). gvim.exe, xxd.exe, diff.exe, tee.exe and the install/uninstall helpers ship inside the payload but are not command-linked (winuxcmd already provides xxd as a builtin; vimdiff is `vim -d`). Version bumps: re-check the upstream tree's depth-1 entries - a new runtime directory or top-level file without a mapping is silently dropped. The arm64 zip ships the same tree minus GvimExt32 (upstream publishes no 32-bit GvimExt for arm64).",
       "kind": "external",
       "category": "editor",
@@ -13866,9 +13957,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "8661a8f84544b98057be8bc599498b9d2f40707e6e36ad49acc2e6f610ffde38",
+          "sha256": "37b1cefbd357a3b0551bd69eccedb543a9b90d67a4c1463a9cfde3a896fabbca",
           "urls": [
-            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_x64.zip"
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1569/gvim_9.2.1569_x64.zip"
           ],
           "files": [
             {
@@ -14128,14 +14219,14 @@
               "to": "vi.exe"
             }
           ],
-          "size": 21590906,
+          "size": 21807046,
           "layout": "shim"
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "5cfcd3f884ea7320e974be704a11d6b63c7136767e12d768402263da914d2333",
+          "sha256": "ac2f929c8a0982ba5a94a513ce6e79d20caaed0ef15853439033b6dc40d9c696",
           "urls": [
-            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1523/gvim_9.2.1523_arm64.zip"
+            "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1569/gvim_9.2.1569_arm64.zip"
           ],
           "files": [
             {
@@ -14391,7 +14482,7 @@
               "to": "vi.exe"
             }
           ],
-          "size": 19203814,
+          "size": 19324147,
           "layout": "shim"
         }
       },
