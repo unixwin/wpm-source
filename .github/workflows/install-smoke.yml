@@ -41,7 +41,7 @@ jobs:
           & (Join-Path $boot 'wpm.exe') --version
           "WPM_EXE=$(Join-Path $boot 'wpm.exe')" >> $env:GITHUB_ENV
 
-      - name: Verify in-place Rust upgrade or native ARM64 curl
+      - name: Verify Rust upgrade alongside curl and FFmpeg on x64, or native ARM64 curl
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -68,11 +68,17 @@ jobs:
             Write-Host 'arm64-curl-ok'
             exit 0
           }
+          $indexHash = (Get-FileHash index.json).Hash
+          if ($indexHash -ne 'fd04570371305d7ae553a64314ce228bee62f6396534cbc0a74f77d5e3bff067') { throw "unexpected combined index" }
+          Write-Host "main=0244e7505f4d93534bf11cf38a3fb9dab458ff20 PR291=$curl combined=$indexHash"
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
           & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
           Invoke-WpmCheck source add baseline "$repo/$base/index.json"
           Invoke-WpmCheck -s baseline install winuxcmd -y --no-path
-          Invoke-WpmCheck -s baseline install rust -y --no-path
+          $old = & $env:WPM_EXE -r $root -s baseline install rust -y --no-path 2>&1
+          $oldRC = $LASTEXITCODE
+          $old
+          if ($oldRC -or "$old" -notmatch 'installed rust 1\.98\.1 ->') { throw "old install missing" }
           Invoke-WpmCheck source add candidate "$repo/$env:GITHUB_SHA/index.json"
           Invoke-WpmCheck -s candidate index update
           $upgrade = & $env:WPM_EXE -r $root -s candidate update rust -y --no-path 2>&1
@@ -80,6 +86,8 @@ jobs:
           $upgrade
           if ($rc -or "$upgrade" -notmatch 'installed rust 1\.98\.1-unixwin1') { throw "candidate upgrade missing" }
           $env:PATH = "$root\bin;$root\usr\bin;$env:PATH"
+          Invoke-WpmCheck -s candidate install curl -y --no-path
+          Invoke-WpmCheck -s candidate install ffmpeg -y --no-path
           $failed = @()
           foreach ($dir in @("bin","usr\bin")) {
             foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
@@ -106,3 +114,18 @@ jobs:
           .\hello.exe
           if ($LASTEXITCODE) { throw "execution" }
           if ($failed.Count) { throw "Reinstall needed after update" }
+          $info = & "$root\bin\curl.exe" --version
+          $info[0]
+          if ($LASTEXITCODE -or $info[0] -notmatch '^curl 8\.24\.0 .*x86_64') { throw "x64 curl version" }
+          & "$root\bin\curl.exe" -fsS https://curl.se/windows/ -o NUL
+          if ($LASTEXITCODE) { throw "x64 curl HTTPS" }
+          foreach ($tool in @("ffmpeg","ffprobe","ffplay")) {
+            $info = & "$root\bin\$tool.exe" -version
+            $info[0]
+            if ($LASTEXITCODE -or $info[0] -notmatch "^$tool version 8\.1\.2") { throw "$tool version" }
+          }
+          & "$root\bin\ffmpeg.exe" -v error -f lavfi -i color=c=blue:s=64x64 -frames:v 1 sample.png
+          if ($LASTEXITCODE) { throw "generate test frame" }
+          $size = & "$root\bin\ffprobe.exe" -v error -show_entries stream=width,height -of csv=p=0 sample.png
+          if ($LASTEXITCODE -or $size -ne '64,64') { throw "frame size" }
+          Write-Host "joint-x64-ok rust curl HTTPS ffmpeg ffprobe ffplay frame=$size"
