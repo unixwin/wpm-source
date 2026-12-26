@@ -152,7 +152,9 @@ foreach ($pkg in $packages) {
   $packageCategory = (Get-OptionalStringProperty -Object $pkg -Name "category").ToLowerInvariant()
   $commandList = @()
   if ($pkg.PSObject.Properties.Name -contains "commands") { $commandList = @($pkg.commands) }
-  if ($packageCategory -ne "i18n" -and $commandList.Count -eq 0) {
+  # bundle entries install nothing of their own - their members carry the
+  # commands - so like i18n they are exempt from the commands requirement.
+  if ($packageCategory -ne "i18n" -and $pkg.kind -ne "bundle" -and $commandList.Count -eq 0) {
     $errors.Add("$name missing commands.")
   }
 

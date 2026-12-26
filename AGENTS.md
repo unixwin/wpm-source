@@ -49,6 +49,14 @@ no undo other than a follow-up PR.
 - The `winuxcmd` core entry is written by the WinuxCmd release workflow
   automatically; every other entry is a pull request (niugit, gawk, openssh,
   ...).
+- Version bumps for entries carrying an `update` block with
+  `mode: "auto"` are opened by the excavator workflow
+  (`scripts/excavate.py`, see docs/index-schema.md) - one PR per
+  package, marked UNVERIFIED-BY-CAPTAIN, never merged by the bot.
+  An `update` config must pass `scripts/excavate.py --validate`
+  (templates fed with the pinned version reproduce the pinned URLs
+  byte-for-byte); entries that cannot be automated carry
+  `mode: "manual"` with a `reason`, never a silent omission.
 - If a release's index job was skipped (a repository without
   `WPM_SOURCE_TOKEN`, e.g. niu-git), open the entry PR by hand from the
   release's measured digests.
