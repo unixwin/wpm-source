@@ -65,12 +65,6 @@
 
 `files[].from` 是压缩包内相对路径,`files[].to` 是安装后的目标文件名(可省略路径)。多文件包(如 `sysinternals-suite` 含 151 个 exe、`qpdf` 含 qpdf.exe + VC 运行库 DLL)在此完整枚举。
 
-### layout 字段
-
-- `flat`(默认):所有映射文件直接装入 `usr\bin\`,适用于单 exe 包。
-- `shim`:载荷(exe + 私有 DLL)自包含安装到 `<root>\opt\<pkg>\`;`usr\bin\<cmd>.exe` 是转发器 `winuxcmd-shim.exe` 的硬链接,载荷路径记录在 `<root>\.wpm\shims.map`(`<cmd>=opt\<pkg>\<相对路径>`)。DLL 与真 exe 同目录,天然解析、无跨包冲突;卸载即删目录。适用于带 DLL 或多文件的包(ncat/qpdf/gawk/curl/xz/bzip2/sysinternals-suite/mingw/cmake)。
-  注意:目录级映射 + `flat` 会让"唯一目标"变成安装根自身(根永远存在),安装因此被 `destinations exist but are not wpm-managed` 拦下——多文件树一律用 `shim`。
-
 ### bundle(`kind: "bundle"` / `installs`)
 
 ```jsonc
@@ -86,9 +80,16 @@
 
 bundle 自身不安装任何文件(`artifacts` 为空、正常不写 `installs` 之外的字段),`wpm install <bundle>` 在下载前一次性展开 `installs`:去重保序、嵌套 bundle 带访问链防环(深度上限 4)、已安装成员跳过且不重下。`wpm info` 以 `Bundle of:` 行显示成员,`wpm installed` 只列出成员(不出现 bundle 名)。
 
+以 CMake 为例，将整个目录映射到 `./` 时应使用 `shim`，让目标目录落在包的私有目录下。若使用 `flat`，目标会指向已存在的安装根目录，安装时可能报 `destinations exist but are not wpm-managed`。
+
 ### aliases
 
 仅在 flat 包中使用 `aliases` 为已安装的命令创建额外硬链接。元素可以是字符串，或指定 `name` 和 `target` 的对象。省略 `target` 时使用 `commands[0]`。已通过 `commands` 和文件映射提供的名称无需再声明为别名。shim 入口依赖 `shims.map` 中对应的载荷记录，单独创建硬链接无法补齐该记录。整包别名使用 `alias_of`，例如 `git` 指向 `niugit`。
+
+### layout 字段
+
+- `flat`(默认):所有映射文件直接装入 `usr\bin\`,适用于单 exe 包。
+- `shim`:载荷(exe + 私有 DLL)自包含安装到 `<root>\opt\<pkg>\`;`usr\bin\<cmd>.exe` 是 winuxcmd.exe 自身的硬链接,运行时由分发器转发到 `opt\<pkg>\<cmd>.exe`。DLL 与真 exe 同目录,天然解析、无跨包冲突;卸载即删目录。适用于带 DLL 或多文件的包(ncat/qpdf/gawk/curl/xz/bzip2/sysinternals-suite)。
 
 ## 2. wpm --json 输出契约
 
