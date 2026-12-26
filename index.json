@@ -3743,8 +3743,8 @@
     },
     {
       "name": "cmake",
-      "version": "4.4.2",
-      "description": "Portable CMake build-system command-line tools without compilers or global setup.",
+      "version": "4.4.2-unixwin1",
+      "description": "Portable CMake, CTest and CPack on PATH. The full distribution, including bin/cmake-gui.exe, cmcldeps, documentation and completions, is under opt/cmake. Both bin and usr/bin CLI entries have a matching module tree. No compiler is included.",
       "kind": "external",
       "category": "developer",
       "license": "BSD-3-Clause",
@@ -3758,27 +3758,93 @@
           "type": "zip",
           "size": 54405968,
           "sha256": "e8139d85b3813bc38833142ae1940472e9a587e9b5d2718ac1804c60f4e57a64",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-x86_64.zip"
           ],
           "files": [
             {
-              "from": "cmake-4.4.2-windows-x86_64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-x86_64/bin/",
+              "to": "opt/cmake/bin/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/doc/",
+              "to": "opt/cmake/doc/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/man/",
+              "to": "opt/cmake/man/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/",
+              "to": "opt/cmake/share/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-x86_64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         },
         "windows-arm64": {
           "type": "zip",
           "sha256": "8502cf1c5b1984e439d13df154c3c28d080d706efd52db4de1bb3cc7022db521",
+          "layout": "flat",
           "urls": [
             "https://cmake.org/files/v4.4/cmake-4.4.2-windows-arm64.zip"
           ],
           "size": 52560254,
           "files": [
             {
-              "from": "cmake-4.4.2-windows-arm64/",
-              "to": "./"
+              "from": "cmake-4.4.2-windows-arm64/bin/",
+              "to": "opt/cmake/bin/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/doc/",
+              "to": "opt/cmake/doc/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/man/",
+              "to": "opt/cmake/man/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/",
+              "to": "opt/cmake/share/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/cmake.exe",
+              "to": "cmake.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/ctest.exe",
+              "to": "ctest.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/bin/cpack.exe",
+              "to": "cpack.exe"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "share/cmake-4.4/"
+            },
+            {
+              "from": "cmake-4.4.2-windows-arm64/share/cmake-4.4/",
+              "to": "usr/share/cmake-4.4/"
             }
           ]
         }
@@ -3789,8 +3855,8 @@
         "repo": "Kitware/CMake",
         "tag_template": "v$version",
         "url_templates": {
-          "windows-x64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-x86_64.zip",
-          "windows-arm64": "https://cmake.org/files/v$version_mm/cmake-$version-windows-arm64.zip"
+          "windows-x64": "https://cmake.org/files/v$version_mm/cmake-$version_core-windows-x86_64.zip",
+          "windows-arm64": "https://cmake.org/files/v$version_mm/cmake-$version_core-windows-arm64.zip"
         },
         "hash": "download",
         "mirror": true
@@ -13689,15 +13755,16 @@
     },
     {
       "name": "build-base",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "kind": "bundle",
       "category": "toolchain",
       "license": "metadata-only",
       "homepage": "https://github.com/unixwin/wpm-source",
       "commands": [],
-      "description": "Meta-bundle: `wpm install build-base` = mingw (GCC/binutils/mingw32-make/gdb) + cmake + ninja + bsdtar - a complete configure && make toolchain without MSYS; already-installed members are skipped, not reinstalled.",
+      "description": "Meta-bundle (windows-x64): `wpm install build-base` = mingw (GCC/binutils/mingw32-make/gdb) + make + cmake + ninja + bsdtar - a complete configure && make toolchain without MSYS. GNU make is a member because WinLibs only ships mingw32-make, and a shim-layout command cannot be aliased (its usr\\bin entry is a forwarder, not the payload), so `make` from configure-generated Makefiles needs the real entry. Every name the bundle puts in usr\\bin is disjoint from WinuxCmd's 172 default-edition entries - nothing already on PATH is installed twice; members already present are skipped, not reinstalled. cmake/ninja/bsdtar also exist inside the WinLibs payload, but as payload-only files that never get an entry, so exactly one copy of each name is reachable from PATH.",
       "installs": [
         "mingw",
+        "make",
         "cmake",
         "ninja",
         "bsdtar"
