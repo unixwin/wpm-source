@@ -1952,7 +1952,7 @@
     },
     {
       "name": "bottom",
-      "version": "0.14.9",
+      "version": "0.15.0",
       "description": "Graphical terminal system monitor.",
       "kind": "external",
       "category": "system",
@@ -1963,9 +1963,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "01660721b0fdc72b191f2b27b78dc9a3087aeb7b3fad4a890c53870089d6b500",
+          "sha256": "aeff72e355116516d2583f34348e31f60c5899e394a08eeda79a2bdb361e27bd",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_x86_64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1973,13 +1973,13 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1926802
+          "size": 1931891
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "fabe9fc4850d12917150295900119eaa5455724658d1d709e013cacdc0390349",
+          "sha256": "d59701b6c2791765cf1d88dbd21bfe21215ecde12575a1fd22cebf6560b4e5e1",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_aarch64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1987,7 +1987,7 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1720657
+          "size": 1720113
         }
       },
       "update": {
@@ -4198,7 +4198,7 @@
     },
     {
       "name": "grpcurl",
-      "version": "1.9.3",
+      "version": "1.9.4",
       "description": "Command-line gRPC client.",
       "kind": "external",
       "category": "network",
@@ -4209,9 +4209,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "895335dfa7be74803eeb5acf3ec5d3b06c1e9483fdda3c7622bdef9ad388f32a",
+          "sha256": "412dbe98dc6f3fddfbdc15db061768495d3b4c6ee24de998c83c36f79857680d",
           "urls": [
-            "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.3/grpcurl_1.9.3_windows_x86_64.zip"
+            "https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.9.4_windows_x86_64.zip"
           ],
           "files": [
             {
@@ -4219,7 +4219,7 @@
               "to": "grpcurl.exe"
             }
           ],
-          "size": 8147832
+          "size": 10257221
         }
       },
       "update": {
@@ -8516,7 +8516,7 @@
     },
     {
       "name": "gping",
-      "version": "1.20.4",
+      "version": "1.21.0",
       "description": "Ping with a graph — visualize latency to multiple hosts in real-time.",
       "kind": "external",
       "category": "network",
@@ -8527,9 +8527,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e2211da5056092c13a5690a23c0e03feac7b4caf147e2400ebcad80ca82cabe3",
+          "sha256": "0de92fab46f4de8ac63f6d3247e9426bf430fae08d231bb513987dc7ea5b331d",
           "urls": [
-            "https://github.com/orf/gping/releases/download/gping-v1.20.4/gping-Windows-msvc-x86_64.zip"
+            "https://github.com/orf/gping/releases/download/gping-v1.21.0/gping-Windows-msvc-x86_64.zip"
           ],
           "files": [
             {
@@ -8537,7 +8537,7 @@
               "to": "gping.exe"
             }
           ],
-          "size": 636628
+          "size": 1165727
         }
       },
       "update": {
@@ -8941,7 +8941,7 @@
     },
     {
       "name": "hugo",
-      "version": "0.165.0",
+      "version": "0.172.4",
       "description": "The fastest framework for building websites, written in Go.",
       "kind": "external",
       "category": "developer",
@@ -8952,9 +8952,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "bdd9cc7837a42389067b2d0df7858d5878ceddef21307c2dd27fa10885fbbcf9",
+          "sha256": "6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_0.165.0_windows-amd64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
           ],
           "files": [
             {
@@ -8962,13 +8962,13 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 21523673
+          "size": 23019967
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "d8be89dacb04144b332a725e50a2950e3a2d9d64c987d38e1aeb506d6569ff60",
+          "sha256": "3a12cc82c446017528be5b787a801d45f4ee511e9917d7e346d1b122c59218f9",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_0.165.0_windows-arm64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-arm64.zip"
           ],
           "files": [
             {
@@ -8976,7 +8976,7 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 19759768
+          "size": 21182149
         }
       },
       "update": {
@@ -11072,7 +11072,7 @@
     },
     {
       "name": "logcli",
-      "version": "3.7.6",
+      "version": "3.7.11",
       "description": "Loki log query CLI — query Grafana Loki logs from the command line.",
       "kind": "external",
       "category": "monitoring",
@@ -11083,9 +11083,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "091fe541bf5922de4ff098bd9a1d06c0d185e9fef4c0c0390e5d5f261f29748d",
+          "sha256": "d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b",
           "urls": [
-            "https://github.com/grafana/loki/releases/download/v3.7.6/logcli-windows-amd64.exe.zip"
+            "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip"
           ],
           "files": [
             {
@@ -11093,7 +11093,7 @@
               "to": "logcli.exe"
             }
           ],
-          "size": 38073028
+          "size": 39891712
         }
       },
       "update": {
@@ -12208,7 +12208,7 @@
     },
     {
       "name": "task",
-      "version": "3.44.0",
+      "version": "3.55.0",
       "description": "Task runner / simpler Make alternative — Taskfile.yml based.",
       "kind": "external",
       "category": "developer",
@@ -12219,9 +12219,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "db39c209f677c8f1513bec1b22c0997131d56e252db0a2d57208414c96ad9056",
+          "sha256": "f2f584bb9707daddd351c60e95f18ccee0d9215e95153364a09d78a08a9e5a4c",
           "urls": [
-            "https://github.com/go-task/task/releases/download/v3.44.0/task_windows_amd64.zip"
+            "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip"
           ],
           "files": [
             {
@@ -12229,13 +12229,13 @@
               "to": "task.exe"
             }
           ],
-          "size": 7029837
+          "size": 18861146
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "e2cf946b4352626b4635e87ec8f2d65734b7f08a4eef2187e02f1d99cb2f1012",
+          "sha256": "ff3c3a8b317c83b44f170a2fedf0eca9968320298b65d256d86c42c061149fa7",
           "urls": [
-            "https://github.com/go-task/task/releases/download/v3.44.0/task_windows_arm64.zip"
+            "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip"
           ],
           "files": [
             {
@@ -12243,7 +12243,7 @@
               "to": "task.exe"
             }
           ],
-          "size": 6379581
+          "size": 16736213
         }
       },
       "update": {
