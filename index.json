@@ -129,7 +129,7 @@
     },
     {
       "name": "protobuf",
-      "version": "36.1",
+      "version": "37.1",
       "description": "Protocol Buffers compiler for generating source and gRPC bindings from .proto schemas.",
       "kind": "external",
       "category": "developer",
@@ -141,9 +141,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "390e515cb456e6a978553bdb57baf087b054885077fd6da7f7ff0160279c07d6",
+          "sha256": "45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0",
           "urls": [
-            "https://github.com/protocolbuffers/protobuf/releases/download/v36.1/protoc-36.1-win64.zip"
+            "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-win64.zip"
           ],
           "files": [
             {
@@ -151,7 +151,7 @@
               "to": "protoc.exe"
             }
           ],
-          "size": 3560877
+          "size": 3697139
         }
       },
       "update": {
@@ -2505,7 +2505,7 @@
     },
     {
       "name": "zellij",
-      "version": "0.44.3",
+      "version": "0.46.1",
       "description": "Terminal workspace and multiplexer.",
       "kind": "external",
       "category": "terminal",
@@ -2516,10 +2516,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 12836227,
-          "sha256": "2a192ead623d326458b058f235a5c9ca6f955cece8b3787ce744c07ba9f11e34",
+          "size": 34440148,
+          "sha256": "80a61e0b1cfbc51751a44d9b23d9c7f0ad917826dfe808a073b85df92b8a4473",
           "urls": [
-            "https://github.com/zellij-org/zellij/releases/download/v0.44.3/zellij-no-web-x86_64-pc-windows-msvc.zip"
+            "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-no-web-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -6557,7 +6557,7 @@
     },
     {
       "name": "fastfetch",
-      "version": "2.67.1",
+      "version": "2.73.1",
       "description": "Neofetch-style system information tool.",
       "kind": "external",
       "license": "MIT",
@@ -6567,9 +6567,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "19aeb34e4bb5b19f09236afbb6fb617241828cd94d967e7108c5eb3471cd26d8",
+          "sha256": "1fa6d2e258d128c4853aa28e1adaa66e67aaa407efa87b30a4d742c71f3e593c",
           "urls": [
-            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.67.1/fastfetch-windows-amd64.zip"
+            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-windows-amd64.zip"
           ],
           "files": [
             {
@@ -6577,13 +6577,13 @@
               "to": "fastfetch.exe"
             }
           ],
-          "size": 5282355
+          "size": 1523240
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "c0594f59c4a2239c22317a859598b66fc732a4aab794bec896cd73ec5dc540d1",
+          "sha256": "bde398dfd7c917506a1277519e7f7f7cf23a826b97c5c06458b02ad9e7ee7882",
           "urls": [
-            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.67.1/fastfetch-windows-aarch64.zip"
+            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-windows-aarch64.zip"
           ],
           "files": [
             {
@@ -6591,7 +6591,7 @@
               "to": "fastfetch.exe"
             }
           ],
-          "size": 5012403
+          "size": 1429155
         }
       },
       "category": "system",
@@ -9864,7 +9864,7 @@
     },
     {
       "name": "shellharden",
-      "version": "4.3.1",
+      "version": "4.3.2",
       "description": "Bash syntax hardener — makes scripts more robust.",
       "kind": "external",
       "category": "shell",
@@ -9875,9 +9875,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "420fba3aac23f1a9626ca8bccbc15ad79ab1a83c06ce10f8e35e506703e949c3",
+          "sha256": "cf08b4d13b1a3b34046d83ea8cf13b4fcf8a99b103a83d74283921c9c45a2e9f",
           "urls": [
-            "https://github.com/anordal/shellharden/releases/download/v4.3.1/shellharden-x86_64-pc-windows-msvc.zip"
+            "https://github.com/anordal/shellharden/releases/download/v4.3.2/shellharden-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -9885,7 +9885,7 @@
               "to": "shellharden.exe"
             }
           ],
-          "size": 97553
+          "size": 92259
         }
       },
       "update": {
@@ -11497,7 +11497,7 @@
     },
     {
       "name": "rtk",
-      "version": "0.37.2",
+      "version": "1.4.0",
       "description": "CLI proxy reducing LLM token consumption 60-90% — context compression for AI coding.",
       "kind": "external",
       "category": "developer",
@@ -11508,9 +11508,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b89854b7435b4c3e3aea948b36e75395427fa631e03167de522bf7a0cfd3c5c7",
+          "sha256": "cf37502dbbc57591600469164729770d8669ce59beaa15862e6a92f4c3644ee4",
           "urls": [
-            "https://github.com/rtk-ai/rtk/releases/download/v0.37.2/rtk-x86_64-pc-windows-msvc.zip"
+            "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -11518,7 +11518,7 @@
               "to": "rtk.exe"
             }
           ],
-          "size": 3810112
+          "size": 7400178
         }
       },
       "update": {
@@ -11702,7 +11702,7 @@
     },
     {
       "name": "ugrep",
-      "version": "7.8.4",
+      "version": "7.8.5",
       "description": "Fast grep with Unicode, fuzzy search, and interactive TUI.",
       "kind": "external",
       "category": "text",
@@ -11713,9 +11713,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "e1d982675554faf8bc7f17654e79922e454505f078b722d0fd46bbc353aecf4f",
+          "sha256": "4887e305ff06e5510ee4e3c7da8b7928b59042b379717027aea1aec19b28204f",
           "urls": [
-            "https://github.com/Genivia/ugrep/releases/download/v7.8.4/ugrep-windows-x64.zip"
+            "https://github.com/Genivia/ugrep/releases/download/v7.8.5/ugrep-windows-x64.zip"
           ],
           "files": [
             {
@@ -11723,7 +11723,7 @@
               "to": "ugrep.exe"
             }
           ],
-          "size": 2080637
+          "size": 2080630
         }
       },
       "update": {
