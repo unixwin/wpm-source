@@ -2716,7 +2716,7 @@
     },
     {
       "name": "gh",
-      "version": "2.97.0",
+      "version": "2.108.0",
       "description": "GitHub command-line interface.",
       "kind": "external",
       "category": "developer",
@@ -2727,10 +2727,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 14938517,
-          "sha256": "35d7fe05c4dd1411ffda1e73dfc7c6f44b75c936ca51fa6595c657fdc0350cec",
+          "size": 15420133,
+          "sha256": "fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7",
           "urls": [
-            "https://github.com/cli/cli/releases/download/v2.97.0/gh_2.97.0_windows_amd64.zip"
+            "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -2741,9 +2741,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3e2d4a166da4ee5020c592737b65eec0e724946d5d5b962f5fe59d99116dc4bf",
+          "sha256": "b5c83ab9c836e89ebbe779902495565903b9eddf98688c7bf4af8898693c087e",
           "urls": [
-            "https://github.com/cli/cli/releases/download/v2.97.0/gh_2.97.0_windows_arm64.zip"
+            "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2751,7 +2751,7 @@
               "to": "gh.exe"
             }
           ],
-          "size": 13391688
+          "size": 13839077
         }
       },
       "update": {
