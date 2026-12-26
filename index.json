@@ -834,7 +834,7 @@
     },
     {
       "name": "miller",
-      "version": "6.24.0",
+      "version": "6.25.0",
       "description": "Name-indexed data processing tool for CSV, TSV, JSON and structured records.",
       "kind": "external",
       "category": "data",
@@ -845,9 +845,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "c3f4bfc178b0263dc4cdb4d7da1cf605a16e0ee29b4b0efbce4f459101e5d189",
+          "sha256": "89c0136de8a9af2dc4724b15126a57a97d2d7cfeaa34a9d08c1f4eb2bf63631c",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-amd64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.25.0/miller-6.25.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -855,13 +855,13 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 6429768
+          "size": 6479476
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "73b141883a936a9b8981e6c0fe5c7713c90bea343078968ca8d8af730897bcc2",
+          "sha256": "d11124728e796b25e11a7420cead259990a9bd2a3f7eb386e6e057a3e5c4949c",
           "urls": [
-            "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-windows-arm64.zip"
+            "https://github.com/johnkerl/miller/releases/download/v6.25.0/miller-6.25.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -869,7 +869,7 @@
               "to": "mlr.exe"
             }
           ],
-          "size": 5598159
+          "size": 5648839
         }
       },
       "update": {
@@ -1123,7 +1123,7 @@
     },
     {
       "name": "zstd",
-      "version": "1.5.7",
+      "version": "1.6.0",
       "description": "Zstandard compression tools.",
       "kind": "external",
       "category": "archive",
@@ -1136,9 +1136,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9",
+          "sha256": "d1b4337932739f4dca65c9e98517d1dc6724d6f378dfff2ebb0ead81b9e6d4f2",
           "urls": [
-            "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip"
+            "https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-v1.6.0-win64.zip"
           ],
           "files": [
             {
@@ -1154,7 +1154,7 @@
               "to": "zstdcat.exe"
             }
           ],
-          "size": 1747181
+          "size": 1560495
         }
       },
       "update": {
@@ -1171,7 +1171,7 @@
     },
     {
       "name": "ripgrep",
-      "version": "15.2.0",
+      "version": "16.0.0",
       "description": "Fast recursive search tool.",
       "kind": "external",
       "category": "search",
@@ -1182,9 +1182,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "71b2fef860abe467217a538ff31de02f5258807c0129f771846f87bd029aafc5",
+          "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931",
           "urls": [
-            "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1192,13 +1192,13 @@
               "to": "rg.exe"
             }
           ],
-          "size": 1789611
+          "size": 1782487
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "e4abca10c3a64ebea742667dd7009449d49403db5460dd6873e389fa2945360f",
+          "sha256": "3302ede09745d33ca2b287bf3c6434c54cb35c3b408a7d3a265939961add5a1a",
           "urls": [
-            "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1206,7 +1206,7 @@
               "to": "rg.exe"
             }
           ],
-          "size": 1640124
+          "size": 1672586
         }
       },
       "update": {
@@ -1679,7 +1679,7 @@
     },
     {
       "name": "just",
-      "version": "1.59.0",
+      "version": "1.60.0",
       "description": "Command runner for project recipes.",
       "kind": "external",
       "category": "developer",
@@ -1690,9 +1690,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0",
+          "sha256": "a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1700,13 +1700,13 @@
               "to": "just.exe"
             }
           ],
-          "size": 2292448
+          "size": 2520936
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a72808bc8f8028c25aaae87cf26405d2bd85d2769a779380b344c69607216971",
+          "sha256": "8f7fa830382e21a57e8ab72f62cbb2b624d84e990740c553560b3b0562347027",
           "urls": [
-            "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1714,7 +1714,7 @@
               "to": "just.exe"
             }
           ],
-          "size": 2098112
+          "size": 2298278
         }
       },
       "update": {
@@ -1952,7 +1952,7 @@
     },
     {
       "name": "bottom",
-      "version": "0.15.0",
+      "version": "0.16.1",
       "description": "Graphical terminal system monitor.",
       "kind": "external",
       "category": "system",
@@ -1963,9 +1963,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "aeff72e355116516d2583f34348e31f60c5899e394a08eeda79a2bdb361e27bd",
+          "sha256": "f6cdb5cff471340a28ed4e9b0b770b3bcda0940a579b6dc5b8e42b49b454d0f9",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1973,13 +1973,13 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1931891
+          "size": 2105776
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "d59701b6c2791765cf1d88dbd21bfe21215ecde12575a1fd22cebf6560b4e5e1",
+          "sha256": "a3cdb68d5dc82ed83275201e298958a791794fbb564b6de9d31c6a6fca4a477b",
           "urls": [
-            "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-pc-windows-msvc.zip"
+            "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -1987,7 +1987,7 @@
               "to": "btm.exe"
             }
           ],
-          "size": 1720113
+          "size": 1873785
         }
       },
       "update": {
@@ -3637,7 +3637,7 @@
     },
     {
       "name": "dprint",
-      "version": "0.67.1",
+      "version": "0.67.2",
       "description": "Pluggable code formatter for TypeScript, JavaScript, JSON, Markdown and more.",
       "kind": "external",
       "category": "developer",
@@ -3648,10 +3648,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 11783923,
-          "sha256": "4445c286bcd014c72f2798f0a2390063caa6fbb78f49d7e54fa74b8c6f296073",
+          "size": 11830744,
+          "sha256": "7ea575c27b43c69df531bb77cf9ae81e907e7d0e339433a75c477c5a4c40375b",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.2/dprint-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3662,9 +3662,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "7881ab750c12eb436c255a9df83d42335ea7316ac03d8aa9d73e73ff3355c628",
+          "sha256": "970e0da704d7bc9b2cb76d4d932b30fe2f48ac5732168d0ee8674b1ce2d0dfd8",
           "urls": [
-            "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-aarch64-pc-windows-msvc.zip"
+            "https://github.com/dprint/dprint/releases/download/0.67.2/dprint-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3672,7 +3672,7 @@
               "to": "dprint.exe"
             }
           ],
-          "size": 10484439
+          "size": 10501657
         }
       },
       "update": {
@@ -9033,7 +9033,7 @@
     },
     {
       "name": "hugo",
-      "version": "0.172.4",
+      "version": "0.173.1",
       "description": "The fastest framework for building websites, written in Go.",
       "kind": "external",
       "category": "developer",
@@ -9044,9 +9044,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe",
+          "sha256": "27186436f9db67605bb156ff4de040152adc33baf2e524ba444e3f2933019121",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_windows-amd64.zip"
           ],
           "files": [
             {
@@ -9054,13 +9054,13 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 23019967
+          "size": 23323215
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a12cc82c446017528be5b787a801d45f4ee511e9917d7e346d1b122c59218f9",
+          "sha256": "0b0d070efacede8f1e6e4e2de0dc124855023b7ef2e0d6ab1bc55e0f3147cb8f",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-arm64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_windows-arm64.zip"
           ],
           "files": [
             {
@@ -9068,7 +9068,7 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 21182149
+          "size": 21330396
         }
       },
       "update": {
@@ -11819,7 +11819,7 @@
     },
     {
       "name": "goawk",
-      "version": "1.33.0",
+      "version": "1.34.0",
       "description": "Go AWK implementation — cross-platform awk with JSON support.",
       "kind": "external",
       "category": "text",
@@ -11830,9 +11830,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "adc27b98131d4778e10f1c3003def802d3f605f324f1c1d7ea82378f2de0e199",
+          "sha256": "b200c290960d2fb4d06045d1aff87ec80c83e699f4255382b9ba0af31d94bd7d",
           "urls": [
-            "https://github.com/benhoyt/goawk/releases/download/v1.33.0/goawk_v1.33.0_windows_amd64.zip"
+            "https://github.com/benhoyt/goawk/releases/download/v1.34.0/goawk_v1.34.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11840,7 +11840,7 @@
               "to": "goawk.exe"
             }
           ],
-          "size": 1687251
+          "size": 1633461
         }
       },
       "update": {
@@ -13272,7 +13272,7 @@
     },
     {
       "name": "yek",
-      "version": "0.25.5",
+      "version": "0.26.0",
       "description": "Serialize a repository into AI/LLM-friendly text, with token counting.",
       "kind": "external",
       "category": "ai",
@@ -13283,11 +13283,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "4d964df9c202f0f8e547b2d362bfb7d250c37c1936ad2858cc5a364cdd238823",
+          "sha256": "633dd909d772807ec4083854a14afe068ef4b44d4f9e4c781299deaf17c15806",
           "urls": [
-            "https://github.com/mohsen1/yek/releases/download/v0.25.5/yek-x86_64-pc-windows-msvc.zip"
+            "https://github.com/mohsen1/yek/releases/download/v0.26.0/yek-x86_64-pc-windows-msvc.zip"
           ],
-          "size": 5123467,
+          "size": 5143440,
           "files": [
             {
               "from": "yek.exe",
@@ -13310,7 +13310,7 @@
     },
     {
       "name": "vale",
-      "version": "3.32.0",
+      "version": "3.33.1",
       "description": "Syntax-aware linter for prose.",
       "kind": "external",
       "category": "document",
@@ -13321,11 +13321,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "7d2015ac2e57b0b603b9d2ff36f4b8c6dbca082196902885cb4b926a29a93cb7",
+          "sha256": "ba70a64e565e384a9dd7a6c9089a0fb1dd0081c5bf312b1dcf9dfaacd63b5c50",
           "urls": [
-            "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Windows_64-bit.zip"
+            "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_Windows_64-bit.zip"
           ],
-          "size": 15104346,
+          "size": 14202993,
           "files": [
             {
               "from": "vale.exe",
