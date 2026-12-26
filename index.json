@@ -10674,7 +10674,7 @@
           ],
           "files": [
             {
-              "from": "bun-windows-x64/bun.exe",
+              "from": "bun-windows-aarch64/bun.exe",
               "to": "bun.exe"
             }
           ],
