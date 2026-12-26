@@ -4837,7 +4837,7 @@
     },
     {
       "name": "ouch",
-      "version": "0.8.1",
+      "version": "0.8.3",
       "description": "Compression and decompression utility.",
       "kind": "external",
       "category": "archive",
@@ -4848,9 +4848,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "a958d9db34bbefd9d7f7288ea4989a78085bc48ab2d92d92a1e5b9776f19e0d5",
+          "sha256": "6383a95987894412d5c9c4172e3d1d87c86aa322acb2b7ffcad42f492abc5dfe",
           "urls": [
-            "https://github.com/ouch-org/ouch/releases/download/0.8.1/ouch-x86_64-pc-windows-msvc.zip"
+            "https://github.com/ouch-org/ouch/releases/download/0.8.3/ouch-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -4858,21 +4858,21 @@
               "to": "ouch.exe"
             }
           ],
-          "size": 2689498
+          "size": 2684389
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "1c8edacfd3d557be6b8bccaed8d83ac1a5511882f628182bcf0e6887a7de0dfa",
+          "sha256": "2ffacd22c03a5a73cf4084ef8d70f13788268dfa7148242ad9fc5002e167c4c7",
           "urls": [
-            "https://github.com/ouch-org/ouch/releases/download/0.8.1/ouch-aarch64-pc-windows-msvc.zip"
+            "https://github.com/ouch-org/ouch/releases/download/0.8.3/ouch-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
-              "from": "ouch-x86_64-pc-windows-msvc/ouch.exe",
+              "from": "ouch-aarch64-pc-windows-msvc/ouch.exe",
               "to": "ouch.exe"
             }
           ],
-          "size": 2502520
+          "size": 2496831
         }
       },
       "update": {
