@@ -552,7 +552,7 @@
     },
     {
       "name": "parallel",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Native parallel command runner for niubash workflows, installed from rush as a practical parallel.exe provider; not a full GNU Parallel compatibility package.",
       "kind": "external",
       "category": "shell",
@@ -563,9 +563,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "4ed40a085fa19ccdb02af418d639f9ef3dba11289454695aef7609a6431ef07e",
+          "sha256": "4b81911ebf7f4b7343fbe099c2f07947c7e75047342ad8ff207a952c0bb48656",
           "urls": [
-            "https://github.com/shenwei356/rush/releases/download/v0.9.0/rush_windows_amd64.exe.tar.gz"
+            "https://github.com/shenwei356/rush/releases/download/v0.11.1/rush_windows_amd64.exe.tar.gz"
           ],
           "files": [
             {
@@ -573,7 +573,7 @@
               "to": "parallel.exe"
             }
           ],
-          "size": 3692608
+          "size": 4457419
         }
       },
       "update": {
@@ -590,7 +590,7 @@
     },
     {
       "name": "rush",
-      "version": "0.9.0",
+      "version": "0.11.1",
       "description": "Cross-platform command-line tool for executing jobs in parallel.",
       "kind": "external",
       "category": "shell",
@@ -601,9 +601,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "tar.gz",
-          "sha256": "4ed40a085fa19ccdb02af418d639f9ef3dba11289454695aef7609a6431ef07e",
+          "sha256": "4b81911ebf7f4b7343fbe099c2f07947c7e75047342ad8ff207a952c0bb48656",
           "urls": [
-            "https://github.com/shenwei356/rush/releases/download/v0.9.0/rush_windows_amd64.exe.tar.gz"
+            "https://github.com/shenwei356/rush/releases/download/v0.11.1/rush_windows_amd64.exe.tar.gz"
           ],
           "files": [
             {
@@ -611,7 +611,7 @@
               "to": "rush.exe"
             }
           ],
-          "size": 3692608
+          "size": 4457419
         }
       },
       "update": {
@@ -2954,7 +2954,7 @@
     },
     {
       "name": "stern",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "description": "Multi-pod Kubernetes log tailer.",
       "kind": "external",
       "category": "cloud",
@@ -2965,10 +2965,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 14575823,
-          "sha256": "a7a1a06e16d98ec2b99deb7578bd2c8b95f4e6ba75cc580a30ece98d8a639c32",
+          "size": 15220366,
+          "sha256": "eb2fba5caa9a0f8e4b58045de2ed1efa59d283770607f937aaf50d836bd285ac",
           "urls": [
-            "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_windows_amd64.zip"
+            "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -2979,9 +2979,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6781ba5b44cdef5ab1676f3066f3c0da5f7e8a17d916601a7a02fceb593be15b",
+          "sha256": "15e3195331d22684254dd0ee5db464133cb4acfdffb048222e7621db0402b516",
           "urls": [
-            "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_windows_arm64.zip"
+            "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2989,7 +2989,7 @@
               "to": "stern.exe"
             }
           ],
-          "size": 12687604
+          "size": 13189533
         }
       },
       "update": {
@@ -6664,7 +6664,7 @@
     },
     {
       "name": "usql",
-      "version": "0.21.4",
+      "version": "0.21.6",
       "description": "Universal command-line interface for SQL databases.",
       "kind": "external",
       "category": "data",
@@ -6675,9 +6675,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9f5e9311ba98703af69b6d8e1d618a232a0e6ec902edc2316b04dd5a99d6b1f3",
+          "sha256": "9b5dd191fc13d2619e7cefd9f619093bf151381bc7eb4f01dce88d03bea02a99",
           "urls": [
-            "https://github.com/xo/usql/releases/download/v0.21.4/usql-0.21.4-windows-amd64.zip"
+            "https://github.com/xo/usql/releases/download/v0.21.6/usql-0.21.6-windows-amd64.zip"
           ],
           "files": [
             {
@@ -6685,7 +6685,7 @@
               "to": "usql.exe"
             }
           ],
-          "size": 44946790
+          "size": 46885327
         }
       },
       "update": {
@@ -6778,7 +6778,7 @@
     },
     {
       "name": "act",
-      "version": "0.2.89",
+      "version": "0.2.99",
       "description": "Run your GitHub Actions locally for fast feedback and debugging.",
       "kind": "external",
       "category": "developer",
@@ -6789,9 +6789,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "0f8cf866ad7e32421a219fc551a0a0ea5d12ead464de12ebfeafd334a5973b50",
+          "sha256": "f65de87205f8a45bf73d8fc63819cab65f60195f1e815a4c472e944af723d6a6",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_x86_64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -6799,13 +6799,13 @@
               "to": "act.exe"
             }
           ],
-          "size": 8415005
+          "size": 8704367
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "bb8121d304c3a78ba172cc45b789fd2555e7638a15b0da12d7057319159409d7",
+          "sha256": "61da54b51aa3bbb4597665d3b42b814ee3b7dce2b3c5462e261a8f62592d709c",
           "urls": [
-            "https://github.com/nektos/act/releases/download/v0.2.89/act_Windows_arm64.zip"
+            "https://github.com/nektos/act/releases/download/v0.2.99/act_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -6813,7 +6813,7 @@
               "to": "act.exe"
             }
           ],
-          "size": 7531033
+          "size": 7738181
         }
       },
       "update": {
@@ -9563,7 +9563,7 @@
     },
     {
       "name": "goreleaser",
-      "version": "2.17.1",
+      "version": "2.20.6",
       "description": "Deliver Go binaries as fast and easily as possible.",
       "kind": "external",
       "category": "developer",
@@ -9574,9 +9574,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "53314ce7cc16c3229f2d3b98a932c1618c427964eb2170a1efafbdfa862a556f",
+          "sha256": "1c0a7e20eda1e5c03218fc115b4da21044f1657281b1b459dc36fa2fd5b787b2",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.17.1/goreleaser_Windows_x86_64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -9584,13 +9584,13 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 27389643
+          "size": 30132963
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "6eec917c98df13ba83b8bb9c261e017df2d1d5b08e525442b5918325627fdf91",
+          "sha256": "4545798c0754f4fc313412f9a7d96e696cd3bb3187c5d0ab4d62bf9babe06875",
           "urls": [
-            "https://github.com/goreleaser/goreleaser/releases/download/v2.17.1/goreleaser_Windows_arm64.zip"
+            "https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -9598,7 +9598,7 @@
               "to": "goreleaser.exe"
             }
           ],
-          "size": 24295745
+          "size": 26627390
         }
       },
       "update": {
@@ -10525,7 +10525,7 @@
     },
     {
       "name": "deno",
-      "version": "2.9.5",
+      "version": "2.9.9",
       "description": "Deno JavaScript/TypeScript runtime with built-in toolchain (single static exe).",
       "kind": "external",
       "license": "MIT",
@@ -10535,9 +10535,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "171efab55ac6b9881fd53ee4c20f8bf3bb1340ffc618483746909014db12216a",
+          "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-x86_64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10545,13 +10545,13 @@
               "to": "deno.exe"
             }
           ],
-          "size": 42691248
+          "size": 44360302
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "73f20b3566a0a6e3f6912fd7bf5b3a7ccd04d68414baedea3b397437bdec6472",
+          "sha256": "ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41",
           "urls": [
-            "https://github.com/denoland/deno/releases/download/v2.9.5/deno-aarch64-pc-windows-msvc.zip"
+            "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -10559,7 +10559,7 @@
               "to": "deno.exe"
             }
           ],
-          "size": 40905829
+          "size": 42111634
         }
       },
       "category": "toolchain",
@@ -11469,7 +11469,7 @@
     },
     {
       "name": "tflint",
-      "version": "0.64.0",
+      "version": "0.66.0",
       "description": "Terraform linter with plugin support for provider-specific rules.",
       "kind": "external",
       "category": "developer",
@@ -11480,9 +11480,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "fb42fb859d844b156a8ea9d3363078c4d8b85ca78782e60876b08c9b8e59f303",
+          "sha256": "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7",
           "urls": [
-            "https://github.com/terraform-linters/tflint/releases/download/v0.64.0/tflint_windows_amd64.zip"
+            "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_windows_amd64.zip"
           ],
           "files": [
             {
@@ -11490,7 +11490,7 @@
               "to": "tflint.exe"
             }
           ],
-          "size": 17551140
+          "size": 18384871
         }
       },
       "update": {
