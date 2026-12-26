@@ -9033,7 +9033,7 @@
     },
     {
       "name": "hugo",
-      "version": "0.172.4",
+      "version": "0.173.1",
       "description": "The fastest framework for building websites, written in Go.",
       "kind": "external",
       "category": "developer",
@@ -9044,9 +9044,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe",
+          "sha256": "27186436f9db67605bb156ff4de040152adc33baf2e524ba444e3f2933019121",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_windows-amd64.zip"
           ],
           "files": [
             {
@@ -9054,13 +9054,13 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 23019967
+          "size": 23323215
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a12cc82c446017528be5b787a801d45f4ee511e9917d7e346d1b122c59218f9",
+          "sha256": "0b0d070efacede8f1e6e4e2de0dc124855023b7ef2e0d6ab1bc55e0f3147cb8f",
           "urls": [
-            "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-arm64.zip"
+            "https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_windows-arm64.zip"
           ],
           "files": [
             {
@@ -9068,7 +9068,7 @@
               "to": "hugo.exe"
             }
           ],
-          "size": 21182149
+          "size": 21330396
         }
       },
       "update": {
