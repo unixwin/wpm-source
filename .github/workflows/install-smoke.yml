@@ -68,7 +68,12 @@ jobs:
             Write-Host 'arm64-curl-ok'
             exit 0
           }
-          $indexHash = (Get-FileHash index.json).Hash
+          # Verify the exact file WPM fetches, independent of checkout CRLF conversion.
+          $raw = Join-Path $env:RUNNER_TEMP "candidate-index.json"
+          Invoke-WebRequest -Uri "$repo/$env:GITHUB_SHA/index.json" -OutFile $raw
+          $indexHash = (Get-FileHash $raw).Hash
+          $blob = git rev-parse HEAD:index.json
+          if ($LASTEXITCODE -or $blob -ne 'dda121db4e9929848a0c0826a5f8fbc937d6245a') { throw "wrong Git blob" }
           if ($indexHash -ne 'fd04570371305d7ae553a64314ce228bee62f6396534cbc0a74f77d5e3bff067') { throw "unexpected combined index" }
           Write-Host "main=0244e7505f4d93534bf11cf38a3fb9dab458ff20 PR291=$curl combined=$indexHash"
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
