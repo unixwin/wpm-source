@@ -10813,7 +10813,7 @@
     },
     {
       "name": "buf",
-      "version": "1.72.0",
+      "version": "1.76.0",
       "description": "Buf: Protobuf linting, breaking-change detection, and management toolchain.",
       "kind": "external",
       "category": "developer",
@@ -10824,9 +10824,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "6e8f6d043e520bc81cae7b85d4cd6d93e57716a8a9842d5d18200191ee259cb5",
+          "sha256": "afa9d3ec29d0cfe48b6e93470b77391fe2416c24ed6428a39840fe55f1361a74",
           "urls": [
-            "https://github.com/bufbuild/buf/releases/download/v1.72.0/buf-Windows-x86_64.exe"
+            "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Windows-x86_64.exe"
           ],
           "files": [
             {
@@ -10834,13 +10834,13 @@
               "to": "buf.exe"
             }
           ],
-          "size": 55367680
+          "size": 51742208
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "cc06910c1b69715b598fc8d1958538c86b656c05f6dd0a516dfa90c325dcbead",
+          "sha256": "69fdda804a9d1cd350a40aaa7e5a946ccc8f0745057e10b22c2fcdb72909982b",
           "urls": [
-            "https://github.com/bufbuild/buf/releases/download/v1.72.0/buf-Windows-arm64.exe"
+            "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Windows-arm64.exe"
           ],
           "files": [
             {
@@ -10848,7 +10848,7 @@
               "to": "buf.exe"
             }
           ],
-          "size": 51508736
+          "size": 48086016
         }
       },
       "update": {
