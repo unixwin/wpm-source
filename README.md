@@ -84,13 +84,12 @@ therefore cannot loop, and members that are already installed are skipped
 instead of re-downloaded. The bundle itself gets no receipt - it installs
 nothing - so `wpm installed` shows exactly the members.
 
-The rule a bundle has to keep is one name, one owner: `<root>\usr\bin` holds a
+Each command needs one owner. `<root>\usr\bin` holds a
 single file per command, so a member whose command name is already taken (a
 WinuxCmd builtin link, or another package's entry) fails with "destination
 exists" instead of silently shadowing it, and PATH order cannot arbitrate
 between two claimants inside one root. `build-base` therefore adds only names
-WinuxCmd does not ship - the 25 names it contributes are disjoint from
-WinuxCmd's 172 default-edition entries.
+WinuxCmd does not ship. The bsdtar package provides both `bsdtar` and `tar`.
 
 Members can also overlap *inside* one artifact (the WinLibs payload carries its
 own cmake, ctest, cpack, ninja, dos2unix, unix2dos and strings). Those files are
@@ -101,8 +100,9 @@ real entry.
 
 Unlike a bundle, an **alias** entry installs something under another name:
 `git` is `alias_of: niugit`, and a package's `aliases` field links an extra
-name to an executable it already installs (`bsdtar` also provides `tar`). An
-alias is only safe for flat packages - a shim-layout command's entry is a
+name to an executable it already installs. Never add an alias for a name
+already provided by the package's command mappings. An alias is only safe
+for flat packages - a shim-layout command's entry is a
 forwarder, and a hardlink of it would have no `shims.map` payload of its own.
 
 ## Source Layout

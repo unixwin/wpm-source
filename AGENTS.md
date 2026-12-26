@@ -32,12 +32,31 @@ no undo other than a follow-up PR.
 - Prefer `layout: shim` for anything with private DLLs or several commands: it
   keeps the payload (and its DLLs) out of `<root>/usr/bin`, which is a PATH
   neighbour. Reserve `flat` for the binary that must be the PATH entry itself.
+- A shim command's payload runs from where its `files` mapping puts it, and it
+  resolves its own DLLs and RUNTIME_PREFIX-style paths (sysroot, exec-path)
+  relative to that spot. Never hoist an exe out of a directory-mapped tree to
+  the package root (`to: <name>.exe` on an exe the artifact ships inside a
+  tree) - the shim forwards to the detached root copy, which dies
+  `0xC0000135` when it needs its sibling DLLs. Keep the exe inside its
+  runtime tree (enumerate the tree's files, or map the whole tree so the exe
+  lands at the payload root), and never let a file mapping land inside a
+  directory-mapped subtree - wpm fails that install in either order.
+  `scripts/validate-index.ps1` rejects both shapes; see
+  `docs/index-schema.md` §"shim 载荷的 runtime-tree 规则".
 
 ## Flow
 
 - The `winuxcmd` core entry is written by the WinuxCmd release workflow
   automatically; every other entry is a pull request (niugit, gawk, openssh,
   ...).
+- Version bumps for entries carrying an `update` block with
+  `mode: "auto"` are opened by the excavator workflow
+  (`scripts/excavate.py`, see docs/index-schema.md) - one PR per
+  package, marked UNVERIFIED-BY-CAPTAIN, never merged by the bot.
+  An `update` config must pass `scripts/excavate.py --validate`
+  (templates fed with the pinned version reproduce the pinned URLs
+  byte-for-byte); entries that cannot be automated carry
+  `mode: "manual"` with a `reason`, never a silent omission.
 - If a release's index job was skipped (a repository without
   `WPM_SOURCE_TOKEN`, e.g. niu-git), open the entry PR by hand from the
   release's measured digests.

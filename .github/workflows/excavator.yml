@@ -1,0 +1,177 @@
+name: excavator
+
+# Scoop-style automatic index updates. Package entries in index.json
+# may carry an `update` block (see docs/index-schema.md);
+# scripts/excavate.py polls the upstreams of every `mode: "auto"`
+# entry and, for each outdated one, downloads the new artifacts,
+# measures sha256 + size from the real bytes, verifies the entry's
+# `files` mappings still exist in the archive, mirrors what must be
+# mirrored into unixwin/wpm-artifacts, and opens ONE pull request
+# per package. Nothing is pushed to main, nothing auto-merges: the
+# captain reviews and merges (install-smoke runs on every PR).
+# Per-run throttle: at most 20 NEW PRs per run, and a package whose
+# excavator PR is already open is skipped entirely (no re-push, no
+# smoke re-dispatch, no repeat comment) until that PR is resolved.
+#
+# Token strategy - the GITHUB_TOKEN trap: pull requests created
+# with the workflow's own GITHUB_TOKEN do NOT trigger other
+# workflows, so install-smoke would silently never run on them.
+# Two routes:
+#   1. Preferred: a dedicated GitHub App (repo secrets
+#      WPM_EXCAVATOR_APP_ID + WPM_EXCAVATOR_APP_PRIVATE_KEY,
+#      installed on wpm-source + wpm-artifacts). PRs opened with an
+#      App installation token trigger workflows normally, and the
+#      App token can also write wpm-artifacts for mirrored
+#      packages.
+#   2. Fallback (no App secrets): GITHUB_TOKEN opens the PRs, then
+#      this workflow explicitly dispatches install-smoke against
+#      each PR branch - workflow_dispatch is exempt from the
+#      no-trigger rule - and comments on the PR pointing at the
+#      run. Mirrored packages are skipped in this mode because
+#      GITHUB_TOKEN cannot write another repository.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *" # every 6 hours
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Comma-separated package names (default: all auto entries)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Only report outdated packages, open no PRs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # fallback route dispatches install-smoke
+
+concurrency:
+  group: excavator
+  cancel-in-progress: false
+
+jobs:
+  excavate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Mint excavator token (GitHub App, when configured)
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.WPM_EXCAVATOR_APP_ID }}
+          private-key: ${{ secrets.WPM_EXCAVATOR_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: "wpm-source,wpm-artifacts"
+
+      - name: Select token mode
+        id: mode
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if [ "${{ steps.app-token.outcome }}" = "success" ] && [ -n "$APP_TOKEN" ]; then
+            echo "mode=app" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=fallback" >> "$GITHUB_OUTPUT"
+          fi
+          echo "selected token mode: $(cat "$GITHUB_OUTPUT")"
+
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Find outdated packages
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          PACKAGES_INPUT: ${{ inputs.packages }}
+        run: |
+          ARGS=()
+          if [ -n "$PACKAGES_INPUT" ]; then ARGS=(--only "$PACKAGES_INPUT"); fi
+          python3 scripts/excavate.py --check "${ARGS[@]}" --out excavator-check.json
+          python3 - <<'PYEOF'
+          import json
+          r = json.load(open("excavator-check.json"))
+          names = [u["name"] for u in r["updates"]]
+          open("outdated.txt", "w").writelines(f"{name}\n" for name in names)
+          print(f"{len(names)} outdated: {names}")
+          PYEOF
+
+      - name: Open one PR per outdated package
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -u
+          if [ "$MODE" = "fallback" ]; then export WPM_EXCAVATOR_NO_MIRROR=1; fi
+          OPENED=0
+          MAX_PER_RUN=20
+          while IFS= read -r pkg; do
+            [ -n "$pkg" ] || continue
+            if [ "$OPENED" -ge "$MAX_PER_RUN" ]; then
+              echo "per-run cap $MAX_PER_RUN reached; remaining outdated packages wait for the next run"
+              break
+            fi
+            if [ "$(gh pr view "excavator/$pkg" --repo "${{ github.repository }}" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+              echo "open PR already exists for $pkg; skipping (no re-push, no smoke re-dispatch)"
+              continue
+            fi
+            git checkout -B "excavator/$pkg" origin/main
+            if ! python3 scripts/excavate.py --apply --only "$pkg" --out "apply-$pkg.json"; then
+              echo "::warning::excavator failed for $pkg; skipping"
+              git checkout -- index.json || true
+              continue
+            fi
+            if git diff --quiet -- index.json; then
+              echo "no index change for $pkg (already current?)"
+              continue
+            fi
+            OLD=$(python3 -c "import json;print(json.load(open('apply-$pkg.json'))['updates'][0]['old'])")
+            NEW=$(python3 -c "import json;print(json.load(open('apply-$pkg.json'))['updates'][0]['new'])")
+            python3 - "$pkg" <<'PYEOF'
+          import json, sys
+          pkg = sys.argv[1]
+          d = json.load(open(f"apply-{pkg}.json"))["updates"][0]
+          lines = ["UNVERIFIED-BY-CAPTAIN - automated index update opened by the wpm excavator.",
+                   "", f"**{pkg}: {d['old']} -> {d['new']}**", ""]
+          lines.append(f"- Upstream release: {d['release_url']} (tag `{d['tag']}`)")
+          lines.append(f"- Hash mode: {d['hash_mode']} (sha256 + size measured from the downloaded artifact bytes)")
+          if d["mirror"]:
+              lines.append("- Mirrored into unixwin/wpm-artifacts; index urls are [mirror, upstream].")
+          for arch, a in d["arches"].items():
+              lines.append(f"- {arch}: {a['url']}")
+              lines.append(f"  size {a['size']}, sha256 `{a['sha256']}`")
+          if d["files_missing"]:
+              lines.append("")
+              lines.append("**WARNING - files check FAILED**: these `files[].from` paths were not "
+                           "found in the new archive; the entry needs a human fix before merge:")
+              for arch, miss in d["files_missing"].items():
+                  lines.append(f"- {arch}: {', '.join(miss)}")
+          if d["note"]:
+              lines.append(f"- Note: {d['note']}")
+          lines += ["", "Refs: wpm index automation (excavator)."]
+          open(f"pr-body-{pkg}.md", "w").write("\n".join(lines))
+          PYEOF
+            git add index.json
+            git -c user.name="wpm-excavator" -c user.email="wpm-excavator@unixwin.dev" \
+              commit -m "$pkg: update to $NEW (excavator)"
+            git push --force-with-lease origin "excavator/$pkg"
+            if gh pr create --repo "${{ github.repository }}" --base main \
+                 --head "excavator/$pkg" --title "$pkg: update to $NEW" \
+                 --body-file "pr-body-$pkg.md"; then
+              OPENED=$((OPENED + 1))
+            else
+              echo "::warning::gh pr create failed for $pkg (an open PR may already exist)"
+            fi
+            if [ "$MODE" = "fallback" ]; then
+              gh workflow run install-smoke.yml --repo "${{ github.repository }}" \
+                --ref "excavator/$pkg" -f packages="$pkg" || true
+              gh pr comment "excavator/$pkg" --repo "${{ github.repository }}" \
+                --body "install-smoke was dispatched explicitly against this branch (fallback token mode: PRs opened with GITHUB_TOKEN do not trigger workflows by themselves). See the Actions tab for the run." || true
+            fi
+          done < outdated.txt
