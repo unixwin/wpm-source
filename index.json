@@ -7711,7 +7711,7 @@
     },
     {
       "name": "httpx",
-      "version": "1.10.0",
+      "version": "1.13.1",
       "description": "Fast and multi-purpose HTTP toolkit for web application security testing.",
       "kind": "external",
       "category": "security",
@@ -7722,9 +7722,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "5b157473d301a289e6c7c33e31130db019f9ea51e112cff509bc60eb9c2072ba",
+          "sha256": "fcc86df0f8d72e98c9e14f2c43f8022f947edf08e90885124b1af04add69605e",
           "urls": [
-            "https://github.com/projectdiscovery/httpx/releases/download/v1.10.0/httpx_1.10.0_windows_amd64.zip"
+            "https://github.com/projectdiscovery/httpx/releases/download/v1.13.1/httpx_1.13.1_windows_amd64.zip"
           ],
           "files": [
             {
@@ -7732,7 +7732,7 @@
               "to": "httpx.exe"
             }
           ],
-          "size": 18558049
+          "size": 18566774
         }
       },
       "update": {
