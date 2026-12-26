@@ -4868,7 +4868,7 @@
           ],
           "files": [
             {
-              "from": "ouch-x86_64-pc-windows-msvc/ouch.exe",
+              "from": "ouch-aarch64-pc-windows-msvc/ouch.exe",
               "to": "ouch.exe"
             }
           ],
