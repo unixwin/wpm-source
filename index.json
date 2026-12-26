@@ -4042,8 +4042,29 @@
             {
               "from": "hurlfmt.exe",
               "to": "hurlfmt.exe"
+            },
+            {
+              "from": "iconv-2.dll",
+              "to": "iconv-2.dll"
+            },
+            {
+              "from": "libcurl.dll",
+              "to": "libcurl.dll"
+            },
+            {
+              "from": "libxml2.dll",
+              "to": "libxml2.dll"
+            },
+            {
+              "from": "nghttp2.dll",
+              "to": "nghttp2.dll"
+            },
+            {
+              "from": "z.dll",
+              "to": "z.dll"
             }
-          ]
+          ],
+          "layout": "shim"
         }
       },
       "update": {
