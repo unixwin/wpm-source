@@ -12105,7 +12105,7 @@
           ],
           "files": [
             {
-              "from": "etcd-v3.7.1-windows-amd64/",
+              "from": "etcd-v3.7.5-windows-amd64/",
               "to": "./"
             }
           ],
