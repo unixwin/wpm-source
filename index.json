@@ -13284,7 +13284,7 @@
     },
     {
       "name": "vale",
-      "version": "3.32.0",
+      "version": "3.33.1",
       "description": "Syntax-aware linter for prose.",
       "kind": "external",
       "category": "document",
@@ -13295,11 +13295,11 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "7d2015ac2e57b0b603b9d2ff36f4b8c6dbca082196902885cb4b926a29a93cb7",
+          "sha256": "ba70a64e565e384a9dd7a6c9089a0fb1dd0081c5bf312b1dcf9dfaacd63b5c50",
           "urls": [
-            "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Windows_64-bit.zip"
+            "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_Windows_64-bit.zip"
           ],
-          "size": 15104346,
+          "size": 14202993,
           "files": [
             {
               "from": "vale.exe",
