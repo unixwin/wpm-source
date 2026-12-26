@@ -42,7 +42,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $root = Join-Path $env:RUNNER_TEMP 'build-root'
-          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:GITHUB_SHA/index.json"
+          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/b13e85dd2d88b56e099c523857ad6e1e93a8847c/index.json"
+          $blob = git rev-parse HEAD:index.json
+          if ($LASTEXITCODE -or $blob -ne '7095bedcd90ea659b9cac49004f5aba66ebe4f68') { throw "wrong index blob" }
+          $raw = Join-Path $env:RUNNER_TEMP 'pinned-source.json'
+          Invoke-WebRequest -Uri $source -OutFile $raw
+          $digest = (Get-FileHash $raw).Hash
+          if ($digest -ne 'ff7ac597b8d5026253f40df6ef30d54f9115a5277d395fb222d5855a1730ab3d') { throw 'wrong raw index' }
+          Write-Host "source=$source blob=$blob sha256=$digest"
           function Invoke-WpmCheck {
             & $env:WPM_EXE -r $root @args
             if ($LASTEXITCODE) { throw "wpm $args failed" }
@@ -100,3 +107,10 @@ jobs:
           if ($LASTEXITCODE) { throw 'cmake execution' }
           Invoke-WpmCheck -s pinned install build-base -y --no-path
           Write-Host 'bundle-repeat-ok'
+          $payload = Join-Path $root 'opt\cmake'
+          $files = (Get-ChildItem -LiteralPath $payload -File -Recurse -Force).Count
+          if ($files -ne 8819) { throw "CMake distribution contains $files files" }
+          foreach ($rel in @('bin/cmake-gui.exe','bin/cmcldeps.exe','doc/cmake/LICENSE.rst','doc/cmake/CONTRIBUTORS.rst','doc/cmake/cmlibuv/LICENSE','doc/cmake/cmsys/Copyright.txt','doc/cmake/cmzlib/Copyright.txt','doc/cmake/cmzstd/LICENSE','share/cmake-4.4/Modules/CMake.cmake')) {
+            if ((Get-Item -LiteralPath (Join-Path $payload $rel)).Length -le 0) { throw "empty $rel" }
+          }
+          Write-Host "complete-cmake-payload-ok files=$files"
