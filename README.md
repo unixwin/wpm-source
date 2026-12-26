@@ -101,8 +101,9 @@ real entry.
 
 Unlike a bundle, an **alias** entry installs something under another name:
 `git` is `alias_of: niugit`, and a package's `aliases` field links an extra
-name to an executable it already installs (`bsdtar` also provides `tar`). An
-alias is only safe for flat packages - a shim-layout command's entry is a
+name to an executable it already installs. Never add an alias for a name
+already provided by the package's command mappings. An alias is only safe
+for flat packages - a shim-layout command's entry is a
 forwarder, and a hardlink of it would have no `shims.map` payload of its own.
 
 ## Source Layout

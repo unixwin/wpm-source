@@ -88,11 +88,7 @@ bundle 自身不安装任何文件(`artifacts` 为空、正常不写 `installs` 
 
 ### aliases
 
-```jsonc
-{ "name": "bsdtar", "commands": [ "bsdtar" ], "aliases": [ "tar" ] }
-```
-
-`aliases` 里的每个名字是已安装可执行文件的额外硬链接(`usr\bin\tar.exe` → `usr\bin\bsdtar.exe`);元素可以是字符串,或 `{ "name": "tar", "target": "bsdtar" }`(缺省 target 取 `commands[0]`)。只适用于 `flat` 包:shim 包的入口是转发器,硬链接出去的别名在 `shims.map` 里没有对应载荷,运行即报 payload missing。另有整包别名 `alias_of`(`git` → `niugit`)。
+仅在 flat 包中使用 `aliases` 为已安装的命令创建额外硬链接。元素可以是字符串，或指定 `name` 和 `target` 的对象。省略 `target` 时使用 `commands[0]`。已通过 `commands` 和文件映射提供的名称无需再声明为别名。shim 入口依赖 `shims.map` 中对应的载荷记录，单独创建硬链接无法补齐该记录。整包别名使用 `alias_of`，例如 `git` 指向 `niugit`。
 
 ## 2. wpm --json 输出契约
 

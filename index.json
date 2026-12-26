@@ -10056,14 +10056,11 @@
     {
       "name": "bsdtar",
       "version": "3.8.1",
-      "description": "Modern statically-linked bsdtar (libarchive) tar replacement. Also installs the `tar` name as a hardlink of bsdtar.exe: WinuxCmd ships no tar (178 commands, no tar/bsdtar), so `tar` otherwise resolves to C:\\Windows\\System32\\tar.exe - the same libarchive tool but an OS-bound version. bsdtar reads/writes tar, gzip, bzip2, xz, zstd and zip archives, so `tar xf` covers the configure-time unpacking that unzip was needed for.",
+      "description": "Modern statically-linked bsdtar (libarchive) tar replacement.",
       "kind": "external",
       "license": "BSD-2-Clause",
       "commands": [
         "bsdtar"
-      ],
-      "aliases": [
-        "tar"
       ],
       "artifacts": {
         "windows-x64": {
