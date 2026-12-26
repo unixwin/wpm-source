@@ -9721,7 +9721,7 @@
     },
     {
       "name": "croc",
-      "version": "11.2.4",
+      "version": "11.7.4",
       "description": "Easily and securely send files and folders between machines end-to-end encrypted.",
       "kind": "external",
       "category": "network",
@@ -9732,9 +9732,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "77f9a16d63c18e8c28166696126ef65f4a418d8167e4b5499739a8e2c0535cf8",
+          "sha256": "5c1befeafe1d4e6fa6d232a1f2ac330e6664b16b81c9cd8cf979bae215372f96",
           "urls": [
-            "https://github.com/schollz/croc/releases/download/v11.2.4/croc_v11.2.4_Windows-64bit.zip"
+            "https://github.com/schollz/croc/releases/download/v11.7.4/croc_v11.7.4_Windows-64bit.zip"
           ],
           "files": [
             {
@@ -9742,13 +9742,13 @@
               "to": "croc.exe"
             }
           ],
-          "size": 3825046
+          "size": 13463102
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "cbaa5b7a6e12f053014601c5fc014aa814f7baff6a934185d6f608b9df884d56",
+          "sha256": "1610a21e7f26f9aa8356e8ae3658b0598720ef51df5ff245b7bc72b0ec17398d",
           "urls": [
-            "https://github.com/schollz/croc/releases/download/v11.2.4/croc_v11.2.4_Windows-ARM64.zip"
+            "https://github.com/schollz/croc/releases/download/v11.7.4/croc_v11.7.4_Windows-ARM64.zip"
           ],
           "files": [
             {
@@ -9756,7 +9756,7 @@
               "to": "croc.exe"
             }
           ],
-          "size": 3394759
+          "size": 11800698
         }
       },
       "update": {
