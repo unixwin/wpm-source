@@ -8075,7 +8075,7 @@
     },
     {
       "name": "lefthook",
-      "version": "2.1.10",
+      "version": "2.3.3",
       "description": "Fast Git hooks manager for teams with cross-platform support.",
       "kind": "external",
       "category": "developer",
@@ -8086,9 +8086,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "29ef0182974cf0cd156f7eeb4db6284ad96c58933ff67eb7bc1836f909f119a7",
+          "sha256": "145a1ebd724a9d3ef032fd8f3267a44dd5198756c73c05502894e3d35fb6a036",
           "urls": [
-            "https://github.com/evilmartians/lefthook/releases/download/v2.1.10/lefthook_2.1.10_Windows_x86_64.exe"
+            "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_x86_64.exe"
           ],
           "files": [
             {
@@ -8096,13 +8096,13 @@
               "to": "lefthook.exe"
             }
           ],
-          "size": 15028736
+          "size": 15566848
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "00bdde100a295eb6e72d1aecc5b6c1255ead4c4c9e2588f98502aa964c2299c2",
+          "sha256": "98880171ff195b1be75628b964259bb65210938f0a6946362ede56d89d3dbc6c",
           "urls": [
-            "https://github.com/evilmartians/lefthook/releases/download/v2.1.10/lefthook_2.1.10_Windows_arm64.exe"
+            "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_arm64.exe"
           ],
           "files": [
             {
@@ -8110,7 +8110,7 @@
               "to": "lefthook.exe"
             }
           ],
-          "size": 13678592
+          "size": 14171136
         }
       },
       "update": {
