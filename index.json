@@ -2687,7 +2687,7 @@
     },
     {
       "name": "gh-dash",
-      "version": "4.25.2",
+      "version": "4.28.0",
       "description": "Terminal dashboard for GitHub pull requests and issues.",
       "kind": "external",
       "category": "developer",
@@ -2698,10 +2698,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 24685568,
-          "sha256": "5936981bd98d671a00de9e872c5fc5be126106e5f06b1a962fbd198e7502a8db",
+          "size": 25550336,
+          "sha256": "016ed8e632f177aa6f75463f33a8ea71aaa5a207dc1134d73d202ec7c67215a2",
           "urls": [
-            "https://github.com/dlvhdr/gh-dash/releases/download/v4.25.2/gh-dash_v4.25.2_windows-amd64.exe"
+            "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_windows-amd64.exe"
           ],
           "files": [
             {
@@ -2712,9 +2712,9 @@
         },
         "windows-arm64": {
           "type": "exe",
-          "sha256": "d0470b59d65a14e7ae071d4a4831f6a4768f2afbd0d28380a54287f93e7501a4",
+          "sha256": "886d66a54eaa9cbe063d3265b5a2c16e62bbe5be43c881baeed0af9d7eb3a8d1",
           "urls": [
-            "https://github.com/dlvhdr/gh-dash/releases/download/v4.25.2/gh-dash_v4.25.2_windows-arm64.exe"
+            "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_windows-arm64.exe"
           ],
           "files": [
             {
@@ -2722,7 +2722,7 @@
               "to": "gh-dash.exe"
             }
           ],
-          "size": 22841344
+          "size": 23637504
         }
       },
       "update": {
@@ -3007,7 +3007,7 @@
     },
     {
       "name": "kind",
-      "version": "0.32.0",
+      "version": "0.33.0",
       "description": "Run local Kubernetes clusters using Docker containers.",
       "kind": "external",
       "category": "cloud",
@@ -3018,10 +3018,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 10833920,
-          "sha256": "0bcb2d1cfedc1912d664014db716937e8a0e843e91c6807b4db2025dbc8989fa",
+          "size": 10844160,
+          "sha256": "4b22adaa135368c5a465d56bbd8e520cbea87272a06ca00b6078e7b81515c9fc",
           "urls": [
-            "https://github.com/kubernetes-sigs/kind/releases/download/v0.32.0/kind-windows-amd64"
+            "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-windows-amd64"
           ],
           "files": [
             {
@@ -3584,7 +3584,7 @@
     },
     {
       "name": "ast-grep",
-      "version": "0.45.1",
+      "version": "0.51.4",
       "description": "Structural code search and rewrite tool for large codebases.",
       "kind": "external",
       "category": "developer",
@@ -3595,10 +3595,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 15016756,
-          "sha256": "b816b375df6a30f8e5d91d706dccae6127346e68970788cf8c2decee54bcaa31",
+          "size": 16909217,
+          "sha256": "815abb95d923b4468dc5cae419b8e5af337de2622711cff51545539294114295",
           "urls": [
-            "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-x86_64-pc-windows-msvc.zip"
+            "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3609,9 +3609,9 @@
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "88c27b45a70a279b987bf3949c1d289cbc0484513f87c4bdd07ad313bd1bec91",
+          "sha256": "6b7802e86c7a954222471320ddcceea1937d8f1932667bec2e0a0dbd815d9de5",
           "urls": [
-            "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-aarch64-pc-windows-msvc.zip"
+            "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -3619,7 +3619,7 @@
               "to": "sg.exe"
             }
           ],
-          "size": 14418648
+          "size": 16150015
         }
       },
       "update": {
@@ -7445,7 +7445,7 @@
     },
     {
       "name": "loki",
-      "version": "3.7.6",
+      "version": "3.7.11",
       "description": "Log aggregation system designed for efficiently querying log data.",
       "kind": "external",
       "category": "monitoring",
@@ -7456,9 +7456,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "3360aa5b48afe55f4a88734a139934377de05e6c15646e5c5ed32329806e4337",
+          "sha256": "25614f6ac51ffc596a699a77a37ebf6a814587565ea23eb2d4c49e3b7a71efbb",
           "urls": [
-            "https://github.com/grafana/loki/releases/download/v3.7.6/loki-windows-amd64.exe.zip"
+            "https://github.com/grafana/loki/releases/download/v3.7.11/loki-windows-amd64.exe.zip"
           ],
           "files": [
             {
@@ -7466,7 +7466,7 @@
               "to": "loki.exe"
             }
           ],
-          "size": 46959270
+          "size": 49090904
         }
       },
       "update": {
@@ -8218,7 +8218,7 @@
     },
     {
       "name": "mise",
-      "version": "2026.8.4",
+      "version": "2026.12.14",
       "description": "Polyglot runtime version manager and task runner for development tools.",
       "kind": "external",
       "category": "developer",
@@ -8229,9 +8229,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9ce8169533c129c05b8d0daf0325eb5d72fcaa1908cd49adff35a82e3f4f69e1",
+          "sha256": "8770a22f4506c69fce25b1e0ca0704129affa40546ac25c371baed54684db286",
           "urls": [
-            "https://github.com/jdx/mise/releases/download/v2026.8.4/mise-v2026.8.4-windows-x64.zip"
+            "https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-x64.zip"
           ],
           "files": [
             {
@@ -8239,13 +8239,13 @@
               "to": "mise.exe"
             }
           ],
-          "size": 43495042
+          "size": 96237536
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "0c1f3f0553459e366b284db2a2bf2f0b2c52c6838dddccee96fb494309c97126",
+          "sha256": "63511e674a5a4db749ba080752fc2e197e34aa501c74aa9f3877763e22232f9e",
           "urls": [
-            "https://github.com/jdx/mise/releases/download/v2026.8.4/mise-v2026.8.4-windows-arm64.zip"
+            "https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-arm64.zip"
           ],
           "files": [
             {
@@ -8253,7 +8253,7 @@
               "to": "mise.exe"
             }
           ],
-          "size": 40359646
+          "size": 87824437
         }
       },
       "update": {
@@ -10295,7 +10295,7 @@
     },
     {
       "name": "conftest",
-      "version": "0.69.0",
+      "version": "0.71.1",
       "description": "Test structured configuration data against Open Policy Agent policies.",
       "kind": "external",
       "category": "cloud",
@@ -10306,9 +10306,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "be95f90cd22d00e709a7ad37bdac357c103b4f81d92dc51ca75a60e5f3905cf5",
+          "sha256": "34d623334b5e7ed4465bf62a4cb3b092684859cd3d224bbd390925a0852b922a",
           "urls": [
-            "https://github.com/open-policy-agent/conftest/releases/download/v0.69.0/conftest_0.69.0_Windows_x86_64.zip"
+            "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Windows_x86_64.zip"
           ],
           "files": [
             {
@@ -10316,13 +10316,13 @@
               "to": "conftest.exe"
             }
           ],
-          "size": 22534905
+          "size": 23452528
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3a37240aa7a4ec755b7bffd6bb117eab656eefeefd19c47f293636ed364d1dce",
+          "sha256": "a96dd3eea3034b8d6f4fbccd721e5a296dbf5c302af0e32b0bd16ecb2fab69f0",
           "urls": [
-            "https://github.com/open-policy-agent/conftest/releases/download/v0.69.0/conftest_0.69.0_Windows_arm64.zip"
+            "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Windows_arm64.zip"
           ],
           "files": [
             {
@@ -10330,7 +10330,7 @@
               "to": "conftest.exe"
             }
           ],
-          "size": 20052482
+          "size": 20762096
         }
       },
       "update": {
@@ -10788,7 +10788,7 @@
     },
     {
       "name": "flux",
-      "version": "2.9.4",
+      "version": "2.10.2",
       "description": "GitOps toolkit CLI for Kubernetes — FluxCD reconciliation engine.",
       "kind": "external",
       "category": "cloud",
@@ -10799,9 +10799,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "524a148bdc77d6baa05fb22472e2ecf153f51c198ff299475a7245e4016b06c2",
+          "sha256": "8e2fdf1fa83045fc0fda14ea0cbb22f335c56ef42713c147b45ee8e76817775f",
           "urls": [
-            "https://github.com/fluxcd/flux2/releases/download/v2.9.4/flux_2.9.4_windows_amd64.zip"
+            "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_windows_amd64.zip"
           ],
           "files": [
             {
@@ -10809,13 +10809,13 @@
               "to": "flux.exe"
             }
           ],
-          "size": 25414659
+          "size": 26880143
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a1e862dc9117f002aa17ace6cb2de52c93554240ff47444f148d6786c3a2f628",
+          "sha256": "0b4332443a3c8b8d27742b4a89ff07214c0f4566beafd6ffb4f0638ceafb84a3",
           "urls": [
-            "https://github.com/fluxcd/flux2/releases/download/v2.9.4/flux_2.9.4_windows_arm64.zip"
+            "https://github.com/fluxcd/flux2/releases/download/v2.10.2/flux_2.10.2_windows_arm64.zip"
           ],
           "files": [
             {
@@ -10823,7 +10823,7 @@
               "to": "flux.exe"
             }
           ],
-          "size": 22396638
+          "size": 23560238
         }
       },
       "update": {
@@ -11831,7 +11831,7 @@
     },
     {
       "name": "terragrunt",
-      "version": "1.1.3",
+      "version": "1.2.4",
       "description": "Thin wrapper for Terraform/OpenTofu providing extra tools and DRY configurations.",
       "kind": "external",
       "license": "MIT",
@@ -11841,9 +11841,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "754687ad0874e4299e667c10af793208cf0347d64f376d4c21c9b1824cb8b022",
+          "sha256": "abc2fe1a6969ea3649591a303e5296e98bfa5fa8bfd66c5ffe979635b6f4bc11",
           "urls": [
-            "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.3/terragrunt_windows_amd64.exe"
+            "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_windows_amd64.exe"
           ],
           "files": [
             {
@@ -11851,7 +11851,7 @@
               "to": "terragrunt.exe"
             }
           ],
-          "size": 91921000
+          "size": 97367552
         }
       },
       "category": "developer",
@@ -12861,7 +12861,7 @@
     },
     {
       "name": "doctl",
-      "version": "1.167.0",
+      "version": "2.20.0",
       "description": "Official DigitalOcean command-line client.",
       "kind": "external",
       "license": "Apache-2.0",
@@ -12871,9 +12871,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b82bc318ce518ab973d900942cc5474faac22e3801c583d52a2eb3d39e77abd4",
+          "sha256": "4922dab3a8ca7b2d30f426f576b077a88df6d7f44e62945a21b2903ddfb3d35f",
           "urls": [
-            "https://github.com/digitalocean/doctl/releases/download/v1.167.0/doctl-1.167.0-windows-amd64.zip"
+            "https://github.com/digitalocean/doctl/releases/download/v2.20.0/doctl-2.20.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -12881,13 +12881,13 @@
               "to": "doctl.exe"
             }
           ],
-          "size": 18757869
+          "size": 25947994
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "a1d400f8d7db73d2de2008e60e910d2934d86d1726772ec9a3d3d91dde419c01",
+          "sha256": "8a1fd976729cccc42df804f7f031394dfd4e5ad18dc35f6b03764bae3db3be87",
           "urls": [
-            "https://github.com/digitalocean/doctl/releases/download/v1.167.0/doctl-1.167.0-windows-arm64.zip"
+            "https://github.com/digitalocean/doctl/releases/download/v2.20.0/doctl-2.20.0-windows-arm64.zip"
           ],
           "files": [
             {
@@ -12895,7 +12895,7 @@
               "to": "doctl.exe"
             }
           ],
-          "size": 17034935
+          "size": 23623629
         }
       },
       "category": "cloud",
