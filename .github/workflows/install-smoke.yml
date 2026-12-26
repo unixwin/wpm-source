@@ -1,5 +1,11 @@
 name: install-smoke
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      arm:
+        type: boolean
+        default: false
+        description: Also verify ARM64 curl
 permissions:
   contents: read
 jobs:
@@ -9,11 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: windows-latest
-            arch: x64
-          - runner: windows-11-arm
-            arch: arm64
+        include: ${{ fromJSON(inputs.arm && '[{"runner":"windows-latest","arch":"x64"},{"runner":"windows-11-arm","arch":"arm64"}]' || '[{"runner":"windows-latest","arch":"x64"}]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -72,7 +74,11 @@ jobs:
           Invoke-WpmCheck -s baseline install winuxcmd -y --no-path
           Invoke-WpmCheck -s baseline install rust -y --no-path
           Invoke-WpmCheck source add candidate "$repo/$env:GITHUB_SHA/index.json"
-          Invoke-WpmCheck -s candidate update rust -y --no-path
+          Invoke-WpmCheck -s candidate index update
+          $upgrade = & $env:WPM_EXE -r $root -s candidate update rust -y --no-path 2>&1
+          $rc = $LASTEXITCODE
+          $upgrade
+          if ($rc -or "$upgrade" -notmatch 'installed rust 1\.98\.1-unixwin1') { throw "candidate upgrade missing" }
           $env:PATH = "$root\bin;$root\usr\bin;$env:PATH"
           $failed = @()
           foreach ($dir in @("bin","usr\bin")) {
@@ -82,9 +88,21 @@ jobs:
               if ($LASTEXITCODE) { $failed += "$dir/$tool" }
             }
           }
-          if ($failed.Count) { throw "failed after update $failed" }
+          if ($failed.Count) {
+            Write-Host "Failed after update $failed"
+            Invoke-WpmCheck uninstall rust -y
+            Invoke-WpmCheck -s candidate install rust -y --no-path
+            foreach ($dir in @("bin","usr\bin")) {
+              foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
+                & "$root\$dir\$tool.exe" --version
+                if ($LASTEXITCODE) { throw "reinstall failed $dir/$tool" }
+              }
+            }
+            Write-Host 'reinstall-ok'
+          }
           'fn main(){println!("upgrade-ok");}' | Set-Content hello.rs
           & "$root\bin\rustc.exe" hello.rs
           if ($LASTEXITCODE) { throw "compile" }
           .\hello.exe
           if ($LASTEXITCODE) { throw "execution" }
+          if ($failed.Count) { throw "Reinstall needed after update" }
