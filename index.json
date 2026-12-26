@@ -6864,9 +6864,14 @@
             {
               "from": "iperf3.exe",
               "to": "iperf3.exe"
+            },
+            {
+              "from": "cygwin1.dll",
+              "to": "cygwin1.dll"
             }
           ],
-          "size": 1214289
+          "size": 1214289,
+          "layout": "shim"
         }
       },
       "update": {
