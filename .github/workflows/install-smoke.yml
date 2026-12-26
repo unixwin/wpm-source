@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [git, baseline, fixed]
+        scenario: [git, draft]
     steps:
       - uses: actions/checkout@v4
 
@@ -44,7 +44,7 @@ jobs:
           & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
           foreach ($case in @("${{ matrix.scenario }}")) {
             $root = Join-Path $env:RUNNER_TEMP $case
-            $url = if ($case -eq "fixed") { $source } else { $main }
+            $url = if ($case -eq "fixed") { $source } elseif ($case -eq "draft") { "https://raw.githubusercontent.com/unixwin/wpm-source/8bcd25cb1160b0c4b091caf247a0f2fbaf134d8f/index.json" } else { $main }
             $pkg = if ($case -eq "git") { "git" } else { "rust" }
             & $env:WPM_EXE -r $root source add smoke $url
             if ($LASTEXITCODE) { throw "source" }
@@ -62,6 +62,9 @@ jobs:
               if ($LASTEXITCODE) { throw "init" }
               & $git ls-remote https://github.com/unixwin/wpm-source.git HEAD
               if ($LASTEXITCODE) { throw "https" }
+              & $git clone --depth 1 https://github.com/unixwin/wpm-source.git "$root\clone"
+              if ($LASTEXITCODE -or !(Test-Path "$root\clone\index.json")) { throw "clone" }
+              & $git -C "$root\clone" rev-parse HEAD
             } else {
               foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
                 & "$root\bin\$tool.exe" --version
