@@ -4060,7 +4060,7 @@
     },
     {
       "name": "oha",
-      "version": "1.15.0",
+      "version": "1.17.0",
       "description": "HTTP load generator for benchmarking web services from the shell.",
       "kind": "external",
       "category": "network",
@@ -4071,10 +4071,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "size": 8384512,
-          "sha256": "cfd51293ba621eea0616848a78caf360855859364d2ea8e23df515d791c91383",
+          "size": 7921664,
+          "sha256": "3971644690672523c5d998874bef397cbc5d800cb1ba7164882eb7fe8f6027ac",
           "urls": [
-            "https://github.com/hatoo/oha/releases/download/v1.15.0/oha-windows-amd64.exe"
+            "https://github.com/hatoo/oha/releases/download/v1.17.0/oha-windows-amd64.exe"
           ],
           "files": [
             {
