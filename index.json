@@ -940,7 +940,7 @@
     },
     {
       "name": "jsongrep",
-      "version": "0.9.0",
+      "version": "0.11.0",
       "description": "Path query language for JSON, YAML, TOML and other structured data.",
       "kind": "external",
       "category": "data",
@@ -951,14 +951,14 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 719851,
-          "sha256": "28ee98d22b78fecc7abea7d2bd4c6bba3934f34628b259d75edc4b7c865b073a",
+          "size": 1349918,
+          "sha256": "3f25e577f8b94820d50a1522c7a4b7af6a3509722137e05579e262072dbf5f70",
           "urls": [
-            "https://github.com/micahkepe/jsongrep/releases/download/v0.9.0/jsongrep-0.9.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/micahkepe/jsongrep/releases/download/v0.11.0/jsongrep-0.11.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
-              "from": "jsongrep-0.9.0-x86_64-pc-windows-msvc/jg.exe",
+              "from": "jsongrep-0.11.0-x86_64-pc-windows-msvc/jg.exe",
               "to": "jg.exe"
             }
           ]
@@ -1436,7 +1436,7 @@
     },
     {
       "name": "glow",
-      "version": "2.1.2",
+      "version": "3.1.0",
       "description": "Terminal Markdown renderer.",
       "kind": "external",
       "category": "viewer",
@@ -1447,17 +1447,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "9bc12fce6061b0dd45325401b0d11ec2e45981b76eef2b7fa3c0f941ba5c0b39",
+          "sha256": "343b25c1d1942b42713822a5fcfdfe39fba2eb9059e190729c5d45e0307990ff",
           "urls": [
-            "https://github.com/charmbracelet/glow/releases/download/v2.1.2/glow_2.1.2_Windows_x86_64.zip"
+            "https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Windows_x86_64.zip"
           ],
           "files": [
             {
-              "from": "glow_2.1.2_Windows_x86_64/glow.exe",
+              "from": "glow_3.1.0_Windows_x86_64/glow.exe",
               "to": "glow.exe"
             }
           ],
-          "size": 6787071
+          "size": 8185670
         }
       },
       "update": {
@@ -1641,7 +1641,7 @@
     },
     {
       "name": "hyperfine",
-      "version": "1.20.0",
+      "version": "2.0.0",
       "description": "Command-line benchmarking tool.",
       "kind": "external",
       "category": "developer",
@@ -1652,17 +1652,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "2508c549b049b1d4342d08edc1cb42bfac169082b6e3069431b5bab9822dbb32",
+          "sha256": "3dec51acee1060908e67948838d6bc0a7aacde0774acebfa4afb220dcf0bc078",
           "urls": [
-            "https://github.com/sharkdp/hyperfine/releases/download/v1.20.0/hyperfine-v1.20.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
-              "from": "hyperfine-v1.20.0-x86_64-pc-windows-msvc/hyperfine.exe",
+              "from": "hyperfine-v2.0.0-x86_64-pc-windows-msvc/hyperfine.exe",
               "to": "hyperfine.exe"
             }
           ],
-          "size": 589310
+          "size": 632670
         }
       },
       "update": {
@@ -1732,7 +1732,7 @@
     },
     {
       "name": "dust",
-      "version": "1.2.4",
+      "version": "1.2.8",
       "description": "Disk usage analyzer with a terminal tree view.",
       "kind": "external",
       "category": "system",
@@ -1743,17 +1743,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "eb08d642f016787bb9fc918a4dc5f34665463657fddf83a40f2441cbf020fb4c",
+          "sha256": "adfbdab0765c72e5e3a8c43ae9e92f4076cdb30c6364b68817301fb85fe44ecd",
           "urls": [
-            "https://github.com/bootandy/dust/releases/download/v1.2.4/dust-v1.2.4-x86_64-pc-windows-msvc.zip"
+            "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
-              "from": "dust-v1.2.4-x86_64-pc-windows-msvc/dust.exe",
+              "from": "dust-v1.2.8-x86_64-pc-windows-msvc/dust.exe",
               "to": "dust.exe"
             }
           ],
-          "size": 1118124
+          "size": 1098572
         }
       },
       "update": {
@@ -2467,7 +2467,7 @@
     },
     {
       "name": "gum",
-      "version": "0.17.0",
+      "version": "2.0.2",
       "description": "Composable shell-script UI components.",
       "kind": "external",
       "category": "shell",
@@ -2478,17 +2478,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b2be80531c6babc8d4e0e6ca95773d58118a2e1582ae006aace08dbc55503072",
+          "sha256": "0397091dec9b4e8f00e02b90fd3eb07bf45acabbdb61d67437950f18e03a8b79",
           "urls": [
-            "https://github.com/charmbracelet/gum/releases/download/v0.17.0/gum_0.17.0_Windows_x86_64.zip"
+            "https://github.com/charmbracelet/gum/releases/download/v2.0.2/gum_2.0.2_Windows_x86_64.zip"
           ],
           "files": [
             {
-              "from": "gum_0.17.0_Windows_x86_64/gum.exe",
+              "from": "gum_2.0.2_Windows_x86_64/gum.exe",
               "to": "gum.exe"
             }
           ],
-          "size": 4836357
+          "size": 5093719
         }
       },
       "update": {
@@ -3189,7 +3189,7 @@
     },
     {
       "name": "pandoc",
-      "version": "3.10.1",
+      "version": "3.15",
       "description": "Universal document converter.",
       "kind": "external",
       "category": "document",
@@ -3200,17 +3200,17 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "4725a1883e2171c2e181e6fd45003acb59ca4e9cbe031fdd3b79ef0d697d36aa",
+          "sha256": "e2a4ef90759932b574f4e4afcf624b7f8b9b14cbba8744e86266a9096d351247",
           "urls": [
-            "https://github.com/jgm/pandoc/releases/download/3.10.1/pandoc-3.10.1-windows-x86_64.zip"
+            "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip"
           ],
           "files": [
             {
-              "from": "pandoc-3.10.1/pandoc.exe",
+              "from": "pandoc-3.15/pandoc.exe",
               "to": "pandoc.exe"
             }
           ],
-          "size": 41675076
+          "size": 46261717
         }
       },
       "update": {
