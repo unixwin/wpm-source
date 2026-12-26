@@ -12131,7 +12131,7 @@
     },
     {
       "name": "git-cliff",
-      "version": "2.7.0",
+      "version": "2.14.2",
       "description": "Changelog generator — customizable commit changelog from Git history.",
       "kind": "external",
       "category": "developer",
@@ -12142,9 +12142,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "3afecbfb8b2a1145f6321fa6fc6bf0fabb8dff5dd7fa1bfa46bafa9f7484f47c",
+          "sha256": "6ece2112b3f4af462190ecbea4aeb1315fff6af415629b597f84319073c31131",
           "urls": [
-            "https://github.com/orhun/git-cliff/releases/download/v2.7.0/git-cliff-2.7.0-x86_64-pc-windows-msvc.zip"
+            "https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12152,13 +12152,13 @@
               "to": "git-cliff.exe"
             }
           ],
-          "size": 6597713
+          "size": 7428304
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "3020caa170c7c63517bfb16a9ae142b493bdd35903ccd4663509aa7e231aa7c0",
+          "sha256": "5fb69daea6e47daebd91abbd4c24cfb74c13547c96fa7e5a252f8f7a3c7585aa",
           "urls": [
-            "https://github.com/orhun/git-cliff/releases/download/v2.7.0/git-cliff-2.7.0-aarch64-pc-windows-msvc.zip"
+            "https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-aarch64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12166,7 +12166,7 @@
               "to": "git-cliff.exe"
             }
           ],
-          "size": 6136098
+          "size": 6945947
         }
       },
       "update": {
