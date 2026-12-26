@@ -11202,7 +11202,7 @@
     },
     {
       "name": "k6",
-      "version": "1.8.1",
+      "version": "2.4.0",
       "description": "Grafana k6 load testing tool for engineering teams.",
       "kind": "external",
       "license": "AGPL-3.0",
@@ -11212,9 +11212,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "2a566358ec0fbd9afbf906904637e31dc5591c9574bf662772754fbe98a0a728",
+          "sha256": "aaa90b3afc336faf90172c7addf45c4f41305f6f188e3d564f79466e80ac68e3",
           "urls": [
-            "https://github.com/grafana/k6/releases/download/v1.8.1/k6-v1.8.1-windows-amd64.zip"
+            "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.zip"
           ],
           "files": [
             {
@@ -11222,7 +11222,7 @@
               "to": "k6.exe"
             }
           ],
-          "size": 33432027
+          "size": 32143920
         }
       },
       "category": "developer",
