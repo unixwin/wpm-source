@@ -11047,7 +11047,7 @@
     },
     {
       "name": "logdy",
-      "version": "0.20.2",
+      "version": "0.23.0",
       "description": "Real-time log viewer with web UI — tail logs with live filtering.",
       "kind": "external",
       "category": "monitoring",
@@ -11058,9 +11058,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "exe",
-          "sha256": "20842798513aff1f30e45d4380514a4c0eebfb22f55f3dc15473a4d5857386c7",
+          "sha256": "e3d387b402298685e11747fa32935a9af461da2791ac4177b3c35214d61e8e98",
           "urls": [
-            "https://github.com/logdyhq/logdy-core/releases/download/v0.20.2/logdy_windows_amd64.exe"
+            "https://github.com/logdyhq/logdy-core/releases/download/v0.23.0/logdy_windows_amd64.exe"
           ],
           "files": [
             {
@@ -11068,7 +11068,7 @@
               "to": "logdy.exe"
             }
           ],
-          "size": 62917120
+          "size": 63553536
         }
       },
       "update": {
