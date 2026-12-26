@@ -192,6 +192,7 @@ jobs:
       - name: Sync the tracking issue
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PYEOF'
           import json
