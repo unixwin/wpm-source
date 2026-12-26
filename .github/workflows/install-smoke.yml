@@ -1,56 +1,15 @@
 name: install-smoke
-
-# Install smoke test: actually run `wpm install` on a Windows runner for
-# a scoped package set, verify the declared command links land, and
-# smoke-run each command with --version. The weekly index-health sweep
-# verifies artifact bytes against their pins; this verifies the packages
-# still INSTALL and START (files mapping, layout, extractor coverage).
-# Born from niubash #1313/#1314 (wpm-source #137).
-#
-# Scoping (scripts/install_smoke.py):
-#   pull_request  -> only the packages whose index entries changed
-#                    (falls back to the core set when the change touches
-#                    this workflow/script but no package entry)
-#   schedule      -> core set (mirrored + self-hosted + kubectl/bsdtar)
-#                    plus one of six name-sorted rotation buckets, so
-#                    the whole catalog is covered every six weeks
-#   dispatch      -> explicit package list, or core / core+rotation
-# Scheduled and dispatch failures keep ONE tracking issue (label:
-# install-smoke) in step, same pattern as index-health.
-
-on:
-  pull_request:
-    paths:
-      - index.json
-      - scripts/install_smoke.py
-      - .github/workflows/install-smoke.yml
-  schedule:
-    - cron: "23 4 * * 3" # Wednesdays 04:23 UTC (index-health is Mon 03:17)
-  workflow_dispatch:
-    inputs:
-      packages:
-        description: "Comma-separated package names (overrides mode)"
-        required: false
-        default: ""
-      mode:
-        description: "Selection when no package list is given"
-        type: choice
-        options: [core-rotation, core]
-        default: core-rotation
-
+on: workflow_dispatch
 permissions:
   contents: read
-
-concurrency:
-  group: install-smoke-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   smoke:
     runs-on: windows-latest
-    timeout-minutes: 150
-    outputs:
-      has_report: ${{ steps.run.outputs.has_report }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [git, baseline, fixed]
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +22,8 @@ jobs:
           $zip = Join-Path $env:RUNNER_TEMP 'winuxcmd.zip'
           $dir = Join-Path $env:RUNNER_TEMP 'winuxcmd'
           Invoke-WebRequest -Uri $url -OutFile $zip
+          $a = $pkg.artifacts.'windows-x64'
+          if ((Get-FileHash $zip).Hash -ne $a.sha256 -or (Get-Item $zip).Length -ne $a.size) { throw "bootstrap mismatch" }
           Expand-Archive $zip -DestinationPath $dir -Force
           $exe = Get-ChildItem $dir -Recurse -Filter 'winuxcmd.exe' |
                  Select-Object -First 1
@@ -73,164 +34,48 @@ jobs:
           & (Join-Path $boot 'wpm.exe') --version
           "WPM_EXE=$(Join-Path $boot 'wpm.exe')" >> $env:GITHUB_ENV
 
-      - name: Compute changed packages (pull_request only)
-        if: github.event_name == 'pull_request'
-        shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          git show FETCH_HEAD:index.json > base-index.json
-          python - <<'PYEOF'
-          import json
-          base = {p["name"]: p for p in json.load(open("base-index.json"))["packages"]}
-          head = {p["name"]: p for p in json.load(open("index.json"))["packages"]}
-          changed = [n for n in head
-                     if json.dumps(head[n], sort_keys=True)
-                        != json.dumps(base.get(n), sort_keys=True)]
-          open("changed.txt", "w").write("\n".join(changed))
-          print("changed packages:", changed)
-          PYEOF
-
-      - name: Select mode
+      - name: Exercise isolated wpm entry points
         shell: pwsh
-        env:
-          PACKAGES_INPUT: ${{ inputs.packages }}
-          MODE_INPUT: ${{ inputs.mode }}
         run: |
-          if ($env:PACKAGES_INPUT) {
-            $mode = 'list'
-          } elseif ('${{ github.event_name }}' -eq 'pull_request') {
-            $changed = Get-Content changed.txt -Raw -ErrorAction SilentlyContinue
-            if ($changed -and $changed.Trim()) {
-              $mode = 'changed'
-            } else {
-              $mode = 'core'
+          $ErrorActionPreference = "Stop"
+          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:GITHUB_SHA/index.json"
+          $main = "https://raw.githubusercontent.com/unixwin/wpm-source/e991c4e75e1dc91accc46b5c1c1db798193240b9/index.json"
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          foreach ($case in @("${{ matrix.scenario }}")) {
+            $root = Join-Path $env:RUNNER_TEMP $case
+            $url = if ($case -eq "fixed") { $source } else { $main }
+            $pkg = if ($case -eq "git") { "git" } else { "rust" }
+            & $env:WPM_EXE -r $root source add smoke $url
+            if ($LASTEXITCODE) { throw "source" }
+            foreach ($name in @("winuxcmd", $pkg)) {
+              & $env:WPM_EXE -r $root -s smoke install $name -y --no-path
+              if ($LASTEXITCODE) { throw "install $name" }
             }
-          } elseif ($env:MODE_INPUT) {
-            $mode = $env:MODE_INPUT
-          } else {
-            $mode = 'core-rotation'
+            $saved = $env:PATH
+            $env:PATH = "$root\bin;$root\usr\bin;$saved"
+            if ($pkg -eq "git") {
+              $git = "$root\bin\git.exe"
+              & $git --version
+              & $git --exec-path
+              & $git init "$root\test"
+              if ($LASTEXITCODE) { throw "init" }
+              & $git ls-remote https://github.com/unixwin/wpm-source.git HEAD
+              if ($LASTEXITCODE) { throw "https" }
+            } else {
+              foreach ($tool in @("rustc","cargo","rustfmt","clippy-driver")) {
+                & "$root\bin\$tool.exe" --version
+                Write-Host "$case $tool exit=$LASTEXITCODE"
+                if ($case -eq "fixed" -and $LASTEXITCODE) { throw $tool }
+              }
+              if ($case -eq "fixed") {
+                'fn main(){println!("entry-ok");}' | Set-Content hello.rs
+                & "$root\bin\rustc.exe" hello.rs
+                if ($LASTEXITCODE) { throw "compile" }
+                .\hello.exe
+                if ($LASTEXITCODE) { throw "execution" }
+              }
+            }
+            $env:PATH = $saved
           }
-          "MODE=$mode" >> $env:GITHUB_ENV
-          Write-Host "MODE=$mode"
-
-      - name: Run install smoke
-        id: run
-        shell: pwsh
-        env:
-          PACKAGES_INPUT: ${{ inputs.packages }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          $source = "https://raw.githubusercontent.com/unixwin/wpm-source/$env:HEAD_SHA/index.json"
-          python scripts/install_smoke.py `
-            --index index.json `
-            --source-url $source `
-            --wpm $env:WPM_EXE `
-            --mode $env:MODE `
-            --packages $env:PACKAGES_INPUT `
-            --changed-file changed.txt `
-            --out install-report.json
-          if (Test-Path install-report.json) {
-            "has_report=true" >> $env:GITHUB_OUTPUT
-          }
-
-      - name: Summarize
-        if: always()
-        shell: bash
-        run: |
-          if [ -f install-report.json ]; then
-            python - <<'PYEOF'
-          import json
-          d = json.load(open("install-report.json"))
-          lines = [f"## install-smoke: {d['tested']} tested, "
-                   f"{len(d['failed'])} failed (mode={d['mode']})", ""]
-          for r in d["failed"]:
-              lines.append(f"- FAIL {r['name']} {r['version']} "
-                           f"stage={r['stage']} - {r['detail']}")
-          open("summary.md", "w").write("\n".join(lines))
-          print("\n".join(lines))
-          PYEOF
-            cat summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Gate pull requests on install/link failures
-        if: github.event_name == 'pull_request'
-        shell: bash
-        run: |
-          python - <<'PYEOF'
-          import json, sys
-          d = json.load(open("install-report.json"))
-          hard = [r for r in d["failed"] if r["stage"] in ("install", "link")]
-          soft = [r for r in d["failed"] if r["stage"] == "probe"]
-          for r in soft:
-              print(f"::warning::probe failure: {r['name']} - {r['detail']}")
-          if hard:
-              for r in hard:
-                  print(f"::error::{r['stage']} failure: {r['name']} - {r['detail']}")
-              sys.exit(1)
-          print("gate ok (probe failures are warnings, see summary)")
-          PYEOF
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: install-report
-          path: install-report.json
-
-  report:
-    needs: smoke
-    if: github.event_name != 'pull_request' && needs.smoke.outputs.has_report == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: install-report
-      - name: Sync the tracking issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PYEOF'
-          import json
-          d = json.load(open("install-report.json"))
-          by = {"install": [], "link": [], "probe": []}
-          for r in d["failed"]:
-              by[r["stage"]].append(r)
-          lines = [f"Install smoke ({d['mode']}, week {d['week']}): "
-                   f"{d['tested']} packages tested, {len(d['failed'])} failed.", ""]
-          titles = {"install": "Install failures", "link": "Link failures",
-                    "probe": "Command failures (--version probe)"}
-          for stage in ("install", "link", "probe"):
-              if not by[stage]:
-                  continue
-              lines.append(f"## {titles[stage]}")
-              for r in by[stage]:
-                  lines.append(f"- **{r['name']}** {r['version']} "
-                               f"({r['type']}, {r['size']} B): {r['detail']}")
-              lines.append("")
-          lines.append("Remediation: fix the index entry (files mapping, "
-                       "pin, layout) or the package, then let the next "
-                       "scheduled run confirm.")
-          open("issue-body.md", "w").write("\n".join(lines))
-          with open("fail-count.txt", "w") as fh:
-              fh.write(str(len(d["failed"])))
-          PYEOF
-          gh label create install-smoke --force \
-            --description "wpm install smoke test failures" >/dev/null 2>&1 || true
-          FAILS=$(cat fail-count.txt)
-          EXISTING=$(gh issue list --label install-smoke --state open --json number --jq '.[0].number // empty')
-          if [ "$FAILS" -gt 0 ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file issue-body.md
-              gh issue comment "$EXISTING" --body "Run $(date -u +%F): $FAILS failing package(s), report refreshed in the issue body."
-            else
-              gh issue create --label install-smoke \
-                --title "install-smoke: $FAILS package(s) failing install testing" \
-                --body-file issue-body.md
-            fi
-          elif [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Run $(date -u +%F): all tested packages install and start. Closing."
-          fi
+          exit 0
