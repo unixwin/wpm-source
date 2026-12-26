@@ -2596,7 +2596,7 @@
     },
     {
       "name": "lazygit",
-      "version": "0.68.0",
+      "version": "0.69.0",
       "description": "Terminal UI for git.",
       "kind": "external",
       "category": "developer",
@@ -2607,9 +2607,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8",
+          "sha256": "b21659ec3ce50d03a357dcf07da1404ecea6cadf98af46672d299d46c0336a96",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_windows_x86_64.zip"
           ],
           "files": [
             {
@@ -2617,13 +2617,13 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 8167824
+          "size": 8493176
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0",
+          "sha256": "def1d3e9604381a516a4790d644c3fe1f855241262a35836b942c70c652cc207",
           "urls": [
-            "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip"
+            "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -2631,7 +2631,7 @@
               "to": "lazygit.exe"
             }
           ],
-          "size": 7270710
+          "size": 7560060
         }
       },
       "update": {
