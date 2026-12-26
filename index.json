@@ -958,7 +958,7 @@
           ],
           "files": [
             {
-              "from": "jsongrep-0.9.0-x86_64-pc-windows-msvc/jg.exe",
+              "from": "jsongrep-0.11.0-x86_64-pc-windows-msvc/jg.exe",
               "to": "jg.exe"
             }
           ]
@@ -1453,7 +1453,7 @@
           ],
           "files": [
             {
-              "from": "glow_2.1.2_Windows_x86_64/glow.exe",
+              "from": "glow_3.1.0_Windows_x86_64/glow.exe",
               "to": "glow.exe"
             }
           ],
@@ -1658,7 +1658,7 @@
           ],
           "files": [
             {
-              "from": "hyperfine-v1.20.0-x86_64-pc-windows-msvc/hyperfine.exe",
+              "from": "hyperfine-v2.0.0-x86_64-pc-windows-msvc/hyperfine.exe",
               "to": "hyperfine.exe"
             }
           ],
@@ -1749,7 +1749,7 @@
           ],
           "files": [
             {
-              "from": "dust-v1.2.4-x86_64-pc-windows-msvc/dust.exe",
+              "from": "dust-v1.2.8-x86_64-pc-windows-msvc/dust.exe",
               "to": "dust.exe"
             }
           ],
@@ -2484,7 +2484,7 @@
           ],
           "files": [
             {
-              "from": "gum_0.17.0_Windows_x86_64/gum.exe",
+              "from": "gum_2.0.2_Windows_x86_64/gum.exe",
               "to": "gum.exe"
             }
           ],
@@ -3206,7 +3206,7 @@
           ],
           "files": [
             {
-              "from": "pandoc-3.10.1/pandoc.exe",
+              "from": "pandoc-3.15/pandoc.exe",
               "to": "pandoc.exe"
             }
           ],
