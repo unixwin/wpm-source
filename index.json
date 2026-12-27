@@ -13748,7 +13748,7 @@
         "mingw32-make",
         "gdb"
       ],
-      "description": "WinLibs MinGW-w64 standalone build: GCC 16.2.0 (gcc/g++/gfortran) + binutils + GNU make (mingw32-make) + GDB on the UCRT runtime, relocatable without MSYS; no POSIX shell ships - pair with niubash/rubash for configure scripts.",
+      "description": "WinLibs MinGW-w64 standalone build: GCC 16.2.0 (gcc/g++/gfortran) + binutils + GNU make (mingw32-make) + GDB on the UCRT runtime, relocatable without MSYS; no POSIX shell ships - pair with niubash/rubash for configure scripts. Dynamically linked programs may need libwinpthread-1.dll from <root>\\opt\\mingw\\bin. WPM links the tools but does not add this runtime directory to PATH.",
       "artifacts": {
         "windows-x64": {
           "type": "zip",
