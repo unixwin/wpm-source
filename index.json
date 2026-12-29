@@ -712,7 +712,7 @@
           ],
           "files": [
             {
-              "from": "yq_windows_amd64.exe",
+              "from": "yq_windows_arm64.exe",
               "to": "yq.exe"
             }
           ],
@@ -4010,7 +4010,7 @@
           ],
           "files": [
             {
-              "from": "watchexec-2.5.1-x86_64-pc-windows-msvc/watchexec.exe",
+              "from": "watchexec-2.9.1-x86_64-pc-windows-msvc/watchexec.exe",
               "to": "watchexec.exe"
             }
           ],
@@ -4794,11 +4794,11 @@
           ],
           "files": [
             {
-              "from": "yazi-x86_64-pc-windows-msvc/yazi.exe",
+              "from": "yazi-aarch64-pc-windows-msvc/yazi.exe",
               "to": "yazi.exe"
             },
             {
-              "from": "yazi-x86_64-pc-windows-msvc/ya.exe",
+              "from": "yazi-aarch64-pc-windows-msvc/ya.exe",
               "to": "ya.exe"
             }
           ],
@@ -10028,7 +10028,7 @@
           ],
           "files": [
             {
-              "from": "golangci-lint-2.13.1-windows-amd64/golangci-lint.exe",
+              "from": "golangci-lint-2.16.0-windows-amd64/golangci-lint.exe",
               "to": "golangci-lint.exe"
             }
           ],
@@ -10042,7 +10042,7 @@
           ],
           "files": [
             {
-              "from": "golangci-lint-2.13.1-windows-amd64/golangci-lint.exe",
+              "from": "golangci-lint-2.16.0-windows-arm64/golangci-lint.exe",
               "to": "golangci-lint.exe"
             }
           ],
@@ -12863,7 +12863,7 @@
           ],
           "files": [
             {
-              "from": "nvim-win64/",
+              "from": "nvim-win-arm64/",
               "to": "./"
             }
           ],
