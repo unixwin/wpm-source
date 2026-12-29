@@ -13923,6 +13923,12 @@
       "commands": [
         "win-sshpass"
       ],
+      "aliases": [
+        {
+          "name": "sshpass",
+          "target": "win-sshpass"
+        }
+      ],
       "artifacts": {
         "windows-x64": {
           "type": "zip",
