@@ -12353,7 +12353,7 @@
     },
     {
       "name": "skim",
-      "version": "5.9.0",
+      "version": "6.0.0",
       "description": "Fuzzy finder — fzf alternative written in Rust with fast performance.",
       "kind": "external",
       "category": "text",
@@ -12364,9 +12364,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "12ffcb2568b070d3337aeb00c9eafb84fab63b76f00dc709ab9e0079ee1e1e27",
+          "sha256": "349997fcb8d20e907369f5322683ab6faa644ddcf13e32bc3a6f1078d229a49c",
           "urls": [
-            "https://github.com/skim-rs/skim/releases/download/v5.9.0/skim-x86_64-pc-windows-msvc.zip"
+            "https://github.com/skim-rs/skim/releases/download/v6.0.0/skim-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
@@ -12374,7 +12374,7 @@
               "to": "sk.exe"
             }
           ],
-          "size": 3870293
+          "size": 2422117
         }
       },
       "update": {
