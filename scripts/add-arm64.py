@@ -161,12 +161,20 @@ def arch_rewrite(from_path):
 def resolve_from(from_path, names):
     """Mirror wpm's find_artifact_path (exact path, else recursive basename),
     trying arch-rewritten variants. Returns the resolved `from` or None."""
-    for src in arch_rewrite(from_path.replace("\\", "/")):
+    candidates = arch_rewrite(from_path.replace("\\", "/"))
+    for src in candidates:
         if src in names:
             return src
+    sorted_names = sorted(names)
+    for src in candidates:
         base = src.rsplit("/", 1)[-1].lower()
-        if any(n.rsplit("/", 1)[-1].lower() == base for n in names):
-            return src
+        if base:
+            match = next(
+                (n for n in sorted_names if n.rsplit("/", 1)[-1].lower() == base),
+                None,
+            )
+            if match is not None:
+                return match
         # directory mappings: match any member under the directory
         if any(n.startswith(src.rstrip("/") + "/") for n in names):
             return src
@@ -230,7 +238,10 @@ def main():
                         nf["from"] = resolved
                         files.append(nf)
                 elif x64.get("files"):
-                    files = x64["files"]
+                    if atype == "exe":
+                        files = [{**f, "from": info["asset"]} for f in x64["files"]]
+                    else:
+                        files = x64["files"]
                 if names is not None and files is None:
                     continue
             entry = {
