@@ -3546,7 +3546,7 @@
     },
     {
       "name": "lychee",
-      "version": "0.24.2",
+      "version": "0.25.0",
       "description": "Fast link checker for Markdown, HTML, reStructuredText and websites.",
       "kind": "external",
       "category": "developer",
@@ -3557,10 +3557,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 6868524,
-          "sha256": "32975d1493ee1a975d6bb41e4fb56fe419cb442ded628bb772ba2e614acfacad",
+          "size": 7095911,
+          "sha256": "2fb4987acfcd1c29a94bc094ef778614fc794707a839ceb519a842388e548b6e",
           "urls": [
-            "https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-pc-windows-msvc.zip"
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v0.25.0/lychee-x86_64-pc-windows-msvc.zip"
           ],
           "files": [
             {
