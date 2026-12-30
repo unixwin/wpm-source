@@ -3045,7 +3045,7 @@
     },
     {
       "name": "opentofu",
-      "version": "1.13.12",
+      "version": "1.13.13",
       "description": "Open-source infrastructure-as-code CLI compatible with Terraform workflows.",
       "kind": "external",
       "category": "cloud",
@@ -3056,10 +3056,10 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "size": 36028397,
-          "sha256": "94cda459f6162a50fe1885dfc56ef38fd5407bccc61eea54bad82259d8397489",
+          "size": 36027474,
+          "sha256": "3ce26749607c2068d12be62b618bd725284884c81f5a2ef76332c00b652bf950",
           "urls": [
-            "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_windows_amd64.zip"
+            "https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_windows_amd64.zip"
           ],
           "files": [
             {
