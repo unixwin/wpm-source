@@ -1330,7 +1330,7 @@
     },
     {
       "name": "fzf",
-      "version": "0.76.0",
+      "version": "0.77.0",
       "description": "Command-line fuzzy finder.",
       "kind": "external",
       "category": "interactive",
@@ -1341,9 +1341,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42",
+          "sha256": "1b2336e0bc52dad38772a1139f6fdd902cf8bd660f2fd0a955e4c504029b4dfc",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_amd64.zip"
           ],
           "files": [
             {
@@ -1351,13 +1351,13 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 2620738
+          "size": 2664830
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "5d72b6b1678d49466dc694ac4f6937bdbf92abbcb6dbc7671c2c93d9ec912ca6",
+          "sha256": "6afae18cd58f6fb152864a0aa9aa0b65d4f09541f0adc3479d16db97c8b5ec3b",
           "urls": [
-            "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_arm64.zip"
+            "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_arm64.zip"
           ],
           "files": [
             {
@@ -1365,7 +1365,7 @@
               "to": "fzf.exe"
             }
           ],
-          "size": 2369820
+          "size": 2407205
         }
       },
       "update": {
