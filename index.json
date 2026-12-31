@@ -6578,7 +6578,7 @@
     },
     {
       "name": "fastfetch",
-      "version": "2.73.1",
+      "version": "2.74.0",
       "description": "Neofetch-style system information tool.",
       "kind": "external",
       "license": "MIT",
@@ -6588,9 +6588,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "1fa6d2e258d128c4853aa28e1adaa66e67aaa407efa87b30a4d742c71f3e593c",
+          "sha256": "c7f478d19d17e1116756008db3eb46bce0ca8ce2af42a5c6bc465a1843593584",
           "urls": [
-            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-windows-amd64.zip"
+            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.74.0/fastfetch-windows-amd64.zip"
           ],
           "files": [
             {
@@ -6598,13 +6598,13 @@
               "to": "fastfetch.exe"
             }
           ],
-          "size": 1523240
+          "size": 1535797
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "bde398dfd7c917506a1277519e7f7f7cf23a826b97c5c06458b02ad9e7ee7882",
+          "sha256": "d0fd1e71af848d8d398efa4726aea10fa4c397b109897b05d584bd663f69dfb3",
           "urls": [
-            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-windows-aarch64.zip"
+            "https://github.com/fastfetch-cli/fastfetch/releases/download/2.74.0/fastfetch-windows-aarch64.zip"
           ],
           "files": [
             {
@@ -6612,7 +6612,7 @@
               "to": "fastfetch.exe"
             }
           ],
-          "size": 1429155
+          "size": 1440131
         }
       },
       "category": "system",
