@@ -9276,7 +9276,7 @@
     },
     {
       "name": "curlie",
-      "version": "1.8.2",
+      "version": "1.9.0",
       "description": "The power of curl, the ease of use of httpie.",
       "kind": "external",
       "category": "network",
@@ -9287,9 +9287,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "c9c722de200518bdde66ac1211fc10633fc21448dea90cb1f16e4f485a47fb56",
+          "sha256": "8137cd63f3dc10944a684631be633be636d8434000b11daebe8dcd10f38fa091",
           "urls": [
-            "https://github.com/rs/curlie/releases/download/v1.8.2/curlie_1.8.2_windows_amd64.zip"
+            "https://github.com/rs/curlie/releases/download/v1.9.0/curlie_1.9.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -9297,13 +9297,13 @@
               "to": "curlie.exe"
             }
           ],
-          "size": 1180751
+          "size": 1492045
         },
         "windows-arm64": {
           "type": "zip",
-          "sha256": "c55c62eb274d7db9b0fa8fb13738c2d96d9e213ea144233dda98bd8af9dc4216",
+          "sha256": "f7793b5db1e75aa1b30e2650b03cf1027d2165167c0493342160edf86efd0527",
           "urls": [
-            "https://github.com/rs/curlie/releases/download/v1.8.2/curlie_1.8.2_windows_arm64.zip"
+            "https://github.com/rs/curlie/releases/download/v1.9.0/curlie_1.9.0_windows_arm64.zip"
           ],
           "files": [
             {
@@ -9311,7 +9311,7 @@
               "to": "curlie.exe"
             }
           ],
-          "size": 1080115
+          "size": 1337005
         }
       },
       "update": {
