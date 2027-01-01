@@ -7918,7 +7918,7 @@
     },
     {
       "name": "nuclei",
-      "version": "3.11.1",
+      "version": "3.12.0",
       "description": "Fast vulnerability scanner based on customizable templates for security testing.",
       "kind": "external",
       "category": "security",
@@ -7929,9 +7929,9 @@
       "artifacts": {
         "windows-x64": {
           "type": "zip",
-          "sha256": "bb6cb9ff8939b753f6fcab06fd30a15f5bc61d8382a597871334c007a85ff9d2",
+          "sha256": "f9861caedee1ef45068befe661b97a19d72fe642c229d2300c88b765142a00ba",
           "urls": [
-            "https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_windows_amd64.zip"
+            "https://github.com/projectdiscovery/nuclei/releases/download/v3.12.0/nuclei_3.12.0_windows_amd64.zip"
           ],
           "files": [
             {
@@ -7939,7 +7939,7 @@
               "to": "nuclei.exe"
             }
           ],
-          "size": 46067128
+          "size": 55465289
         }
       },
       "update": {
